@@ -12,6 +12,38 @@ An imposter may add one free, anonymous disruptive suggestion per ten pages. A p
 
 Belief is a separate, unimplemented idea and is not sold in the app. Test-mode Checkout can sell **one Miracle token** from the Miracle product; the Room records the buyer/room and expected Price, amount and currency. A signature-verified paid event is compared with the Stripe Session and credits one token once. A return URL never grants tokens. Existing stored credits are not Miracle tokens. Purchases remain unavailable until test-mode Stripe credentials and a webhook are configured; do not accept live money.
 
+## How a room plays
+
+Screenshots below come from one local three-character demo. Room code and localhost links are illustrative; the screenshots do not grant access to a live room. Comic art is an experimental draft: character and scene continuity still need review.
+
+1. **Choose a path and sign in.** Any account can host; other accounts join with a room code and create their own characters.
+
+   ![Opening page with sign-in and account creation entry point](docs/screenshots/01-entry.webp)
+
+   ![Choose Host a story or Join a story](docs/screenshots/01-choices.webp)
+
+2. **Host invites three players.** The lobby shows a room code, join link, QR code and seats filled. Once all seats fill, the host starts the story.
+
+   ![Host lobby with invitation code, QR and empty seats](docs/screenshots/02-host-lobby.webp)
+
+3. **Players act; host tracks progress.** Every player files one free action per page. One player sees a private imposter role; the host cannot identify that player. Private role information never appears on the published page.
+
+   ![Player writing a free action for page two](docs/screenshots/04-player-action.webp)
+
+   ![Host view showing player submission progress](docs/screenshots/03-host-progress.webp)
+
+   ![Private imposter role shown only to its player](docs/screenshots/08-private-imposter.webp)
+
+4. **Host publishes; comic follows.** Published actions appear without sender names immediately. Qwen4 storyboards and ComfyUI renders a four-panel illustration in the background; the host can open the next page without waiting for art.
+
+   ![Published anonymous actions and generated page-one illustration](docs/screenshots/05-published-comic.webp)
+
+5. **Player-only extras.** Each player sees their own character reference sheet and private action diary. An optional Miracle suggestion needs a purchased token; test-mode Stripe Checkout lists its price before payment. Free actions never need a purchase.
+
+   ![Private generated character reference sheet](docs/screenshots/06-character-sheet.webp)
+
+   ![Player diary, test-mode Miracle price and purchase control](docs/screenshots/07-miracle-offer.webp)
+
 ## Local setup
 
 ```sh
@@ -26,7 +58,7 @@ Entry now offers **Host a story** and **Join a story** before showing the select
 
 For laptop access, a tailnet admin must first enable Tailscale Serve if it is disabled; then run `tailscale serve --bg 8787` and use the HTTPS URL from `tailscale serve status` **before creating a room**, so QR links work on the laptop. This exposes only the app to your tailnet, not ComfyUI; `tailscale serve reset` stops sharing. Keep the same `--persist-to` directory on restarts. Existing password-era rooms lack account owners: their data remains stored, but they cannot be claimed and no longer consume active room slots. Recreate needed rooms under accounts; do not delete persisted data.
 
-For test-only Miracle purchases, configure `STRIPE_SECRET_KEY=sk_test_...` and `STRIPE_WEBHOOK_SECRET=whsec_...` in git-ignored `.dev.vars`. The configured Miracle product is `prod_Vkj2wAcl2Ep796` by default (`STRIPE_MIRACLE_PRODUCT_ID` overrides it). The product needs exactly one active one-time Price; if it has multiple, set `STRIPE_MIRACLE_PRICE_ID=price_...`. Localized currency options on that Price are displayed before Checkout, and the buyer's selected currency is passed to Stripe. Webhooks reach `POST /api/stripe/webhook`; use a Stripe CLI local forwarder or a public HTTPS endpoint (Tailscale-only Serve cannot receive Stripe callbacks). The CLI and endpoint have different signing secrets. **No real Stripe checkout/webhook rehearsal has been completed.** Room closure with a pending paid Checkout flags manual refund, not automatic reimbursement; partial refunds and disputes need manual review. Do not enable live payments until those policies and paths are implemented and rehearsed.
+For test-only Miracle purchases, configure `STRIPE_SECRET_KEY=sk_test_...` and `STRIPE_WEBHOOK_SECRET=whsec_...` in git-ignored `.dev.vars`. The configured Miracle product is `prod_Vkj2wAcl2Ep796` by default (`STRIPE_MIRACLE_PRODUCT_ID` overrides it). The product needs exactly one active one-time Price; if it has multiple, set `STRIPE_MIRACLE_PRICE_ID=price_...`. Localized currency options on that Price are displayed before Checkout, and the buyer's selected currency is passed to Stripe. Webhooks reach `POST /api/stripe/webhook`; use a Stripe CLI local forwarder or a public HTTPS endpoint (Tailscale-only Serve cannot receive Stripe callbacks). The CLI and endpoint have different signing secrets. A local sandbox Checkout, signed paid webhook, token use, and refund were exercised; the temporary demo relay is not a production webhook. Room closure with a pending paid Checkout flags manual refund, not automatic reimbursement; partial refunds and disputes need manual review. Do not enable live payments until those policies and paths are implemented and rehearsed.
 
 ```sh
 npm test
@@ -37,7 +69,7 @@ Architecture and invariants: [docs/architecture.md](docs/architecture.md). Deliv
 
 ## Static Vercel showcase
 
-The deployable, non-interactive introduction lives in [`showcase/`](showcase/). Import this repository into Vercel as a separate project with Root Directory `showcase` and Framework Preset **Other**; see [the showcase deployment steps](showcase/README.md). It contains no game API, Stripe payments, screenshots, or generated images yet. The playable game remains the Cloudflare Worker.
+The deployable, non-interactive introduction lives in [`showcase/`](showcase/). Import this repository into Vercel as a separate project with Root Directory `showcase` and Framework Preset **Other**; see [the showcase deployment steps](showcase/README.md). It shows genuine local-app screenshots alongside clearly labeled product concepts and standalone generated-art experiments. It has no game API or Stripe payments; the playable game remains the Cloudflare Worker.
 
 ## Standalone comic coherence test
 

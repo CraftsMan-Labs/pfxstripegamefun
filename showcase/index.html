@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171c25">
-  <meta name="description" content="A visual tour of ToBeHeroX, a collaborative story-room game. View real screens, see how a page is made, and learn what is still in test mode.">
+  <meta name="description" content="ToBeHeroX field notes: real app screenshots, a clearly labeled product concept mock, and separate experimental manga and webtoon artwork. This static showcase is not a playable game.">
   <title>ToBeHeroX — A story written by the room · Showcase</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -14,9 +14,10 @@
     <div class="site-header__inner wrap">
       <a class="wordmark" href="#top" aria-label="ToBeHeroX showcase, back to top">TO<span>BE</span>HERO<span>X</span><small> / FIELD NOTES</small></a>
       <nav class="site-nav" aria-label="On this page">
-        <a href="#how-it-works">The story</a>
-        <a href="#approach">Open models</a>
-        <a href="#status">The fine print</a>
+        <a href="#screens">Real screens</a>
+        <a href="#concept">Concept mock</a>
+        <a href="#approach">Art experiments</a>
+        <a href="#status">Project status</a>
       </nav>
     </div>
   </header>
@@ -29,6 +30,7 @@
           <h1 id="hero-title">The plot is set.<br><em>The next move</em><br>is yours<span class="hero__period">.</span></h1>
           <p class="hero__lede">One host opens the world. Every player brings a character. Together, they write what happens next—one page at a time.</p>
           <a class="hero__link" href="#how-it-works">Explore how the story works <span aria-hidden="true">↗</span></a>
+          <a class="hero__secondary" href="#screens">See the real app screens <span aria-hidden="true">↓</span></a>
           <p class="hero__caveat">A static introduction, not a playable game. The actual room runs separately on a Cloudflare Worker.</p>
         </div>
         <div class="hero__art" aria-hidden="true">
@@ -67,6 +69,60 @@
       </div>
     </section>
 
+    <section class="screens section-space" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="screens__heading">
+          <div><p class="eyebrow">A look inside <span>/ REAL APP SCREENSHOTS</span></p><h2 id="screens-title">The room,<br><em>as it exists.</em></h2></div>
+          <p>These are captures of the actual app interface, not a playable embed or a payment flow. Follow the room from its landing screen to a published page; open any image for a closer look.</p>
+        </div>
+        <div class="screens__grid">
+          <figure class="screen">
+            <a class="screen__image" href="screenshots/landing.png" aria-label="Open full-size landing screen screenshot"><img src="screenshots/landing.png" width="1800" height="1748" loading="lazy" decoding="async" alt="Actual app landing screen with entry points for creating or joining a story room."></a>
+            <figcaption><span class="screen__step">01 / ARRIVE</span><div><h3>Find your story</h3><p>The landing screen where a host starts a room or a player joins one.</p></div><span class="screen__open" aria-hidden="true">↗</span></figcaption>
+          </figure>
+          <figure class="screen">
+            <a class="screen__image" href="screenshots/lobby.png" aria-label="Open full-size lobby screenshot"><img src="screenshots/lobby.png" width="1800" height="1250" loading="lazy" decoding="async" alt="Actual app lobby with an invitation QR code, room code and occupied seats before the host starts."></a>
+            <figcaption><span class="screen__step">02 / ASSEMBLE</span><div><h3>Invite the cast</h3><p>The lobby shares a room invitation and shows seat progress before the story begins.</p></div><span class="screen__open" aria-hidden="true">↗</span></figcaption>
+          </figure>
+          <figure class="screen">
+            <a class="screen__image" href="screenshots/player.png" aria-label="Open full-size player screen screenshot"><img src="screenshots/player.png" width="1800" height="1250" loading="lazy" decoding="async" alt="Actual app player screen showing a character's view of the story room."></a>
+            <figcaption><span class="screen__step">03 / PLAY</span><div><h3>Choose an action</h3><p>Each player reads the story from their own seat and contributes to the next page.</p></div><span class="screen__open" aria-hidden="true">↗</span></figcaption>
+          </figure>
+          <figure class="screen">
+            <a class="screen__image" href="screenshots/page.png" aria-label="Open full-size published page screenshot"><img src="screenshots/page.png" width="1800" height="1250" loading="lazy" decoding="async" alt="Actual app published text page with two anonymous player actions and an illustration-unavailable notice."></a>
+            <figcaption><span class="screen__step">04 / PUBLISH</span><div><h3>Read what happened</h3><p>Two anonymous actions form a published text page. The captured illustration is unavailable; art runs asynchronously and can fail.</p></div><span class="screen__open" aria-hidden="true">↗</span></figcaption>
+          </figure>
+        </div>
+        <div class="screen-details" aria-label="More actual app details">
+          <figure class="screen-detail">
+            <a href="media/character-sheet.webp" aria-label="Open full-size private character sheet screenshot"><img src="media/character-sheet.webp" width="602" height="1024" loading="lazy" decoding="async" alt="Player-only character sheet showing several reference views of a red-coated character."></a>
+            <figcaption><strong>Private character reference</strong><span>Captured from a player seat; not a published story page.</span></figcaption>
+          </figure>
+          <figure class="screen-detail">
+            <a href="media/miracle-offer.webp" aria-label="Open full-size Miracle offer screenshot"><img src="media/miracle-offer.webp" width="435" height="640" loading="lazy" decoding="async" alt="Player diary with a test-mode Miracle price selector showing INR and a Buy 1 Miracle control."></a>
+            <figcaption><strong>Miracle offer interface</strong><span>A local test-mode price display, not proof of completed Checkout, regional availability, or a live sale.</span></figcaption>
+          </figure>
+        </div>
+        <p class="screens__note">Documentary captures of the game interface. The product cards below are a concept mock; the manga and webtoon are separate experiments.</p>
+      </div>
+    </section>
+
+    <section class="concept" id="concept" aria-labelledby="concept-title">
+      <div class="wrap">
+        <div class="concept__heading"><div><p class="eyebrow"><img src="media/brand-mark.png" width="256" height="256" loading="lazy" decoding="async" alt=""> Product direction <span>/ CONCEPT MOCK</span></p><h2 id="concept-title">A little room<br>for <em>the unexpected.</em></h2></div><p>Illustrative product artwork, not a capture of a live app screen. These ideas are separate from the ordinary free action every player can write on each page.</p></div>
+        <div class="concept__grid">
+          <article class="concept-card concept-card--miracle">
+            <div class="concept-card__art"><img src="media/miracle.png" width="900" height="900" loading="lazy" decoding="async" alt="Concept artwork of an open illustrated storybook with a small star above one page."></div>
+            <div class="concept-card__copy"><p class="concept-card__label">01 / MIRACLE · ILLUSTRATIVE CONCEPT</p><h3>Suggest a turn<br>of fate.</h3><p>Miracle is an optional paid, one-token suggestion: a player may submit one labeled idea for the story, not dictate what happens. Ordinary page actions remain free.</p><p class="concept-card__disclaimer">Test-mode Checkout and webhook code exists, but fulfillment has not been rehearsed end to end. Nothing on this page accepts payment.</p></div>
+          </article>
+          <article class="concept-card concept-card--belief">
+            <div class="concept-card__art"><img src="media/belief.png" width="900" height="900" loading="lazy" decoding="async" alt="Concept artwork of a sketched figure surrounded by glowing marks in a storybook."></div>
+            <div class="concept-card__copy"><p class="concept-card__label">02 / BELIEF · UNSOLD IDEA</p><h3>Another path,<br>not another tier.</h3><p>Belief is a separate, unimplemented concept. It is not sold, not bundled with Miracle and not available in the live room.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="art-lab" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
         <div class="art-lab__heading">
@@ -78,7 +134,14 @@
           <li><span>02 / THE PAGE</span><h3>Shared comic panels</h3><p>A published page queues a four-panel illustration. The player-written actions remain readable while the art is being made.</p></li>
           <li><span>03 / THE WAIT</span><h3>No stopwatch promise</h3><p>Generation can take several minutes and may fail; it does not block the text story or the next page.</p></li>
         </ol>
-        <p class="art-lab__footnote">Separate manga and webtoon experiments exist in the repository, but are not shown here or guaranteed as live-room output. “Built with open models” describes the art workflow, not the licensing of the whole app.</p>
+        <div class="art-lab__samples" aria-labelledby="samples-title">
+          <div class="art-lab__samples-heading"><p class="eyebrow">Independent studies <span>/ EXPERIMENTAL ARTWORK</span></p><h3 id="samples-title">Two formats, <em>outside the room.</em></h3><p>Standalone manga and webtoon samples made with open-model workflows. Neither image is a screenshot of the live app or a published room page.</p></div>
+          <div class="art-lab__samples-grid">
+            <figure class="sample"><a href="media/manga-page.png" aria-label="Open full-size experimental manga sample"><span class="sample__image sample__image--manga"><img src="media/manga-page.png" width="1136" height="1530" loading="lazy" decoding="async" alt="Experimental black-and-white four-panel manga page showing characters investigating a lighthouse journal."></span><span class="sample__caption"><span>01 / EXPERIMENTAL MANGA PAGE</span><strong>Open full sample ↗</strong></span></a><figcaption>Standalone illustrated page; not published to a live story room.</figcaption></figure>
+            <figure class="sample"><a href="media/webtoon-episode.webp" aria-label="Open full-length experimental webtoon sample"><span class="sample__image sample__image--webtoon"><img src="media/webtoon-episode.webp" width="760" height="9440" loading="lazy" decoding="async" alt="Top of an experimental vertical color webtoon episode about a lighthouse and a mysterious journal."></span><span class="sample__caption"><span>02 / EXPERIMENTAL WEBTOON EPISODE</span><strong>Open full episode ↗</strong></span></a><figcaption>Standalone long-form episode; the preview shows only its opening.</figcaption></figure>
+          </div>
+        </div>
+        <p class="art-lab__footnote">“Built with open models” describes the art workflow, not the licensing of the whole app. Experimental formats are not guaranteed as live-room output.</p>
       </div>
     </section>
 
