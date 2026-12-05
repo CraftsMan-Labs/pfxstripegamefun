@@ -1,0 +1,1272 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "comic-page-atomicchat",
+      "images": [
+        "page",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "SAVE · four-panel comic page"
+    }
+  },
+  "600": {
+    "inputs": {
+      "image": "z-image-turbo_00004_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR A · face"
+    }
+  },
+  "601": {
+    "inputs": {
+      "image": "z-image-turbo_00003_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR A · expression"
+    }
+  },
+  "602": {
+    "inputs": {
+      "image": "z-image-turbo_00002_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR A · optional third"
+    }
+  },
+  "603": {
+    "inputs": {
+      "image": "comic-ref-detective.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR B · face"
+    }
+  },
+  "604": {
+    "inputs": {
+      "image": "comic-ref-detective.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR B · expression"
+    }
+  },
+  "605": {
+    "inputs": {
+      "image": "comic-ref-detective.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR B · optional third"
+    }
+  },
+  "606": {
+    "inputs": {
+      "image": "comic-ref-captain.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR C · face"
+    }
+  },
+  "607": {
+    "inputs": {
+      "image": "comic-ref-captain.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR C · expression"
+    }
+  },
+  "608": {
+    "inputs": {
+      "image": "comic-ref-captain.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "CHAR C · optional third"
+    }
+  },
+  "57_30": {
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "57_29": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "57_28": {
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "459_451": {
+    "inputs": {
+      "unet_name": "Qwen-Image-2.1-Turbo-AD-Q4_K.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Unet Loader (GGUF)"
+    }
+  },
+  "459_453": {
+    "inputs": {
+      "clip_name": "Qwen-Image-2.1-Turbo-Uncensored-AD-Q4_K.gguf",
+      "type": "qwen_image"
+    },
+    "class_type": "CLIPLoaderGGUF",
+    "_meta": {
+      "title": "CLIPLoader (GGUF)"
+    }
+  },
+  "459_454": {
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "459_502": {
+    "inputs": {
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "ManualSigmas"
+    }
+  },
+  "459_503": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "57_13_p1": {
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "459_504_p1": {
+    "inputs": {
+      "noise_seed": 401
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "57_13_p2": {
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "459_504_p2": {
+    "inputs": {
+      "noise_seed": 402
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "57_13_p3": {
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "459_504_p3": {
+    "inputs": {
+      "noise_seed": 403
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "57_13_p4": {
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "459_504_p4": {
+    "inputs": {
+      "noise_seed": 404
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "57_27_p1": {
+    "inputs": {
+      "text": "Single graphic-novel comic panel, hand-inked linework and restrained watercolor. Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. One scene only, no panel border, captions, lettering, or speech bubbles.",
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "PANEL 1 · scene and camera"
+    }
+  },
+  "57_27_p2": {
+    "inputs": {
+      "text": "Single graphic-novel comic panel, hand-inked linework and restrained watercolor. A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. One scene only, no panel border, captions, lettering, or speech bubbles.",
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "PANEL 2 · scene and camera"
+    }
+  },
+  "57_27_p3": {
+    "inputs": {
+      "text": "Single graphic-novel comic panel, hand-inked linework and restrained watercolor. C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. One scene only, no panel border, captions, lettering, or speech bubbles.",
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "PANEL 3 · scene and camera"
+    }
+  },
+  "57_27_p4": {
+    "inputs": {
+      "text": "Single graphic-novel comic panel, hand-inked linework and restrained watercolor. A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. One scene only, no panel border, captions, lettering, or speech bubbles.",
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "PANEL 4 · scene and camera"
+    }
+  },
+  "57_11": {
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "57_28",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "459_469": {
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "459_451",
+        0
+      ]
+    },
+    "class_type": "QwenImage21Cache",
+    "_meta": {
+      "title": "Qwen Image 2.1 Cache"
+    }
+  },
+  "sheetA_r1": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "600",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET A · thumb 1"
+    }
+  },
+  "sheetA_r2": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "601",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET A · thumb 2"
+    }
+  },
+  "sheetA_r3": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "602",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET A · thumb 3"
+    }
+  },
+  "sheetB_r1": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "603",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET B · thumb 1"
+    }
+  },
+  "sheetB_r2": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "604",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET B · thumb 2"
+    }
+  },
+  "sheetB_r3": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "605",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET B · thumb 3"
+    }
+  },
+  "sheetC_r1": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "606",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET C · thumb 1"
+    }
+  },
+  "sheetC_r2": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "607",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET C · thumb 2"
+    }
+  },
+  "sheetC_r3": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 160,
+      "height": 192,
+      "crop": "center",
+      "image": [
+        "608",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "SHEET C · thumb 3"
+    }
+  },
+  "57_33_p1": {
+    "inputs": {
+      "conditioning": [
+        "57_27_p1",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out"
+    }
+  },
+  "57_33_p2": {
+    "inputs": {
+      "conditioning": [
+        "57_27_p2",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out"
+    }
+  },
+  "57_33_p3": {
+    "inputs": {
+      "conditioning": [
+        "57_27_p3",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out"
+    }
+  },
+  "57_33_p4": {
+    "inputs": {
+      "conditioning": [
+        "57_27_p4",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out"
+    }
+  },
+  "sheetA_ab": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetA_r1",
+        0
+      ],
+      "image2": [
+        "sheetA_r2",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET A · pair"
+    }
+  },
+  "sheetB_ab": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetB_r1",
+        0
+      ],
+      "image2": [
+        "sheetB_r2",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET B · pair"
+    }
+  },
+  "sheetC_ab": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetC_r1",
+        0
+      ],
+      "image2": [
+        "sheetC_r2",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET C · pair"
+    }
+  },
+  "57_3_p1": {
+    "inputs": {
+      "seed": 101,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p1",
+        0
+      ],
+      "negative": [
+        "57_33_p1",
+        0
+      ],
+      "latent_image": [
+        "57_13_p1",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_3_p2": {
+    "inputs": {
+      "seed": 102,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p2",
+        0
+      ],
+      "negative": [
+        "57_33_p2",
+        0
+      ],
+      "latent_image": [
+        "57_13_p2",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_3_p3": {
+    "inputs": {
+      "seed": 103,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p3",
+        0
+      ],
+      "negative": [
+        "57_33_p3",
+        0
+      ],
+      "latent_image": [
+        "57_13_p3",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_3_p4": {
+    "inputs": {
+      "seed": 104,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p4",
+        0
+      ],
+      "negative": [
+        "57_33_p4",
+        0
+      ],
+      "latent_image": [
+        "57_13_p4",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "sheetA": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetA_ab",
+        0
+      ],
+      "image2": [
+        "sheetA_r3",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET A · contact sheet (one person)"
+    }
+  },
+  "sheetB": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetB_ab",
+        0
+      ],
+      "image2": [
+        "sheetB_r3",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET B · contact sheet (one person)"
+    }
+  },
+  "sheetC": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheetC_ab",
+        0
+      ],
+      "image2": [
+        "sheetC_r3",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "SHEET C · contact sheet (one person)"
+    }
+  },
+  "57_8_p1": {
+    "inputs": {
+      "samples": [
+        "57_3_p1",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "57_8_p2": {
+    "inputs": {
+      "samples": [
+        "57_3_p2",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "57_8_p3": {
+    "inputs": {
+      "samples": [
+        "57_3_p3",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "57_8_p4": {
+    "inputs": {
+      "samples": [
+        "57_3_p4",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "459_474_p1": {
+    "inputs": {
+      "prompt": "Render exactly one illustrated panel from <image1>. The images after <image1> are character contact sheets. Each sheet is ONE person shown as three small side-by-side thumbnails separated by white gaps; every thumbnail on a sheet is the same single individual, so merge each sheet into exactly one consistent character. <image2> is A's contact sheet (one person). <image3> is B's contact sheet (one person). Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. Use the sheets only for identity: face, hair, body, costume. Never copy, paste or repeat reference photos, thumbnails, sheet borders, grids or layouts into the artwork; render one full-bleed scene with no collage and no duplicated people. Each character appears once; keep every person consistent with their sheet; no text or speech bubbles.",
+      "negative_prompt": "contact sheet, reference photo pasted into scene, split panel, grid, collage, duplicated character, same person twice, extra people, text, speech bubbles",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "57_8_p1",
+        0
+      ],
+      "images.image_2": [
+        "sheetA",
+        0
+      ],
+      "images.image_3": [
+        "sheetB",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "PANEL 1 · character refs and expression"
+    }
+  },
+  "459_474_p2": {
+    "inputs": {
+      "prompt": "Render exactly one illustrated panel from <image1>. The images after <image1> are character contact sheets. Each sheet is ONE person shown as three small side-by-side thumbnails separated by white gaps; every thumbnail on a sheet is the same single individual, so merge each sheet into exactly one consistent character. <image2> is A's contact sheet (one person). <image3> is B's contact sheet (one person). A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. Use the sheets only for identity: face, hair, body, costume. Never copy, paste or repeat reference photos, thumbnails, sheet borders, grids or layouts into the artwork; render one full-bleed scene with no collage and no duplicated people. Each character appears once; keep every person consistent with their sheet; no text or speech bubbles.",
+      "negative_prompt": "contact sheet, reference photo pasted into scene, split panel, grid, collage, duplicated character, same person twice, extra people, text, speech bubbles",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "57_8_p2",
+        0
+      ],
+      "images.image_2": [
+        "sheetA",
+        0
+      ],
+      "images.image_3": [
+        "sheetB",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "PANEL 2 · character refs and expression"
+    }
+  },
+  "459_474_p3": {
+    "inputs": {
+      "prompt": "Render exactly one illustrated panel from <image1>. The images after <image1> are character contact sheets. Each sheet is ONE person shown as three small side-by-side thumbnails separated by white gaps; every thumbnail on a sheet is the same single individual, so merge each sheet into exactly one consistent character. <image2> is C's contact sheet (one person). C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. Use the sheets only for identity: face, hair, body, costume. Never copy, paste or repeat reference photos, thumbnails, sheet borders, grids or layouts into the artwork; render one full-bleed scene with no collage and no duplicated people. Each character appears once; keep every person consistent with their sheet; no text or speech bubbles.",
+      "negative_prompt": "contact sheet, reference photo pasted into scene, split panel, grid, collage, duplicated character, same person twice, extra people, text, speech bubbles",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "57_8_p3",
+        0
+      ],
+      "images.image_2": [
+        "sheetC",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "PANEL 3 · character refs and expression"
+    }
+  },
+  "459_474_p4": {
+    "inputs": {
+      "prompt": "Render exactly one illustrated panel from <image1>. The images after <image1> are character contact sheets. Each sheet is ONE person shown as three small side-by-side thumbnails separated by white gaps; every thumbnail on a sheet is the same single individual, so merge each sheet into exactly one consistent character. <image2> is A's contact sheet, <image3> is B's contact sheet, <image4> is C's contact sheet (one person each). A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. Use the sheets only for identity: face, hair, body, costume. Never copy, paste or repeat reference photos, thumbnails, sheet borders, grids or layouts into the artwork; render one full-bleed scene with no collage and no duplicated people. Each character appears once; keep every person consistent with their sheet; no text or speech bubbles.",
+      "negative_prompt": "contact sheet, reference photo pasted into scene, split panel, grid, collage, duplicated character, same person twice, extra people, text, speech bubbles",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "57_8_p4",
+        0
+      ],
+      "images.image_2": [
+        "sheetA",
+        0
+      ],
+      "images.image_3": [
+        "sheetB",
+        0
+      ],
+      "images.image_4": [
+        "sheetC",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "PANEL 4 · character refs and expression"
+    }
+  },
+  "459_507_p1": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "459_474_p1",
+        0
+      ],
+      "negative": [
+        "459_474_p1",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "459_507_p2": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "459_474_p2",
+        0
+      ],
+      "negative": [
+        "459_474_p2",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "459_507_p3": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "459_474_p3",
+        0
+      ],
+      "negative": [
+        "459_474_p3",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "459_507_p4": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "459_474_p4",
+        0
+      ],
+      "negative": [
+        "459_474_p4",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "459_505_p1": {
+    "inputs": {
+      "noise": [
+        "459_504_p1",
+        0
+      ],
+      "guider": [
+        "459_507_p1",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "459_474_p1",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "459_505_p2": {
+    "inputs": {
+      "noise": [
+        "459_504_p2",
+        0
+      ],
+      "guider": [
+        "459_507_p2",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "459_474_p2",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "459_505_p3": {
+    "inputs": {
+      "noise": [
+        "459_504_p3",
+        0
+      ],
+      "guider": [
+        "459_507_p3",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "459_474_p3",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "459_505_p4": {
+    "inputs": {
+      "noise": [
+        "459_504_p4",
+        0
+      ],
+      "guider": [
+        "459_507_p4",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "459_474_p4",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "459_457_p1": {
+    "inputs": {
+      "samples": [
+        "459_505_p1",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "459_457_p2": {
+    "inputs": {
+      "samples": [
+        "459_505_p2",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "459_457_p3": {
+    "inputs": {
+      "samples": [
+        "459_505_p3",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "459_457_p4": {
+    "inputs": {
+      "samples": [
+        "459_505_p4",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "row-top": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "459_457_p1",
+        0
+      ],
+      "image2": [
+        "459_457_p2",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "ASSEMBLE · row-top"
+    }
+  },
+  "row-bottom": {
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "459_457_p3",
+        0
+      ],
+      "image2": [
+        "459_457_p4",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "ASSEMBLE · row-bottom"
+    }
+  },
+  "page": {
+    "inputs": {
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row-top",
+        0
+      ],
+      "image2": [
+        "row-bottom",
+        0
+      ]
+    },
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "ASSEMBLE · page"
+    }
+  }
+}

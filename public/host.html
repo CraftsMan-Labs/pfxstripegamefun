@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Plot Tax — Host console</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="marquee marquee--tight">
+    <span class="marquee__kicker">Host console</span>
+    <h1 class="marquee__title"><a href="/">Plot Tax</a></h1>
+  </header>
+
+  <nav class="hud" aria-label="Room status">
+    <a class="hud__brand" href="/">Plot&nbsp;Tax</a>
+    <span class="chip chip--code" id="hud-code">——</span>
+    <span class="chip" id="hud-page"></span>
+    <span class="chip" id="hud-phase"></span>
+    <span class="hud__spacer"></span>
+    <span class="chip" id="hud-seats">seats · <strong id="hud-seats-count">—</strong></span>
+    <span class="conn conn--offline" id="conn"><span class="conn__dot" aria-hidden="true"></span><span class="conn__label">Offline</span></span>
+  </nav>
+
+  <main id="main">
+    <!-- Shown when this browser has no host session for the requested code. -->
+    <section id="auth-view" class="card" hidden>
+      <h2 class="card__title" id="auth-title">No host session here</h2>
+      <p class="card__hint" id="auth-hint"></p>
+      <form id="host-login-form" hidden>
+        <div class="field">
+          <label for="host-login-password">Host password</label>
+          <input id="host-login-password" type="password" autocomplete="off" required />
+        </div>
+        <button class="btn btn--primary" type="submit">Recover host session</button>
+        <p class="status sr-only" id="host-login-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="btn-row"><a class="btn btn--ghost" href="/">Back to the entry page</a></div>
+    </section>
+
+    <div id="console-view" hidden>
+      <p class="banner" id="phase-banner" role="status" aria-live="polite"></p>
+
+      <section class="card">
+        <h2 class="card__title">Run the story</h2>
+        <p class="card__hint" id="run-hint"></p>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="button" id="start-btn" hidden>Start the story</button>
+          <button class="btn btn--primary" type="button" id="publish-btn" hidden>Publish page</button>
+          <button class="btn btn--primary" type="button" id="next-btn" hidden>Next page</button>
+          <button class="btn btn--danger" type="button" id="close-btn" hidden>Close room</button>
+        </div>
+        <p class="status sr-only" id="control-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="premise-panel">
+        <h2 class="card__title">The premise</h2>
+        <p class="muted" id="room-plot"></p>
+      </section>
+
+      <section class="card" id="invite-panel">
+        <h2 class="card__title">Seat your characters</h2>
+        <p class="card__hint">Show this on the stage, or send the link. Phones join with the code, the room password, and one character sheet each.</p>
+        <p class="code-display" id="big-code" aria-label="Room code"></p>
+        <div class="qr-panel">
+          <div class="qr-frame" id="qr-frame"><img id="qr-img" alt="QR code linking to the join page for this room" width="168" height="168" /></div>
+          <div style="flex:1 1 220px; min-width: 220px;">
+            <p class="muted" style="margin:0;font-size:.85rem">Join link</p>
+            <p class="join-url" id="join-url"></p>
+            <div class="btn-row">
+              <button class="btn btn--ghost btn--small" type="button" id="copy-link">Copy link</button>
+            </div>
+            <p class="status sr-only" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="cast-panel" hidden>
+        <h2 class="card__title">Cast</h2>
+        <p class="card__hint">Every sheet seated so far. Players see the same list — but what characters do is published without names.</p>
+        <div class="sheets" id="cast-list"></div>
+      </section>
+
+      <section class="card history" id="history-panel" hidden>
+        <h2 class="card__title">Story so far</h2>
+        <div id="history"></div>
+      </section>
+    </div>
+
+    <p class="fineprint">Host controls only work with this browser’s host session. Credits buy miracles, not pages — the story belongs to everyone.</p>
+  </main>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/host.js"></script>
+</body>
+</html>

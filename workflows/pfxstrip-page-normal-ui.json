@@ -1,0 +1,3723 @@
+{
+  "id": "5142afbf-9c4b-4806-addc-295948b748bb",
+  "revision": 4,
+  "last_node_id": 608,
+  "last_link_id": 166,
+  "nodes": [
+    {
+      "id": "57_30",
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        300
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3,
+            28,
+            53,
+            76
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "lumina2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2",
+        "device": "default"
+      }
+    },
+    {
+      "id": "57_29",
+      "type": "VAELoader",
+      "pos": [
+        0,
+        450
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10,
+            35,
+            60,
+            83
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    {
+      "id": "57_28",
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        600
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "z_image_turbo_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": "57_11",
+      "type": "ModelSamplingAuraFlow",
+      "pos": [
+        0,
+        750
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "shift",
+          "name": "shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampling",
+          "name": "sampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "sampling"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7,
+            32,
+            57,
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [
+        3,
+        "flow"
+      ],
+      "widgets_values_named": {
+        "shift": 3,
+        "sampling": "flow"
+      }
+    },
+    {
+      "id": "459_453",
+      "type": "CLIPLoader",
+      "pos": [
+        350,
+        1050
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            139,
+            143,
+            147
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 600,
+      "type": "LoadImage",
+      "pos": [
+        -1100,
+        150
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            140
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR A · face",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "z-image-turbo_00004_.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "z-image-turbo_00004_.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 601,
+      "type": "LoadImage",
+      "pos": [
+        -1100,
+        410
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            141
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR A · expression",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "z-image-turbo_00003_.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "z-image-turbo_00003_.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 602,
+      "type": "LoadImage",
+      "pos": [
+        -1100,
+        670
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            142
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR A · optional third",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "z-image-turbo_00002_.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "z-image-turbo_00002_.png",
+        "upload": "image"
+      },
+      "description": "Third view of character A. If only two distinct references exist, keep a duplicate of the face or expression image here so the contact sheet stays complete."
+    },
+    {
+      "id": 603,
+      "type": "LoadImage",
+      "pos": [
+        -770,
+        150
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            144
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR B · face",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-detective.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-detective.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 604,
+      "type": "LoadImage",
+      "pos": [
+        -770,
+        410
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            145
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR B · expression",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-detective.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-detective.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 605,
+      "type": "LoadImage",
+      "pos": [
+        -770,
+        670
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            146
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR B · optional third",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-detective.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-detective.png",
+        "upload": "image"
+      },
+      "description": "Third view of character B. If only two distinct references exist, keep a duplicate of the face or expression image here so the contact sheet stays complete."
+    },
+    {
+      "id": 606,
+      "type": "LoadImage",
+      "pos": [
+        -440,
+        150
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            148
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR C · face",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-captain.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-captain.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 607,
+      "type": "LoadImage",
+      "pos": [
+        -440,
+        410
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            149
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR C · expression",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-captain.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-captain.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 608,
+      "type": "LoadImage",
+      "pos": [
+        -440,
+        670
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            150
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "CHAR C · optional third",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "comic-ref-captain.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "comic-ref-captain.png",
+        "upload": "image"
+      },
+      "description": "Third view of character C. If only two distinct references exist, keep a duplicate of the face or expression image here so the contact sheet stays complete."
+    },
+    {
+      "id": "57_27_p1",
+      "type": "CLIPTextEncode",
+      "pos": [
+        750,
+        110
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 156
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "title": "PANEL 1 · scene and camera"
+    },
+    {
+      "id": "57_33_p1",
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1200,
+        330
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": "57_13_p1",
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        750,
+        460
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        512,
+        640,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 640,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": "57_3_p1",
+      "type": "KSampler",
+      "pos": [
+        1450,
+        110
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        101,
+        "fixed",
+        8,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 101,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": "57_8_p1",
+      "type": "VAEDecode",
+      "pos": [
+        1800,
+        110
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 9
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            163
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": "57_27_p2",
+      "type": "CLIPTextEncode",
+      "pos": [
+        750,
+        1010
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 28
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 158
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29,
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "title": "PANEL 2 · scene and camera"
+    },
+    {
+      "id": "57_33_p2",
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1200,
+        1230
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": "57_13_p2",
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        750,
+        1360
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        512,
+        640,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 640,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": "57_3_p2",
+      "type": "KSampler",
+      "pos": [
+        1450,
+        1010
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 32
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 30
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 31
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 33
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        102,
+        "fixed",
+        8,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 102,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": "57_8_p2",
+      "type": "VAEDecode",
+      "pos": [
+        1800,
+        1010
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 34
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            164
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": "57_27_p3",
+      "type": "CLIPTextEncode",
+      "pos": [
+        750,
+        1910
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 53
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 160
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            54,
+            55
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "title": "PANEL 3 · scene and camera"
+    },
+    {
+      "id": "57_33_p3",
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1200,
+        2130
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 54
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            56
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": "57_13_p3",
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        750,
+        2260
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        512,
+        640,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 640,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": "57_3_p3",
+      "type": "KSampler",
+      "pos": [
+        1450,
+        1910
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 57
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 55
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 56
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 58
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            59
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        103,
+        "fixed",
+        8,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 103,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": "57_8_p3",
+      "type": "VAEDecode",
+      "pos": [
+        1800,
+        1910
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 59
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            165
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": "57_27_p4",
+      "type": "CLIPTextEncode",
+      "pos": [
+        750,
+        2810
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 76
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 162
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            77,
+            78
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "title": "PANEL 4 · scene and camera"
+    },
+    {
+      "id": "57_33_p4",
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1200,
+        3030
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 77
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": "57_13_p4",
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        750,
+        3160
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        512,
+        640,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 512,
+        "height": 640,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": "57_3_p4",
+      "type": "KSampler",
+      "pos": [
+        1450,
+        2810
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 80
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 78
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 79
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 81
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        104,
+        "fixed",
+        8,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 104,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": "57_8_p4",
+      "type": "VAEDecode",
+      "pos": [
+        1800,
+        2810
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 82
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            166
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": "row-top",
+      "type": "ImageStitch",
+      "pos": [
+        3320,
+        200
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 163
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 164
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            107
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": [
+        "right",
+        true,
+        16,
+        "white"
+      ],
+      "widgets_values_named": {
+        "direction": "right",
+        "match_image_size": true,
+        "spacing_width": 16,
+        "spacing_color": "white"
+      },
+      "title": "ASSEMBLE · row-top"
+    },
+    {
+      "id": "row-bottom",
+      "type": "ImageStitch",
+      "pos": [
+        3320,
+        2100
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 165
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 166
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": [
+        "right",
+        true,
+        16,
+        "white"
+      ],
+      "widgets_values_named": {
+        "direction": "right",
+        "match_image_size": true,
+        "spacing_width": 16,
+        "spacing_color": "white"
+      },
+      "title": "ASSEMBLE · row-bottom"
+    },
+    {
+      "id": "page",
+      "type": "ImageStitch",
+      "pos": [
+        3660,
+        1100
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 107
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": [
+        "down",
+        true,
+        16,
+        "white"
+      ],
+      "widgets_values_named": {
+        "direction": "down",
+        "match_image_size": true,
+        "spacing_width": 16,
+        "spacing_color": "white"
+      },
+      "title": "ASSEMBLE · page"
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        3950,
+        1100
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 109
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "SAVE · four-panel comic page",
+      "properties": {},
+      "widgets_values": [
+        "comic-page-normal"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "comic-page-normal"
+      }
+    },
+    {
+      "id": "caption_A",
+      "type": "TextGenerateV2",
+      "pos": [
+        900,
+        2500
+      ],
+      "size": [
+        420,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "VISUAL REFS A · summarize identity",
+      "inputs": [
+        {
+          "name": "clip",
+          "localized_name": "clip",
+          "type": "CLIP",
+          "link": 139
+        },
+        {
+          "name": "images.image1",
+          "localized_name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 140
+        },
+        {
+          "name": "images.image2",
+          "localized_name": "image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 141
+        },
+        {
+          "name": "images.image3",
+          "localized_name": "image3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 142
+        },
+        {
+          "name": "prompt",
+          "localized_name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "max_length",
+          "localized_name": "max_length",
+          "type": "INT",
+          "widget": {
+            "name": "max_length"
+          },
+          "link": null
+        },
+        {
+          "name": "sampling_mode",
+          "localized_name": "sampling_mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "sampling_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "thinking"
+          },
+          "link": null
+        },
+        {
+          "name": "use_default_template",
+          "localized_name": "use_default_template",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_default_template"
+          },
+          "link": null
+        },
+        {
+          "name": "mtp",
+          "localized_name": "mtp",
+          "type": "COMBO",
+          "widget": {
+            "name": "mtp"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "localized_name": "generated_text",
+          "type": "STRING",
+          "links": [
+            151
+          ]
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextGenerateV2"
+      },
+      "widgets_values": [
+        "These three images show the SAME character A at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        120,
+        "off",
+        false,
+        true,
+        "off"
+      ],
+      "widgets_values_named": {
+        "prompt": "These three images show the SAME character A at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        "max_length": 120,
+        "sampling_mode": "off",
+        "thinking": false,
+        "use_default_template": true,
+        "mtp": "off"
+      }
+    },
+    {
+      "id": "caption_B",
+      "type": "TextGenerateV2",
+      "pos": [
+        1400,
+        2500
+      ],
+      "size": [
+        420,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "VISUAL REFS B · summarize identity",
+      "inputs": [
+        {
+          "name": "clip",
+          "localized_name": "clip",
+          "type": "CLIP",
+          "link": 143
+        },
+        {
+          "name": "images.image1",
+          "localized_name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 144
+        },
+        {
+          "name": "images.image2",
+          "localized_name": "image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 145
+        },
+        {
+          "name": "images.image3",
+          "localized_name": "image3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 146
+        },
+        {
+          "name": "prompt",
+          "localized_name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "max_length",
+          "localized_name": "max_length",
+          "type": "INT",
+          "widget": {
+            "name": "max_length"
+          },
+          "link": null
+        },
+        {
+          "name": "sampling_mode",
+          "localized_name": "sampling_mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "sampling_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "thinking"
+          },
+          "link": null
+        },
+        {
+          "name": "use_default_template",
+          "localized_name": "use_default_template",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_default_template"
+          },
+          "link": null
+        },
+        {
+          "name": "mtp",
+          "localized_name": "mtp",
+          "type": "COMBO",
+          "widget": {
+            "name": "mtp"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "localized_name": "generated_text",
+          "type": "STRING",
+          "links": [
+            152
+          ]
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextGenerateV2"
+      },
+      "widgets_values": [
+        "These three images show the SAME character B at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        120,
+        "off",
+        false,
+        true,
+        "off"
+      ],
+      "widgets_values_named": {
+        "prompt": "These three images show the SAME character B at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        "max_length": 120,
+        "sampling_mode": "off",
+        "thinking": false,
+        "use_default_template": true,
+        "mtp": "off"
+      }
+    },
+    {
+      "id": "caption_C",
+      "type": "TextGenerateV2",
+      "pos": [
+        1900,
+        2500
+      ],
+      "size": [
+        420,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "VISUAL REFS C · summarize identity",
+      "inputs": [
+        {
+          "name": "clip",
+          "localized_name": "clip",
+          "type": "CLIP",
+          "link": 147
+        },
+        {
+          "name": "images.image1",
+          "localized_name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 148
+        },
+        {
+          "name": "images.image2",
+          "localized_name": "image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 149
+        },
+        {
+          "name": "images.image3",
+          "localized_name": "image3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 150
+        },
+        {
+          "name": "prompt",
+          "localized_name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "max_length",
+          "localized_name": "max_length",
+          "type": "INT",
+          "widget": {
+            "name": "max_length"
+          },
+          "link": null
+        },
+        {
+          "name": "sampling_mode",
+          "localized_name": "sampling_mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "sampling_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "thinking"
+          },
+          "link": null
+        },
+        {
+          "name": "use_default_template",
+          "localized_name": "use_default_template",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_default_template"
+          },
+          "link": null
+        },
+        {
+          "name": "mtp",
+          "localized_name": "mtp",
+          "type": "COMBO",
+          "widget": {
+            "name": "mtp"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "localized_name": "generated_text",
+          "type": "STRING",
+          "links": [
+            154,
+            159
+          ]
+        },
+        {
+          "name": "thinking",
+          "localized_name": "thinking",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextGenerateV2"
+      },
+      "widgets_values": [
+        "These three images show the SAME character C at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        120,
+        "off",
+        false,
+        true,
+        "off"
+      ],
+      "widgets_values_named": {
+        "prompt": "These three images show the SAME character C at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+        "max_length": 120,
+        "sampling_mode": "off",
+        "thinking": false,
+        "use_default_template": true,
+        "mtp": "off"
+      }
+    },
+    {
+      "id": "caption_AB",
+      "type": "StringConcatenate",
+      "pos": [
+        2450,
+        2500
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "VISUAL REFS · combine A and B",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 151
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 152
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            153,
+            155,
+            157
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        " Character B: "
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "",
+        "delimiter": " Character B: "
+      }
+    },
+    {
+      "id": "caption_ABC",
+      "type": "StringConcatenate",
+      "pos": [
+        2950,
+        2500
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "VISUAL REFS · add C",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 153
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 154
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            161
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        " Character C: "
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "",
+        "delimiter": " Character C: "
+      }
+    },
+    {
+      "id": "scene_1",
+      "type": "StringConcatenate",
+      "pos": [
+        1800,
+        890
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "EDIT PANEL 1 · scene and design",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 155
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            156
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "",
+        " Visual identity: "
+      ],
+      "widgets_values_named": {
+        "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "string_b": "",
+        "delimiter": " Visual identity: "
+      }
+    },
+    {
+      "id": "scene_2",
+      "type": "StringConcatenate",
+      "pos": [
+        1800,
+        1280
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "EDIT PANEL 2 · scene and design",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 157
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            158
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "",
+        " Visual identity: "
+      ],
+      "widgets_values_named": {
+        "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "string_b": "",
+        "delimiter": " Visual identity: "
+      }
+    },
+    {
+      "id": "scene_3",
+      "type": "StringConcatenate",
+      "pos": [
+        1800,
+        1670
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "EDIT PANEL 3 · scene and design",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 159
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            160
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "",
+        " Visual identity: "
+      ],
+      "widgets_values_named": {
+        "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "string_b": "",
+        "delimiter": " Visual identity: "
+      }
+    },
+    {
+      "id": "scene_4",
+      "type": "StringConcatenate",
+      "pos": [
+        1800,
+        2060
+      ],
+      "size": [
+        430,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "EDIT PANEL 4 · scene and design",
+      "inputs": [
+        {
+          "name": "string_a",
+          "localized_name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": null
+        },
+        {
+          "name": "string_b",
+          "localized_name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 161
+        },
+        {
+          "name": "delimiter",
+          "localized_name": "delimiter",
+          "type": "STRING",
+          "widget": {
+            "name": "delimiter"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": [
+            162
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "",
+        " Visual identity: "
+      ],
+      "widgets_values_named": {
+        "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+        "string_b": "",
+        "delimiter": " Visual identity: "
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      "57_28",
+      0,
+      "57_11",
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      "57_30",
+      0,
+      "57_27_p1",
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      "57_27_p1",
+      0,
+      "57_33_p1",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      "57_27_p1",
+      0,
+      "57_3_p1",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      "57_33_p1",
+      0,
+      "57_3_p1",
+      2,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      "57_11",
+      0,
+      "57_3_p1",
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      "57_13_p1",
+      0,
+      "57_3_p1",
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      "57_3_p1",
+      0,
+      "57_8_p1",
+      0,
+      "LATENT"
+    ],
+    [
+      10,
+      "57_29",
+      0,
+      "57_8_p1",
+      1,
+      "VAE"
+    ],
+    [
+      28,
+      "57_30",
+      0,
+      "57_27_p2",
+      0,
+      "CLIP"
+    ],
+    [
+      29,
+      "57_27_p2",
+      0,
+      "57_33_p2",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      "57_27_p2",
+      0,
+      "57_3_p2",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      "57_33_p2",
+      0,
+      "57_3_p2",
+      2,
+      "CONDITIONING"
+    ],
+    [
+      32,
+      "57_11",
+      0,
+      "57_3_p2",
+      0,
+      "MODEL"
+    ],
+    [
+      33,
+      "57_13_p2",
+      0,
+      "57_3_p2",
+      3,
+      "LATENT"
+    ],
+    [
+      34,
+      "57_3_p2",
+      0,
+      "57_8_p2",
+      0,
+      "LATENT"
+    ],
+    [
+      35,
+      "57_29",
+      0,
+      "57_8_p2",
+      1,
+      "VAE"
+    ],
+    [
+      53,
+      "57_30",
+      0,
+      "57_27_p3",
+      0,
+      "CLIP"
+    ],
+    [
+      54,
+      "57_27_p3",
+      0,
+      "57_33_p3",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      55,
+      "57_27_p3",
+      0,
+      "57_3_p3",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      56,
+      "57_33_p3",
+      0,
+      "57_3_p3",
+      2,
+      "CONDITIONING"
+    ],
+    [
+      57,
+      "57_11",
+      0,
+      "57_3_p3",
+      0,
+      "MODEL"
+    ],
+    [
+      58,
+      "57_13_p3",
+      0,
+      "57_3_p3",
+      3,
+      "LATENT"
+    ],
+    [
+      59,
+      "57_3_p3",
+      0,
+      "57_8_p3",
+      0,
+      "LATENT"
+    ],
+    [
+      60,
+      "57_29",
+      0,
+      "57_8_p3",
+      1,
+      "VAE"
+    ],
+    [
+      76,
+      "57_30",
+      0,
+      "57_27_p4",
+      0,
+      "CLIP"
+    ],
+    [
+      77,
+      "57_27_p4",
+      0,
+      "57_33_p4",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      78,
+      "57_27_p4",
+      0,
+      "57_3_p4",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      79,
+      "57_33_p4",
+      0,
+      "57_3_p4",
+      2,
+      "CONDITIONING"
+    ],
+    [
+      80,
+      "57_11",
+      0,
+      "57_3_p4",
+      0,
+      "MODEL"
+    ],
+    [
+      81,
+      "57_13_p4",
+      0,
+      "57_3_p4",
+      3,
+      "LATENT"
+    ],
+    [
+      82,
+      "57_3_p4",
+      0,
+      "57_8_p4",
+      0,
+      "LATENT"
+    ],
+    [
+      83,
+      "57_29",
+      0,
+      "57_8_p4",
+      1,
+      "VAE"
+    ],
+    [
+      107,
+      "row-top",
+      0,
+      "page",
+      0,
+      "IMAGE"
+    ],
+    [
+      108,
+      "row-bottom",
+      0,
+      "page",
+      1,
+      "IMAGE"
+    ],
+    [
+      109,
+      "page",
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      139,
+      "459_453",
+      0,
+      "caption_A",
+      0,
+      "CLIP"
+    ],
+    [
+      140,
+      600,
+      0,
+      "caption_A",
+      1,
+      "IMAGE"
+    ],
+    [
+      141,
+      601,
+      0,
+      "caption_A",
+      2,
+      "IMAGE"
+    ],
+    [
+      142,
+      602,
+      0,
+      "caption_A",
+      3,
+      "IMAGE"
+    ],
+    [
+      143,
+      "459_453",
+      0,
+      "caption_B",
+      0,
+      "CLIP"
+    ],
+    [
+      144,
+      603,
+      0,
+      "caption_B",
+      1,
+      "IMAGE"
+    ],
+    [
+      145,
+      604,
+      0,
+      "caption_B",
+      2,
+      "IMAGE"
+    ],
+    [
+      146,
+      605,
+      0,
+      "caption_B",
+      3,
+      "IMAGE"
+    ],
+    [
+      147,
+      "459_453",
+      0,
+      "caption_C",
+      0,
+      "CLIP"
+    ],
+    [
+      148,
+      606,
+      0,
+      "caption_C",
+      1,
+      "IMAGE"
+    ],
+    [
+      149,
+      607,
+      0,
+      "caption_C",
+      2,
+      "IMAGE"
+    ],
+    [
+      150,
+      608,
+      0,
+      "caption_C",
+      3,
+      "IMAGE"
+    ],
+    [
+      151,
+      "caption_A",
+      0,
+      "caption_AB",
+      0,
+      "STRING"
+    ],
+    [
+      152,
+      "caption_B",
+      0,
+      "caption_AB",
+      1,
+      "STRING"
+    ],
+    [
+      153,
+      "caption_AB",
+      0,
+      "caption_ABC",
+      0,
+      "STRING"
+    ],
+    [
+      154,
+      "caption_C",
+      0,
+      "caption_ABC",
+      1,
+      "STRING"
+    ],
+    [
+      155,
+      "caption_AB",
+      0,
+      "scene_1",
+      1,
+      "STRING"
+    ],
+    [
+      156,
+      "scene_1",
+      0,
+      "57_27_p1",
+      1,
+      "STRING"
+    ],
+    [
+      157,
+      "caption_AB",
+      0,
+      "scene_2",
+      1,
+      "STRING"
+    ],
+    [
+      158,
+      "scene_2",
+      0,
+      "57_27_p2",
+      1,
+      "STRING"
+    ],
+    [
+      159,
+      "caption_C",
+      0,
+      "scene_3",
+      1,
+      "STRING"
+    ],
+    [
+      160,
+      "scene_3",
+      0,
+      "57_27_p3",
+      1,
+      "STRING"
+    ],
+    [
+      161,
+      "caption_ABC",
+      0,
+      "scene_4",
+      1,
+      "STRING"
+    ],
+    [
+      162,
+      "scene_4",
+      0,
+      "57_27_p4",
+      1,
+      "STRING"
+    ],
+    [
+      163,
+      "57_8_p1",
+      0,
+      "row-top",
+      0,
+      "IMAGE"
+    ],
+    [
+      164,
+      "57_8_p2",
+      0,
+      "row-top",
+      1,
+      "IMAGE"
+    ],
+    [
+      165,
+      "57_8_p3",
+      0,
+      "row-bottom",
+      0,
+      "IMAGE"
+    ],
+    [
+      166,
+      "57_8_p4",
+      0,
+      "row-bottom",
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -1,0 +1,731 @@
+{
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "comic-page-regent-hotel",
+      "images": [
+        "page",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE · four-panel comic page"
+    }
+  },
+  "600": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "iona-bell-view-01.png"
+    },
+    "_meta": {
+      "title": "CHAR A · face"
+    }
+  },
+  "601": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "iona-bell-view-04.png"
+    },
+    "_meta": {
+      "title": "CHAR A · expression"
+    }
+  },
+  "602": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "iona-bell-view-09.png"
+    },
+    "_meta": {
+      "title": "CHAR A · optional third"
+    }
+  },
+  "603": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dev-arora-view-01.png"
+    },
+    "_meta": {
+      "title": "CHAR B · face"
+    }
+  },
+  "604": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dev-arora-view-04.png"
+    },
+    "_meta": {
+      "title": "CHAR B · expression"
+    }
+  },
+  "605": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dev-arora-view-09.png"
+    },
+    "_meta": {
+      "title": "CHAR B · optional third"
+    }
+  },
+  "606": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "saffron-pike-view-01.png"
+    },
+    "_meta": {
+      "title": "CHAR C · face"
+    }
+  },
+  "607": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "saffron-pike-view-04.png"
+    },
+    "_meta": {
+      "title": "CHAR C · expression"
+    }
+  },
+  "608": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "saffron-pike-view-09.png"
+    },
+    "_meta": {
+      "title": "CHAR C · optional third"
+    }
+  },
+  "57_30": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "57_29": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "57_28": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "UNETLoader"
+    }
+  },
+  "57_11": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "57_28",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "459_453": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "57_27_p1": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "scene_1",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PANEL 1 · scene and camera"
+    }
+  },
+  "57_33_p1": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "57_27_p1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "57_13_p1": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "57_3_p1": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 101,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p1",
+        0
+      ],
+      "negative": [
+        "57_33_p1",
+        0
+      ],
+      "latent_image": [
+        "57_13_p1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_8_p1": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "57_3_p1",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "57_27_p2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "scene_2",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PANEL 2 · scene and camera"
+    }
+  },
+  "57_33_p2": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "57_27_p2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "57_13_p2": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "57_3_p2": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 102,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p2",
+        0
+      ],
+      "negative": [
+        "57_33_p2",
+        0
+      ],
+      "latent_image": [
+        "57_13_p2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_8_p2": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "57_3_p2",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "57_27_p3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "scene_3",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PANEL 3 · scene and camera"
+    }
+  },
+  "57_33_p3": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "57_27_p3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "57_13_p3": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "57_3_p3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 103,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p3",
+        0
+      ],
+      "negative": [
+        "57_33_p3",
+        0
+      ],
+      "latent_image": [
+        "57_13_p3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_8_p3": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "57_3_p3",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "57_27_p4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "scene_4",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PANEL 4 · scene and camera"
+    }
+  },
+  "57_33_p4": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "57_27_p4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "57_13_p4": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "57_3_p4": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 104,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "57_27_p4",
+        0
+      ],
+      "negative": [
+        "57_33_p4",
+        0
+      ],
+      "latent_image": [
+        "57_13_p4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "57_8_p4": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "57_3_p4",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "row-top": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "57_8_p1",
+        0
+      ],
+      "image2": [
+        "57_8_p2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ASSEMBLE · row-top"
+    }
+  },
+  "row-bottom": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "57_8_p3",
+        0
+      ],
+      "image2": [
+        "57_8_p4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ASSEMBLE · row-bottom"
+    }
+  },
+  "page": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row-top",
+        0
+      ],
+      "image2": [
+        "row-bottom",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ASSEMBLE · page"
+    }
+  },
+  "caption_A": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "prompt": "These three images show the SAME character A at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+      "max_length": 120,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "off",
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image1": [
+        "600",
+        0
+      ],
+      "images.image2": [
+        "601",
+        0
+      ],
+      "images.image3": [
+        "602",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VISUAL REFS A · summarize identity"
+    }
+  },
+  "caption_B": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "prompt": "These three images show the SAME character B at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+      "max_length": 120,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "off",
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image1": [
+        "603",
+        0
+      ],
+      "images.image2": [
+        "604",
+        0
+      ],
+      "images.image3": [
+        "605",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VISUAL REFS B · summarize identity"
+    }
+  },
+  "caption_C": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "prompt": "These three images show the SAME character C at different angles. Describe stable hairstyle, skin tone, facial traits, distinguishing marks, clothing and palette in ONE concise sentence. Do not describe frames, views, borders or background.",
+      "max_length": 120,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "off",
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image1": [
+        "606",
+        0
+      ],
+      "images.image2": [
+        "607",
+        0
+      ],
+      "images.image3": [
+        "608",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VISUAL REFS C · summarize identity"
+    }
+  },
+  "caption_AB": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "caption_A",
+        0
+      ],
+      "string_b": [
+        "caption_B",
+        0
+      ],
+      "delimiter": " Character B: "
+    },
+    "_meta": {
+      "title": "VISUAL REFS · combine A and B"
+    }
+  },
+  "caption_ABC": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "caption_AB",
+        0
+      ],
+      "string_b": [
+        "caption_C",
+        0
+      ],
+      "delimiter": " Character C: "
+    },
+    "_meta": {
+      "title": "VISUAL REFS · add C"
+    }
+  },
+  "scene_1": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": "Single uninterrupted cinematic illustration at the Regent Hotel gala, bold hand-inked contours, restrained crosshatching, muted charcoal and brass palette, cinematic lamplight, consistent faces and outfits, no printed words or speech bubbles. One camera angle and ONE scene filling the entire canvas. No split screen, no internal borders, no inset images, no grids, no contact sheets, no repetitions. A is Iona Bell, older woman with silver braided crown, ochre waistcoat, glasses and pocket watch. B is Dev Arora, adult man with black hair and a white temple streak, deep teal work coat. Iona Bell and Dev Arora, clearly distinct adult guests, walk through the Regent Hotel corridor toward the diamond showcase; gala decor, nighttime, neither touches it. Make the complete frame one continuous scene, never a collage.",
+      "string_b": [
+        "caption_AB",
+        0
+      ],
+      "delimiter": " Visual identity: "
+    },
+    "_meta": {
+      "title": "EDIT PANEL 1 · scene and design"
+    }
+  },
+  "scene_2": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": "Single uninterrupted cinematic illustration at the Regent Hotel gala, bold hand-inked contours, restrained crosshatching, muted charcoal and brass palette, cinematic lamplight, consistent faces and outfits, no printed words or speech bubbles. One camera angle and ONE scene filling the entire canvas. No split screen, no internal borders, no inset images, no grids, no contact sheets, no repetitions. A is Iona Bell, older woman with silver braided crown, ochre waistcoat, glasses and pocket watch. B is Dev Arora, adult man with black hair and a white temple streak, deep teal work coat. The gala lights fail for nine seconds; Iona and Dev turn toward the darkened showcase, startled, no thief visible. Make the complete frame one continuous scene, never a collage.",
+      "string_b": [
+        "caption_AB",
+        0
+      ],
+      "delimiter": " Visual identity: "
+    },
+    "_meta": {
+      "title": "EDIT PANEL 2 · scene and design"
+    }
+  },
+  "scene_3": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": "Single uninterrupted cinematic illustration at the Regent Hotel gala, bold hand-inked contours, restrained crosshatching, muted charcoal and brass palette, cinematic lamplight, consistent faces and outfits, no printed words or speech bubbles. One camera angle and ONE scene filling the entire canvas. No split screen, no internal borders, no inset images, no grids, no contact sheets, no repetitions. C is Saffron Pike, adult person with auburn curls shaved on one side, plum cape and pressed-flower pin. Saffron Pike stands alone by the conservatory doorway during the blackout; rain beyond the windows, wary expression, no new clue. Make the complete frame one continuous scene, never a collage.",
+      "string_b": [
+        "caption_C",
+        0
+      ],
+      "delimiter": " Visual identity: "
+    },
+    "_meta": {
+      "title": "EDIT PANEL 3 · scene and design"
+    }
+  },
+  "scene_4": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": "Single uninterrupted cinematic illustration at the Regent Hotel gala, bold hand-inked contours, restrained crosshatching, muted charcoal and brass palette, cinematic lamplight, consistent faces and outfits, no printed words or speech bubbles. One camera angle and ONE scene filling the entire canvas. No split screen, no internal borders, no inset images, no grids, no contact sheets, no repetitions. A is Iona Bell, older woman with silver braided crown, ochre waistcoat, glasses and pocket watch. B is Dev Arora, adult man with black hair and a white temple streak, deep teal work coat. C is Saffron Pike, adult person with auburn curls shaved on one side, plum cape and pressed-flower pin. After lights return, Iona, Dev and Saffron gather at a distance from the empty showcase; no thief or invented evidence. Make the complete frame one continuous scene, never a collage.",
+      "string_b": [
+        "caption_ABC",
+        0
+      ],
+      "delimiter": " Visual identity: "
+    },
+    "_meta": {
+      "title": "EDIT PANEL 4 · scene and design"
+    }
+  }
+}

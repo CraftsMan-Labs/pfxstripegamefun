@@ -1,0 +1,2164 @@
+{
+  "57_30": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "57_29": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "57_28": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "UNETLoader"
+    }
+  },
+  "459_451": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "UNETLoader"
+    }
+  },
+  "459_453": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "459_454": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "459_502": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+    },
+    "_meta": {
+      "title": "ManualSigmas"
+    }
+  },
+  "459_503": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "57_11": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "57_28",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "459_469": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "459_451",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QwenImage21Cache"
+    }
+  },
+  "input_identity": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Mara Vale; adult woman, approximately 42; short silver curls with a darker undercut; warm brown eyes; a small scar through the left eyebrow; angular nose; serious expression. Same single person in every view."
+    },
+    "_meta": {
+      "title": "EDIT · name / age / face / hair / unique marks"
+    }
+  },
+  "input_costume": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Cobalt-blue scarf, charcoal leather jacket with silver zipper, black shirt, dark slim trousers, flat black boots. Exactly this outfit and color palette in every view."
+    },
+    "_meta": {
+      "title": "EDIT · outfit / palette / accessories"
+    }
+  },
+  "input_style": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Clean hand-inked graphic-novel concept illustration, consistent stylized anatomy and proportions, neat warm ivory studio backdrop, soft neutral lighting, no text or labels, no extra people."
+    },
+    "_meta": {
+      "title": "EDIT · rendering style / background"
+    }
+  },
+  "input_action1": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "ACTION 1: full-body dynamic running pose, looking back over shoulder, blue scarf flowing; one person, entire figure and boots visible, studio background."
+    },
+    "_meta": {
+      "title": "EDIT · action pose 1"
+    }
+  },
+  "input_action2": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "ACTION 2: full-body crouched investigative pose inspecting a clue with one hand, alert face; one person, entire figure and boots visible, studio background."
+    },
+    "_meta": {
+      "title": "EDIT · action pose 2"
+    }
+  },
+  "input_signature": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "SIGNATURE: full-body recognizable heroic stance with crossed arms, weight on one leg, blue scarf over the shoulder, direct confident gaze; one person, entire figure and boots visible, studio background."
+    },
+    "_meta": {
+      "title": "EDIT · signature pose"
+    }
+  },
+  "base_character": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "input_identity",
+        0
+      ],
+      "string_b": [
+        "input_costume",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "CHARACTER · identity + costume"
+    }
+  },
+  "base_style": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_character",
+        0
+      ],
+      "string_b": [
+        "input_style",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "CHARACTER · fixed look + style"
+    }
+  },
+  "view_01": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FACE FRONT: head-and-shoulders close-up, direct eye contact, neutral expression, ears and hairstyle visible; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 01 · face-front"
+    }
+  },
+  "edit_text_01": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_01",
+        0
+      ],
+      "string_b": "Create ONE tight head-and-shoulders face portrait from <image1>; <image2> is the same person full-body identity reference. Face occupies most of frame, shoulders at bottom; NO legs, NO full body, no copy of a sheet.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 01 · identity instructions"
+    }
+  },
+  "noise_01": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2101
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "edit_encode_01": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_01",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "head_scale",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 01 · face-front"
+    }
+  },
+  "guide_01": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_01",
+        0
+      ],
+      "negative": [
+        "edit_encode_01",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_01": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_01",
+        0
+      ],
+      "guider": [
+        "guide_01",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_01",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_01_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_01",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 01 · face-front"
+    }
+  },
+  "save_01": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-face-front",
+      "images": [
+        "view_01_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 01 · face-front"
+    }
+  },
+  "view_02": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FACE THREE-QUARTER: close-up from 45 degrees, head and shoulders, neutral expression, same scar over left eyebrow and hairstyle; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 02 · face-three-quarter"
+    }
+  },
+  "edit_text_02": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_02",
+        0
+      ],
+      "string_b": "Create ONE close-up head-and-shoulders 45-degree left three-quarter face portrait from <image1>; <image2> is the same full-body character identity reference. Clearly rotate the head, keep face and hair, shoulders only, NO legs or second view.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 02 · identity instructions"
+    }
+  },
+  "noise_02": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2102
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "edit_encode_02": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_02",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "head_scale",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 02 · face-three-quarter"
+    }
+  },
+  "guide_02": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_02",
+        0
+      ],
+      "negative": [
+        "edit_encode_02",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_02": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_02",
+        0
+      ],
+      "guider": [
+        "guide_02",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_02",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_02_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_02",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 02 · face-three-quarter"
+    }
+  },
+  "save_02": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-face-three-quarter",
+      "images": [
+        "view_02_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 02 · face-three-quarter"
+    }
+  },
+  "view_03": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FACE PROFILE: head-and-shoulders close-up, left-facing 90-degree side profile, ear and nose silhouette clear, same hairstyle and accessories; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 03 · face-profile"
+    }
+  },
+  "edit_text_03": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_03",
+        0
+      ],
+      "string_b": "Create ONE tight head-and-shoulders LEFT-FACING 90-degree profile portrait from <image1>; <image2> is the same character full-body front for clothing and hair reference only. Keep visible side silhouette, one eye, nose and ear; no front view, no legs, no extra figures.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 03 · identity instructions"
+    }
+  },
+  "noise_03": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2103
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "edit_encode_03": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_03",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "side_head",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 03 · face-profile"
+    }
+  },
+  "guide_03": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_03",
+        0
+      ],
+      "negative": [
+        "edit_encode_03",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_03": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_03",
+        0
+      ],
+      "guider": [
+        "guide_03",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_03",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_03_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_03",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 03 · face-profile"
+    }
+  },
+  "save_03": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-face-profile",
+      "images": [
+        "view_03_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 03 · face-profile"
+    }
+  },
+  "view_04": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FULL BODY FRONT: standing straight facing camera, arms relaxed, entire figure including feet visible, centered; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 04 · body-front"
+    }
+  },
+  "edit_text_04": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_04",
+        0
+      ],
+      "string_b": "Refine <image1> into one clean canonical full-body front character design. Keep exactly one person, one view, the specified costume and face. Studio backdrop, no inset panels.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 04 · identity instructions"
+    }
+  },
+  "latent_04": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "noise_04": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2104
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "draft_text_04": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "view_04",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "DRAFT 04 · body-front"
+    }
+  },
+  "zero_04": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "draft_text_04",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "draft_sample_04": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1104,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "draft_text_04",
+        0
+      ],
+      "negative": [
+        "zero_04",
+        0
+      ],
+      "latent_image": [
+        "latent_04",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "draft_image_04": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "draft_sample_04",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "edit_encode_04": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_04",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "draft_image_04",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 04 · body-front"
+    }
+  },
+  "guide_04": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_04",
+        0
+      ],
+      "negative": [
+        "edit_encode_04",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_04": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_04",
+        0
+      ],
+      "guider": [
+        "guide_04",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_04",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_04_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_04",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 04 · body-front"
+    }
+  },
+  "save_04": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-body-front",
+      "images": [
+        "view_04_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 04 · body-front"
+    }
+  },
+  "view_05": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FULL BODY SIDE: exact 90-degree left-facing profile, arms relaxed, entire figure including feet visible; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 05 · body-side"
+    }
+  },
+  "edit_text_05": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_05",
+        0
+      ],
+      "string_b": "Rotate the SINGLE character in <image1> to a full body 90-degree left-facing side profile. Exactly one person only, one side silhouette, entire figure visible, same outfit and colors, blank background. Do not add a front view or an extra character.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 05 · identity instructions"
+    }
+  },
+  "noise_05": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2105
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "edit_encode_05": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_05",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 05 · body-side"
+    }
+  },
+  "guide_05": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_05",
+        0
+      ],
+      "negative": [
+        "edit_encode_05",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_05": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_05",
+        0
+      ],
+      "guider": [
+        "guide_05",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_05",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_05_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_05",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 05 · body-side"
+    }
+  },
+  "save_05": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-body-side",
+      "images": [
+        "view_05_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 05 · body-side"
+    }
+  },
+  "view_06": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": "FULL BODY BACK: directly rear-facing 180-degree view, show the hairstyle and outfit from behind, entire figure visible, no face visible; one character only.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 06 · body-back"
+    }
+  },
+  "edit_text_06": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_06",
+        0
+      ],
+      "string_b": "Turn <image1> into the requested single view. <image2> is the SAME CHARACTER in the canonical full-body front image. Transfer identity, outfit, silhouette and hairstyle, but follow the requested angle and pose from the draft. Exactly one person, one view, no pasted portraits or inset panels.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 06 · identity instructions"
+    }
+  },
+  "latent_06": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "noise_06": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2106
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "draft_text_06": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "view_06",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "DRAFT 06 · body-back"
+    }
+  },
+  "zero_06": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "draft_text_06",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "draft_sample_06": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1106,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "draft_text_06",
+        0
+      ],
+      "negative": [
+        "zero_06",
+        0
+      ],
+      "latent_image": [
+        "latent_06",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "draft_image_06": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "draft_sample_06",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "edit_encode_06": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_06",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "draft_image_06",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 06 · body-back"
+    }
+  },
+  "guide_06": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_06",
+        0
+      ],
+      "negative": [
+        "edit_encode_06",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_06": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_06",
+        0
+      ],
+      "guider": [
+        "guide_06",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_06",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_06_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_06",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 06 · body-back"
+    }
+  },
+  "save_06": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-body-back",
+      "images": [
+        "view_06_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 06 · body-back"
+    }
+  },
+  "view_07": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": [
+        "input_action1",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 07 · action-run"
+    }
+  },
+  "edit_text_07": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_07",
+        0
+      ],
+      "string_b": "Turn <image1> into the requested single view. <image2> is the SAME CHARACTER in the canonical full-body front image. Transfer identity, outfit, silhouette and hairstyle, but follow the requested angle and pose from the draft. Exactly one person, one view, no pasted portraits or inset panels.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 07 · identity instructions"
+    }
+  },
+  "latent_07": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "noise_07": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2107
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "draft_text_07": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "view_07",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "DRAFT 07 · action-run"
+    }
+  },
+  "zero_07": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "draft_text_07",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "draft_sample_07": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1107,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "draft_text_07",
+        0
+      ],
+      "negative": [
+        "zero_07",
+        0
+      ],
+      "latent_image": [
+        "latent_07",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "draft_image_07": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "draft_sample_07",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "edit_encode_07": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_07",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "draft_image_07",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 07 · action-run"
+    }
+  },
+  "guide_07": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_07",
+        0
+      ],
+      "negative": [
+        "edit_encode_07",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_07": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_07",
+        0
+      ],
+      "guider": [
+        "guide_07",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_07",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_07_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_07",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 07 · action-run"
+    }
+  },
+  "save_07": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-action-run",
+      "images": [
+        "view_07_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 07 · action-run"
+    }
+  },
+  "view_08": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": [
+        "input_action2",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 08 · action-investigate"
+    }
+  },
+  "edit_text_08": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_08",
+        0
+      ],
+      "string_b": "Turn <image1> into the requested single view. <image2> is the SAME CHARACTER in the canonical full-body front image. Transfer identity, outfit, silhouette and hairstyle, but follow the requested angle and pose from the draft. Exactly one person, one view, no pasted portraits or inset panels.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 08 · identity instructions"
+    }
+  },
+  "latent_08": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "noise_08": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2108
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "draft_text_08": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "view_08",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "DRAFT 08 · action-investigate"
+    }
+  },
+  "zero_08": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "draft_text_08",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "draft_sample_08": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1108,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "draft_text_08",
+        0
+      ],
+      "negative": [
+        "zero_08",
+        0
+      ],
+      "latent_image": [
+        "latent_08",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "draft_image_08": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "draft_sample_08",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "edit_encode_08": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_08",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "draft_image_08",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 08 · action-investigate"
+    }
+  },
+  "guide_08": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_08",
+        0
+      ],
+      "negative": [
+        "edit_encode_08",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_08": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_08",
+        0
+      ],
+      "guider": [
+        "guide_08",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_08",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_08_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_08",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 08 · action-investigate"
+    }
+  },
+  "save_08": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-action-investigate",
+      "images": [
+        "view_08_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 08 · action-investigate"
+    }
+  },
+  "view_09": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "base_style",
+        0
+      ],
+      "string_b": [
+        "input_signature",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "VIEW 09 · signature-pose"
+    }
+  },
+  "edit_text_09": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": [
+        "view_09",
+        0
+      ],
+      "string_b": "Turn <image1> into the requested single view. <image2> is the SAME CHARACTER in the canonical full-body front image. Transfer identity, outfit, silhouette and hairstyle, but follow the requested angle and pose from the draft. Exactly one person, one view, no pasted portraits or inset panels.",
+      "delimiter": ". "
+    },
+    "_meta": {
+      "title": "EDIT 09 · identity instructions"
+    }
+  },
+  "latent_09": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 512,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "noise_09": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2109
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "draft_text_09": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "view_09",
+        0
+      ],
+      "clip": [
+        "57_30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "DRAFT 09 · signature-pose"
+    }
+  },
+  "zero_09": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "draft_text_09",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "draft_sample_09": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1109,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57_11",
+        0
+      ],
+      "positive": [
+        "draft_text_09",
+        0
+      ],
+      "negative": [
+        "zero_09",
+        0
+      ],
+      "latent_image": [
+        "latent_09",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "draft_image_09": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "draft_sample_09",
+        0
+      ],
+      "vae": [
+        "57_29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "edit_encode_09": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "prompt": [
+        "edit_text_09",
+        0
+      ],
+      "negative_prompt": "collage, split screen, multiple views, extra person, duplicated arms, pasted photo, inset portrait, cropped feet, lettering",
+      "resolution": 0,
+      "clip": [
+        "459_453",
+        0
+      ],
+      "images.image_1": [
+        "draft_image_09",
+        0
+      ],
+      "images.image_2": [
+        "view_04_image",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 09 · signature-pose"
+    }
+  },
+  "guide_09": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "459_469",
+        0
+      ],
+      "positive": [
+        "edit_encode_09",
+        0
+      ],
+      "negative": [
+        "edit_encode_09",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "edit_sample_09": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise_09",
+        0
+      ],
+      "guider": [
+        "guide_09",
+        0
+      ],
+      "sampler": [
+        "459_503",
+        0
+      ],
+      "sigmas": [
+        "459_502",
+        0
+      ],
+      "latent_image": [
+        "edit_encode_09",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "view_09_image": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "edit_sample_09",
+        0
+      ],
+      "vae": [
+        "459_454",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RESULT 09 · signature-pose"
+    }
+  },
+  "save_09": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-signature-pose",
+      "images": [
+        "view_09_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE 09 · signature-pose"
+    }
+  },
+  "row_1_pair": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "view_01_image",
+        0
+      ],
+      "image2": [
+        "view_02_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 1 pair"
+    }
+  },
+  "row_1": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row_1_pair",
+        0
+      ],
+      "image2": [
+        "view_03_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 1"
+    }
+  },
+  "row_2_pair": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "view_04_image",
+        0
+      ],
+      "image2": [
+        "view_05_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 2 pair"
+    }
+  },
+  "row_2": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row_2_pair",
+        0
+      ],
+      "image2": [
+        "view_06_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 2"
+    }
+  },
+  "row_3_pair": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "view_07_image",
+        0
+      ],
+      "image2": [
+        "view_08_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 3 pair"
+    }
+  },
+  "row_3": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row_3_pair",
+        0
+      ],
+      "image2": [
+        "view_09_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · row 3"
+    }
+  },
+  "sheet_top": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "row_1",
+        0
+      ],
+      "image2": [
+        "row_2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · top two rows"
+    }
+  },
+  "sheet_all": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 16,
+      "spacing_color": "white",
+      "image1": [
+        "sheet_top",
+        0
+      ],
+      "image2": [
+        "row_3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SHEET · all nine views"
+    }
+  },
+  "save_sheet": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "character-design-sheet",
+      "images": [
+        "sheet_all",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SAVE · nine-view character sheet"
+    }
+  },
+  "head_crop": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "width": 200,
+      "height": 250,
+      "x": 156,
+      "y": 0,
+      "image": [
+        "view_04_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "FACE · crop canonical head (adjust if off-center)"
+    }
+  },
+  "head_scale": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 640,
+      "crop": "center",
+      "image": [
+        "head_crop",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "FACE · scale portrait"
+    }
+  },
+  "side_crop": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "width": 200,
+      "height": 250,
+      "x": 156,
+      "y": 0,
+      "image": [
+        "view_05_image",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PROFILE · crop side head (adjust if off-center)"
+    }
+  },
+  "side_head": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 640,
+      "crop": "center",
+      "image": [
+        "side_crop",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "PROFILE · scale portrait"
+    }
+  }
+}

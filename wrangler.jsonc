@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plot-tax",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  // Host/stage/phone views live in public/ (Workers Static Assets); the Worker
+  // only answers /api/* and forwards everything else to assets.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DIRECTORY", "class_name": "Directory" },
+      { "name": "ROOM", "class_name": "Room" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      // SQLite-backed DOs: transactions and constraints guard credits,
+      // unique action submissions, and once-only payment fulfillment.
+      "new_sqlite_classes": ["Directory", "Room"]
+    }
+  ],
+  "observability": { "enabled": true },
+  // Secrets are NOT stored here: HOST_PASSWORD / DEMO_PASSWORD and optional
+  // Stripe settings come from `.dev.vars` locally (see .dev.vars.example).
+  "vars": {}
+}

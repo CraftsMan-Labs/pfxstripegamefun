@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Plot Tax — A story a room writes together</title>
+  <meta name="description" content="A collaborative page-by-page story game for one host and two to fourteen characters. The host sets the plot; everyone else writes anonymous actions, page by page." />
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="marquee">
+    <span class="marquee__kicker">A collaborative story game</span>
+    <h1 class="marquee__title"><a href="/">Plot Tax</a></h1>
+    <p class="marquee__tagline">One host sets the plot. Every character acts, page by page — anonymously, in their own words.</p>
+  </header>
+
+  <main id="main">
+    <div class="cards">
+      <form id="host-form" class="card" autocomplete="on">
+        <h2 class="card__title">Host a room</h2>
+        <p class="card__hint">Open a room with the host password, choose how many characters it takes, and write the base plot your players will act inside.</p>
+        <div class="field">
+          <label for="host-password">Host password</label>
+          <input id="host-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
+        </div>
+        <div class="field">
+          <label for="host-count">Characters to seat</label>
+          <input id="host-count" name="characterCount" type="number" inputmode="numeric" min="2" max="14" step="1" value="4" required />
+          <p class="field__note">2–14 players, plus you as host.</p>
+        </div>
+        <div class="field">
+          <label for="host-plot">Base plot</label>
+          <textarea id="host-plot" name="plot" rows="5" minlength="20" maxlength="1200" required placeholder="The situation everyone inherits — setting, stakes, the open question. Nothing is written for you; your players move it."></textarea>
+          <p class="field__note"><span id="plot-count">0</span>/1200 · 20 characters minimum</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Open a room</button>
+        <p class="status sr-only" id="host-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <form id="join-form" class="card" autocomplete="on">
+        <h2 class="card__title">Join as a character</h2>
+        <p class="card__hint">Get the room code and shared password from your host, or scan the QR. Each player needs a different device or browser profile; private windows may share a session. Actions are published without names.</p>
+        <div class="field">
+          <label for="join-code">Room code</label>
+          <input id="join-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="8" required placeholder="E.G. K7QX2M" />
+        </div>
+        <div class="field">
+          <label for="join-nickname">Your nickname</label>
+          <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
+        </div>
+        <div class="field">
+          <label for="join-password">Room password</label>
+          <input id="join-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
+        </div>
+        <div class="field">
+          <label for="join-char-name">Character name</label>
+          <input id="join-char-name" name="charname" type="text" autocomplete="off" maxlength="40" required placeholder="e.g. Inspector Dusk" />
+        </div>
+        <div class="field">
+          <label for="join-char-desc">Character description</label>
+          <textarea id="join-char-desc" name="chardesc" rows="3" minlength="10" maxlength="300" required placeholder="Who they are, how they look, what they want. The cast sees this sheet; page actions stay anonymous."></textarea>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Take a seat</button>
+        <p class="status sr-only" id="join-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <section id="recent-section" class="card" hidden>
+      <h2 class="card__title">Recent rooms</h2>
+      <p class="card__hint">Jump back into a room you opened on this device. Your seat comes from the room's session cookie.</p>
+      <ul class="roster" id="recent-list"></ul>
+    </section>
+
+    <p class="fineprint">
+      Each page every character files one free action. Miracles cost credits (up to two per ten pages);
+      credit packs are purchased through Stripe Checkout and nothing is charged unless you complete it there.
+      No account, no email: just a password your host trusts.
+    </p>
+  </main>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Plot Tax — Your seat</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="marquee marquee--tight">
+    <span class="marquee__kicker">A room-written story</span>
+    <h1 class="marquee__title"><a href="/">Plot Tax</a></h1>
+  </header>
+
+  <nav class="hud" aria-label="Room status">
+    <a class="hud__brand" href="/">Plot&nbsp;Tax</a>
+    <span class="chip chip--code" id="hud-code">——</span>
+    <span class="chip" id="hud-page"></span>
+    <span class="chip" id="hud-phase"></span>
+    <span class="hud__spacer"></span>
+    <span class="chip" id="hud-credits" title="Credits pay for miracles on the page">credits · <strong id="hud-credits-count">0</strong></span>
+    <span class="conn conn--offline" id="conn"><span class="conn__dot" aria-hidden="true"></span><span class="conn__label">Offline</span></span>
+  </nav>
+
+  <main id="main">
+    <!-- Shown when there is no valid session for this room yet. -->
+    <section id="join-view" class="card" hidden>
+      <h2 class="card__title">Take a seat</h2>
+      <p class="card__hint" id="join-reason">Enter your room code, password, and character. Each player needs a different device or browser profile.</p>
+      <form id="join-form" autocomplete="on">
+        <div class="field">
+          <label for="join-code">Room code</label>
+          <input id="join-code" name="code" type="text" autocapitalize="characters" spellcheck="false" maxlength="8" required placeholder="E.G. K7QX2M" />
+        </div>
+        <div class="field">
+          <label for="join-nickname">Your nickname</label>
+          <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
+        </div>
+        <div class="field">
+          <label for="join-password">Room password</label>
+          <input id="join-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
+        </div>
+        <div class="field">
+          <label for="join-char-name">Character name</label>
+          <input id="join-char-name" name="charname" type="text" autocomplete="off" maxlength="40" required placeholder="e.g. Inspector Dusk" />
+        </div>
+        <div class="field">
+          <label for="join-char-desc">Character description</label>
+          <textarea id="join-char-desc" name="chardesc" rows="3" minlength="10" maxlength="300" required placeholder="Who they are, how they look, what they want. The cast sees this sheet; page actions stay anonymous."></textarea>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Take a seat</button>
+        <p class="status sr-only" id="join-status" role="status" aria-live="polite"></p>
+      </form>
+      <hr class="perf" />
+      <p class="muted" style="font-size:.85rem; margin:0;">Already seated here? This browser returns to its existing character. For another character, use a different device or browser profile; private windows may share a session.</p>
+    </section>
+
+    <!-- Live game view -->
+    <div id="play-view" hidden>
+      <p class="banner" id="phase-banner" role="status" aria-live="polite"></p>
+
+      <section class="card" id="role-panel" hidden>
+        <h2 class="card__title">Your private role</h2>
+        <p class="card__hint" id="role-copy" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="act-panel">
+        <h2 class="card__title">Your move, <span id="char-name-label">character</span></h2>
+        <p class="card__hint" id="collect-note">Every page, you file one free action for your character. The host publishes everything without names — the room will not know it was you.</p>
+
+        <div class="field">
+          <label for="action-text">Action (free, once per page)</label>
+          <textarea id="action-text" maxlength="500" placeholder="What your character does or says on this page."></textarea>
+        </div>
+        <button class="btn btn--primary" type="button" id="action-submit">Add your action</button>
+        <p class="status" id="action-status" role="status" aria-live="polite"></p>
+
+        <hr class="perf" />
+
+        <div class="field">
+          <label for="miracle-text">Miracle (optional — costs 2 credits)</label>
+          <textarea id="miracle-text" maxlength="500" placeholder="A small impossible gift you ask the story to grant."></textarea>
+        </div>
+        <button class="btn btn--ghost" type="button" id="miracle-submit">Request a miracle · 2 credits</button>
+        <p class="muted" style="font-size:.8rem" id="miracle-note"></p>
+        <p class="status" id="miracle-status" role="status" aria-live="polite"></p>
+
+        <div id="sabotage-wrap" hidden>
+          <hr class="perf" />
+          <div class="field">
+            <label for="sabotage-text">Disruption (your secret — free, once per ten pages)</label>
+            <textarea id="sabotage-text" maxlength="500" placeholder="Steer the page off course. It reads like anyone’s suggestion — because it is filed anonymously."></textarea>
+          </div>
+          <button class="btn btn--ghost" type="button" id="sabotage-submit">Sabotage · free</button>
+          <p class="muted" style="font-size:.8rem">A disruptive suggestion, not automatic canon — the room is free to ignore it.</p>
+          <p class="status" id="sabotage-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="banner banner--quiet" id="wait-note" hidden></p>
+      </section>
+
+      <section class="card" id="design-panel" hidden>
+        <h2 class="card__title">Your character design</h2>
+        <p class="card__hint">A multi-view reference sheet for your character, generated from your seat description. Only you can see yours.</p>
+        <div class="pill" id="design-status">queued</div>
+        <div class="design__frame" id="design-frame" hidden>
+          <img id="design-image" alt="" />
+        </div>
+        <p class="status" id="design-note" role="status" aria-live="polite"></p>
+      </section>
+
+
+      <section class="card" id="premise-panel">
+        <h2 class="card__title">The premise</h2>
+        <p class="muted" id="room-plot"></p>
+      </section>
+
+      <section class="card" id="cast-panel" hidden>
+        <h2 class="card__title">Cast</h2>
+        <p class="card__hint">Everyone seated, sheets included. Only what they do is anonymous.</p>
+        <div class="sheets" id="cast-list"></div>
+      </section>
+
+      <section class="card history" id="history-panel" hidden>
+        <h2 class="card__title">Story so far</h2>
+        <div id="history"></div>
+      </section>
+
+      <section class="card" id="diary-panel">
+        <h2 class="card__title">Your private diary</h2>
+        <p class="card__hint">Everything you have ever filed, page by page. Only you can read this — published pages never carry your name.</p>
+        <div class="diary__wallet">
+          <span class="muted" id="wallet-note"></span>
+          <button class="btn btn--ghost btn--small" type="button" id="buy-btn">Buy credits</button>
+        </div>
+        <p class="status" id="buy-status" role="status" aria-live="polite"></p>
+        <ul class="diary" id="diary-list"></ul>
+      </section>
+    </div>
+
+    <p class="fineprint">Miracles cost credits (up to two per ten pages); credit packs are purchased through Stripe Checkout. Nothing is charged unless you complete the payment there.</p>
+  </main>
+
+  <p class="sr-only" id="live-region" role="status" aria-live="polite"></p>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/room.js"></script>
+</body>
+</html>
