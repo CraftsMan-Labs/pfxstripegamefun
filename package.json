@@ -1,5 +1,5 @@
 {
-  "name": "plot-tax",
+  "name": "tobeherox",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,8 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "qrcode-generator": "^2.0.4"
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "wrangler": "^4.171.0"

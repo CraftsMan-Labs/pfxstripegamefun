@@ -1,0 +1,29 @@
+{
+  "plot": "A lighthouse wakes after years of silence as travelers find a coded journal inside.",
+  "artStyle": "manga",
+  "characters": [
+    {
+      "name": "Ren",
+      "description": "A careful traveler searching for a lost lighthouse journal. Adult with short dark hair, round spectacles, an indigo raincoat, a pale scarf and a canvas satchel; alert, thoughtful, never reckless."
+    },
+    {
+      "name": "Tala",
+      "description": "An adult coastal mapmaker traveling with Ren, with dark skin, tightly braided hair, a yellow oilskin jacket and a red shoulder bag; practical and quick to notice details."
+    },
+    {
+      "name": "Orin",
+      "description": "An elderly lighthouse keeper with weathered light skin, a white beard, a navy wool cap and a thick grey fisherman's sweater; protective of the coast and its hidden history."
+    }
+  ],
+  "pages": 2,
+  "artScenes": [
+    "In a lighthouse lantern room, an elderly bearded keeper in a wool cap turns a brass lamp lever as the beacon ignites behind him.",
+    "On a coastal path, a young traveler in round spectacles, raincoat and scarf shields his eyes from the distant lighthouse beam.",
+    "Inside an old stone room, a bespectacled young man in a raincoat kneels before an open iron-bound sea chest and lifts a leather journal. Stone walls and a small window surround him.",
+    "At a chart table, a dark-skinned mapmaker with tightly braided hair studies an open coded journal with a pencil in her hand.",
+    "In the lantern room, the bespectacled traveler in a raincoat turns a brass shutter wheel beside the shining lighthouse lens.",
+    "Alone inside a stone cottage, one elderly bearded keeper in a wool cap pulls a stone from the wall, uncovering a flat carving of winding sea channels.",
+    "At a chart table, a dark-skinned woman with braided hair leans over a map and draws a safe route through reef markings with a pen. Her focused face is visible in profile.",
+    "At dusk, the elderly keeper turns the lighthouse wheel while a fishing boat follows its beam toward harbor."
+  ]
+}

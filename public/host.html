@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b0d12" />
-  <title>Plot Tax — Host console</title>
+  <title>ToBeHeroX — Host console</title>
   <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
 </head>
-<body>
+<body class="console-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="marquee marquee--tight">
     <span class="marquee__kicker">Host console</span>
-    <h1 class="marquee__title"><a href="/">Plot Tax</a></h1>
+    <h1 class="marquee__title"><a href="/"><img class="brand-mark" src="/assets/brand-mark.png" alt="" width="32" height="32" />ToBeHeroX</a></h1>
   </header>
 
   <nav class="hud" aria-label="Room status">
-    <a class="hud__brand" href="/">Plot&nbsp;Tax</a>
+    <a class="hud__brand" href="/"><img class="brand-mark brand-mark--small" src="/assets/brand-mark.png" alt="" width="24" height="24" />ToBeHeroX</a>
     <span class="chip chip--code" id="hud-code">——</span>
     <span class="chip" id="hud-page"></span>
     <span class="chip" id="hud-phase"></span>
@@ -37,57 +38,69 @@
       </div>
     </section>
 
-    <div id="console-view" hidden>
-      <p class="banner" id="phase-banner" role="status" aria-live="polite"></p>
+    <div id="console-view" class="console-shell" hidden>
+      <p class="banner console-phase" id="phase-banner" role="status" aria-live="polite"></p>
+      <p class="console-connection-note" id="console-connection-note" role="status" aria-live="polite" hidden></p>
 
-      <section class="card">
-        <h2 class="card__title">Run the story</h2>
-        <p class="card__hint" id="run-hint"></p>
-        <div class="btn-row">
-          <button class="btn btn--primary" type="button" id="start-btn" hidden>Start the story</button>
-          <button class="btn btn--primary" type="button" id="publish-btn" hidden>Publish page</button>
-          <button class="btn btn--primary" type="button" id="next-btn" hidden>Next page</button>
-          <button class="btn btn--danger" type="button" id="close-btn" hidden>Close room</button>
-        </div>
-        <p class="status sr-only" id="control-status" role="status" aria-live="polite"></p>
-      </section>
-
-      <section class="card" id="premise-panel">
-        <h2 class="card__title">The premise</h2>
-        <p class="muted" id="room-plot"></p>
-        <p class="muted" id="room-art-style"></p>
-      </section>
-
-      <section class="card" id="invite-panel">
-        <h2 class="card__title">Seat your characters</h2>
-        <p class="card__hint">Show this on the stage, or send the link. Players sign in to their own accounts and join with the code and one character sheet each.</p>
+      <section class="card console-invite" id="invite-panel">
+        <p class="console-eyebrow" id="invite-kicker">01 / Gather the cast</p>
+        <h2 class="card__title" id="invite-title">Invite your characters</h2>
+        <p class="card__hint" id="invite-hint">Show the code or QR on the stage, or send the link. Each player signs in with their own account and makes one character sheet. The story starts when every seat is filled.</p>
         <p class="code-display" id="big-code" aria-label="Room code"></p>
         <div class="qr-panel">
           <div class="qr-frame" id="qr-frame"><img id="qr-img" alt="QR code linking to the join page for this room" width="168" height="168" /></div>
-          <div style="flex:1 1 220px; min-width: 220px;">
-            <p class="muted" style="margin:0;font-size:.85rem">Join link</p>
+          <div class="console-invite__link">
+            <p class="muted console-invite__label">Join link</p>
             <p class="join-url" id="join-url"></p>
             <div class="btn-row">
               <button class="btn btn--ghost btn--small" type="button" id="copy-link">Copy link</button>
             </div>
-            <p class="status sr-only" id="copy-status" role="status" aria-live="polite"></p>
+            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
 
-      <section class="card" id="cast-panel" hidden>
-        <h2 class="card__title">Cast</h2>
-        <p class="card__hint">Every sheet seated so far. Players see the same list — but what characters do is published without names.</p>
-        <div class="sheets" id="cast-list"></div>
+      <section class="card console-controls" id="run-panel">
+        <p class="console-eyebrow">Room progress</p>
+        <h2 class="card__title">Run the story</h2>
+        <p class="console-progress" id="progress-note"></p>
+        <p class="card__hint" id="run-hint"></p>
+        <div class="btn-row console-controls__actions">
+          <button class="btn btn--primary" type="button" id="start-btn" hidden>Start the story</button>
+          <button class="btn btn--primary" type="button" id="publish-btn" hidden>Publish page</button>
+          <button class="btn btn--primary" type="button" id="next-btn" hidden>Next page</button>
+        </div>
+        <p class="status" id="control-status" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card history" id="history-panel" hidden>
-        <h2 class="card__title">Story so far</h2>
+      <section class="card history console-story" id="history-panel">
+        <p class="console-eyebrow">The shared manuscript</p>
+        <h2 class="card__title">Published pages</h2>
+        <p class="card__hint">Published actions remain readable without sender names. Each page’s four-panel illustration appears here after background generation; the story does not wait for the art.</p>
         <div id="history"></div>
+      </section>
+
+      <div class="console-context">
+        <section class="card console-context__premise" id="premise-panel">
+          <h2 class="card__title">The premise</h2>
+          <p class="muted" id="room-plot"></p>
+          <p class="muted" id="room-art-style"></p>
+        </section>
+        <section class="card console-context__cast" id="cast-panel" hidden>
+          <h2 class="card__title">Public character dossiers</h2>
+          <p class="card__hint">These sheets are shared with players. Private roles, personal diaries and reference art are not shown to hosts.</p>
+          <div class="sheets" id="cast-list"></div>
+        </section>
+      </div>
+
+      <section class="console-close" id="close-panel">
+        <h2 class="console-close__title">End the room</h2>
+        <p class="console-close__hint">Closing stops new actions for everyone. The published pages remain readable.</p>
+        <button class="btn btn--danger" type="button" id="close-btn" hidden>Close room</button>
       </section>
     </div>
 
-    <p class="fineprint">Your host controls follow the account that created this room. Credits buy miracles, not pages — the story belongs to everyone.</p>
+    <p class="fineprint">Your host controls follow the account that created this room. Paid Miracle suggestions do not decide the story — every character's ordinary action is free.</p>
   </main>
 
   <script src="/assets/app.js"></script>

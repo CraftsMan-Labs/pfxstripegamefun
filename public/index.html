@@ -5,32 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b0d12" />
-  <title>Plot Tax — A story a room writes together</title>
+  <title>ToBeHeroX — A story a room writes together</title>
   <meta name="description" content="A collaborative page-by-page story game for one host and two to fourteen characters. The host sets the plot; everyone else writes anonymous actions, page by page." />
   <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
 </head>
-<body>
+<body class="entry-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="marquee">
-    <span class="marquee__kicker">A collaborative story game</span>
-    <h1 class="marquee__title"><a href="/">Plot Tax</a></h1>
-    <p class="marquee__tagline">One host sets the plot. Every character acts, page by page — anonymously, in their own words.</p>
+  <header class="entry-hero">
+    <div class="entry-hero__top">
+      <a class="entry-hero__brand" href="/" aria-label="ToBeHeroX home"><img class="brand-mark" src="/assets/brand-mark.png" alt="" width="32" height="32" />ToBeHeroX</a>
+      <button id="entry-account-trigger" class="entry-hero__account" type="button" aria-controls="account-panel" aria-expanded="false">Sign in / create account</button>
+    </div>
+    <div class="entry-hero__body">
+      <p class="entry-hero__eyebrow">A story written by the room · No. 01</p>
+      <h1 class="entry-hero__title">The plot is set.<br /><em>The next move is yours.</em></h1>
+      <p class="entry-hero__lead">One host opens a story. Every player takes a character and writes one action each page. The host publishes those actions without author names.</p>
+    </div>
+    <div class="entry-hero__mark" aria-hidden="true"><span>?</span><small>AUTHOR / UNKNOWN<br />STORY / UNWRITTEN</small></div>
+    <p class="entry-hero__folio" aria-hidden="true">TO BE HERO X &nbsp;—&nbsp; THE OPENING PAGE</p>
   </header>
 
-  <main id="main">
-    <section class="card account" aria-labelledby="account-title">
-      <h2 class="card__title" id="account-title">Your account</h2>
-      <div id="account-loading" role="status">Checking your sign-in…</div>
-      <div id="account-signed-in" hidden>
-        <p class="card__hint">Signed in as <strong id="account-name"></strong>. Your rooms and character seats follow your account across devices.</p>
-        <button class="btn btn--ghost" id="logout-btn" type="button">Sign out</button>
+  <main id="main" class="entry-main">
+    <section class="entry-paths" aria-labelledby="entry-paths-title">
+      <div class="entry-paths__heading">
+        <p class="entry-kicker">Choose your part</p>
+        <h2 id="entry-paths-title">How will you enter the story?</h2>
       </div>
-      <div id="account-signed-out" hidden>
-        <p class="card__hint">Sign in to host or take one character seat per room. New here? Create an account first.</p>
-        <div class="cards">
-          <form id="login-form" autocomplete="on">
-            <h3>Sign in</h3>
+      <div class="entry-paths__grid">
+        <button id="entry-host-path" class="entry-path entry-path--host" type="button" aria-controls="host-form" aria-pressed="false">
+          <span class="entry-path__number" aria-hidden="true">01 / The premise</span>
+          <span class="entry-path__title">Host a story</span>
+          <span class="entry-path__description">Write the opening situation, choose a visual style for character sheets, and invite 2–14 characters.</span>
+          <span class="entry-path__action" aria-hidden="true">Set the scene →</span>
+        </button>
+        <button id="entry-join-path" class="entry-path entry-path--join" type="button" aria-controls="join-form" aria-pressed="false">
+          <span class="entry-path__number" aria-hidden="true">02 / The character</span>
+          <span class="entry-path__title">Join a story</span>
+          <span class="entry-path__description">Bring a room code or follow the host’s QR link. Make your character, then take a seat.</span>
+          <span class="entry-path__action" aria-hidden="true">Enter the room →</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="entry-workspace" class="entry-workspace" hidden>
+      <div class="entry-workspace__heading">
+        <p class="entry-kicker">Your next chapter</p>
+        <h2 id="entry-context-title" tabindex="-1">Set the scene</h2>
+        <p id="entry-context-description">Sign in or create an account to host. Your room and role stay with that account across devices.</p>
+      </div>
+
+      <section id="account-panel" class="entry-account" aria-labelledby="account-title" hidden>
+        <div class="entry-account__heading">
+          <p class="entry-kicker">Account access</p>
+          <h3 id="account-title">Continue with your account</h3>
+        </div>
+        <div id="account-loading" role="status">Checking your sign-in…</div>
+        <div id="account-signed-in" hidden>
+          <p>Signed in as <strong id="account-name"></strong>. Your rooms and character seats follow this account across devices.</p>
+          <button class="btn btn--ghost" id="logout-btn" type="button">Sign out</button>
+        </div>
+        <div id="account-signed-out" hidden>
+          <p id="entry-auth-prompt">Sign in to continue, or create an account if this is your first story.</p>
+          <div class="entry-account__actions" aria-label="Account options">
+            <button id="entry-login-tab" class="entry-auth-switch" type="button" aria-controls="login-form" aria-pressed="true">Sign in</button>
+            <button id="entry-register-tab" class="entry-auth-switch" type="button" aria-controls="register-form" aria-pressed="false">Create account</button>
+          </div>
+          <form id="login-form" class="entry-auth-form" autocomplete="on">
+            <h4>Welcome back</h4>
             <div class="field">
               <label for="login-username">Username</label>
               <input id="login-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" />
@@ -40,10 +83,10 @@
               <input id="login-password" name="password" type="password" autocomplete="current-password" required />
             </div>
             <button class="btn btn--primary" type="submit">Sign in</button>
-            <p class="status sr-only" id="login-status" role="status" aria-live="polite"></p>
+            <p class="status" id="login-status" role="status" aria-live="polite"></p>
           </form>
-          <form id="register-form" autocomplete="on">
-            <h3>Create an account</h3>
+          <form id="register-form" class="entry-auth-form" autocomplete="on" hidden>
+            <h4>Your first story starts here</h4>
             <div class="field">
               <label for="register-username">Username</label>
               <input id="register-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" aria-describedby="username-help" />
@@ -54,76 +97,85 @@
               <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12" aria-describedby="password-help" />
               <p class="field__note" id="password-help">At least 12 characters.</p>
             </div>
-            <button class="btn btn--primary" type="submit">Register</button>
-            <p class="status sr-only" id="register-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit">Create account</button>
+            <p class="status" id="register-status" role="status" aria-live="polite"></p>
           </form>
         </div>
+        <p class="status" id="account-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="entry-form-shell">
+        <form id="host-form" class="entry-form" autocomplete="on" hidden>
+          <div class="entry-form__heading">
+            <p class="entry-kicker">For the host</p>
+            <h3>Open a room</h3>
+            <p>Set the premise and share the room code with your cast. You host; your guests write their own actions.</p>
+          </div>
+          <div class="field">
+            <label for="host-count">Characters to seat</label>
+            <input id="host-count" name="characterCount" type="number" inputmode="numeric" min="2" max="14" step="1" value="4" required />
+            <p class="field__note">2–14 players, plus you as host.</p>
+          </div>
+          <div class="field">
+            <label for="host-art-style">Character art style</label>
+            <select id="host-art-style" name="artStyle" required>
+              <option value="graphic-novel">Graphic novel · ink &amp; muted color</option>
+              <option value="manga">Japanese manga · monochrome &amp; screentone</option>
+              <option value="manhwa">Korean manhwa · color webtoon</option>
+            </select>
+            <p class="field__note">A room-wide direction for private character reference sheets and four-panel illustrations of published pages. Art generates in the background; published actions remain readable while it is made.</p>
+          </div>
+          <div class="field">
+            <label for="host-plot">Base plot</label>
+            <textarea id="host-plot" name="plot" rows="5" minlength="20" maxlength="1200" required placeholder="The situation everyone inherits — setting, stakes, the open question. Nothing is written for you; your players move it."></textarea>
+            <p class="field__note"><span id="plot-count">0</span>/1200 · 20 characters minimum</p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Open a room</button>
+          <p class="status" id="host-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="join-form" class="entry-form" autocomplete="on" hidden>
+          <div class="entry-form__heading">
+            <p class="entry-kicker">For the character</p>
+            <h3>Take a seat</h3>
+            <p>Enter your host’s room code and introduce your character. If you followed a room link, your code is already here.</p>
+          </div>
+          <div class="field">
+            <label for="join-code">Room code</label>
+            <input id="join-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="8" required placeholder="E.G. K7QX2M" />
+          </div>
+          <div class="field">
+            <label for="join-nickname">Your nickname</label>
+            <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
+          </div>
+          <div class="field">
+            <label for="join-char-name">Character name</label>
+            <input id="join-char-name" name="charname" type="text" autocomplete="off" maxlength="40" required placeholder="e.g. Inspector Dusk" />
+          </div>
+          <div class="field">
+            <label for="join-char-desc">Character description</label>
+            <textarea id="join-char-desc" name="chardesc" rows="3" minlength="10" maxlength="300" required placeholder="Who they are, how they look, what they want. The cast sees this sheet; page actions stay anonymous."></textarea>
+          </div>
+          <p class="entry-form__privacy">The cast sees your character description. Only you see your private role, action diary and reference sheet. Published actions do not carry author names, but writing and context may still reveal who wrote one.</p>
+          <button class="btn btn--primary btn--block" type="submit">Take a seat</button>
+          <p class="status" id="join-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <p class="status sr-only" id="account-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <div class="cards">
-      <form id="host-form" class="card" autocomplete="on">
-        <h2 class="card__title">Host a room</h2>
-        <p class="card__hint">Signed-in hosts choose the number of characters and write the base plot. Your account owns the room on every device.</p>
-        <div class="field">
-          <label for="host-count">Characters to seat</label>
-          <input id="host-count" name="characterCount" type="number" inputmode="numeric" min="2" max="14" step="1" value="4" required />
-          <p class="field__note">2–14 players, plus you as host.</p>
-        </div>
-        <div class="field">
-          <label for="host-art-style">Art style</label>
-          <select id="host-art-style" name="artStyle" required>
-            <option value="graphic-novel">Graphic novel · ink &amp; muted color</option>
-            <option value="manga">Japanese manga · monochrome &amp; screentone</option>
-            <option value="manhwa">Korean manhwa · color webtoon</option>
-          </select>
-          <p class="field__note">One visual direction for every character design in this room.</p>
-        </div>
-        <div class="field">
-          <label for="host-plot">Base plot</label>
-          <textarea id="host-plot" name="plot" rows="5" minlength="20" maxlength="1200" required placeholder="The situation everyone inherits — setting, stakes, the open question. Nothing is written for you; your players move it."></textarea>
-          <p class="field__note"><span id="plot-count">0</span>/1200 · 20 characters minimum</p>
-        </div>
-        <button class="btn btn--primary btn--block" type="submit">Open a room</button>
-        <p class="status sr-only" id="host-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <form id="join-form" class="card" autocomplete="on">
-        <h2 class="card__title">Join as a character</h2>
-        <p class="card__hint">Get the room code or scan the QR from your host. Sign in to take one character seat in this room. Actions are published without names.</p>
-        <div class="field">
-          <label for="join-code">Room code</label>
-          <input id="join-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="8" required placeholder="E.G. K7QX2M" />
-        </div>
-        <div class="field">
-          <label for="join-nickname">Your nickname</label>
-          <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
-        </div>
-        <div class="field">
-          <label for="join-char-name">Character name</label>
-          <input id="join-char-name" name="charname" type="text" autocomplete="off" maxlength="40" required placeholder="e.g. Inspector Dusk" />
-        </div>
-        <div class="field">
-          <label for="join-char-desc">Character description</label>
-          <textarea id="join-char-desc" name="chardesc" rows="3" minlength="10" maxlength="300" required placeholder="Who they are, how they look, what they want. The cast sees this sheet; page actions stay anonymous."></textarea>
-        </div>
-        <button class="btn btn--primary btn--block" type="submit">Take a seat</button>
-        <p class="status sr-only" id="join-status" role="status" aria-live="polite"></p>
-      </form>
     </div>
 
-    <section id="recent-section" class="card" hidden>
-      <h2 class="card__title">Recent rooms</h2>
-      <p class="card__hint">Codes remembered on this device are shortcuts only. Sign in to the account that owns a room or seat to enter it.</p>
+    <section id="recent-section" class="entry-recents" aria-labelledby="recent-title" hidden>
+      <div class="entry-recents__heading">
+        <p class="entry-kicker">From this device</p>
+        <h2 id="recent-title">Recent rooms</h2>
+      </div>
+      <p>Codes remembered here are shortcuts, not access keys. Sign in to the account that owns the room or seat.</p>
       <ul class="roster" id="recent-list"></ul>
     </section>
 
-    <p class="fineprint">
-      Each page every character files one free action. Miracles cost credits (up to two per ten pages);
-      credit packs are purchased through Stripe Checkout and nothing is charged unless you complete it there.
-      Your account restores your role when you sign in on another device.
-    </p>
+    <footer class="entry-footnote">
+      <p>Every character files one free action per page. The host publishes a shuffled set without names and moves the story on; context or writing may still reveal an author.</p>
+      <p>Optional Miracles are paid suggestions, never guaranteed story outcomes. Each test-mode purchase provides one Miracle token for one suggestion; free actions do not require a purchase.</p>
+    </footer>
   </main>
 
   <script src="/assets/app.js"></script>

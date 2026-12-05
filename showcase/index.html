@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c25">
+  <meta name="description" content="A visual tour of ToBeHeroX, a collaborative story-room game. View real screens, see how a page is made, and learn what is still in test mode.">
+  <title>ToBeHeroX — A story written by the room · Showcase</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <a class="wordmark" href="#top" aria-label="ToBeHeroX showcase, back to top">TO<span>BE</span>HERO<span>X</span><small> / FIELD NOTES</small></a>
+      <nav class="site-nav" aria-label="On this page">
+        <a href="#how-it-works">The story</a>
+        <a href="#approach">Open models</a>
+        <a href="#status">The fine print</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid wrap">
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__dash" aria-hidden="true"></span> A room-written story <span class="eyebrow__index">/ 001</span></p>
+          <h1 id="hero-title">The plot is set.<br><em>The next move</em><br>is yours<span class="hero__period">.</span></h1>
+          <p class="hero__lede">One host opens the world. Every player brings a character. Together, they write what happens next—one page at a time.</p>
+          <a class="hero__link" href="#how-it-works">Explore how the story works <span aria-hidden="true">↗</span></a>
+          <p class="hero__caveat">A static introduction, not a playable game. The actual room runs separately on a Cloudflare Worker.</p>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__art-frame">
+            <span class="hero__art-kicker">A STORY WRITTEN BY THE ROOM</span>
+            <span class="hero__question">?</span>
+            <span class="hero__art-bottom"><span>AUTHOR<br>UNKNOWN</span><span>STORY<br>UNWRITTEN</span></span>
+          </div>
+          <span class="hero__side-note">CASE FILE / THE OPENING PAGE</span>
+        </div>
+      </div>
+      <div class="hero__bottom wrap"><span>01 — PREMISE</span><span>02 — CAST</span><span>03 — PAGE</span><span class="hero__bottom-end">SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro wrap section-space" id="how-it-works" aria-labelledby="intro-title">
+      <div class="section-heading">
+        <p class="eyebrow">The rules of the room <span>/ HOW IT WORKS</span></p>
+        <h2 id="intro-title">Nobody writes<br><em>alone.</em></h2>
+      </div>
+      <div class="intro__body">
+        <p class="intro__lead">A shared story, built from choices rather than a script.</p>
+        <p>The host sets a base plot, chooses a visual style and invites 2–14 characters. Each player creates a character and files one free action on every open page. Once the actions are in, the host publishes them without author names and opens the next page.</p>
+        <p>When the last seat fills, each player privately learns whether they are the secret imposter. The host cannot see who it is. Players keep a private diary of their own actions; the room reads the shared manuscript.</p>
+      </div>
+    </section>
+
+    <section class="sequence" aria-labelledby="sequence-title">
+      <div class="wrap">
+        <div class="sequence__heading"><p class="eyebrow">The page cycle</p><h2 id="sequence-title">Your move. Their move. <em>Our story.</em></h2></div>
+        <ol class="sequence__grid">
+          <li><span class="sequence__num">01 <span aria-hidden="true">/</span></span><h3>Set the scene</h3><p>The host writes the opening premise and shares a room code or QR link.</p></li>
+          <li><span class="sequence__num">02 <span aria-hidden="true">/</span></span><h3>Take a seat</h3><p>Players introduce their characters. A private role is dealt once the cast is full.</p></li>
+          <li><span class="sequence__num">03 <span aria-hidden="true">/</span></span><h3>Write an action</h3><p>Each character files one ordinary action for free, page after page.</p></li>
+          <li><span class="sequence__num">04 <span aria-hidden="true">/</span></span><h3>Publish the page</h3><p>The host reveals actions without sender names; four-panel art generates in the background.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="art-lab" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="art-lab__heading">
+          <div><p class="eyebrow">Behind the illustrations <span>/ CREATIVE PROCESS</span></p><h2 id="approach-title">Built with<br><em>open models.</em></h2></div>
+          <p>Qwen4 helps storyboard scenes and dialogue; ComfyUI renders character reference sheets and four-panel page illustrations in the room’s chosen style. This is a look at the process, not a live image generator or a promise that every page will look the same.</p>
+        </div>
+        <ol class="art-lab__facts">
+          <li><span>01 / THE CAST</span><h3>Private reference art</h3><p>Once the room fills, each player’s character sheet is queued in the background and visible only at their own seat.</p></li>
+          <li><span>02 / THE PAGE</span><h3>Shared comic panels</h3><p>A published page queues a four-panel illustration. The player-written actions remain readable while the art is being made.</p></li>
+          <li><span>03 / THE WAIT</span><h3>No stopwatch promise</h3><p>Generation can take several minutes and may fail; it does not block the text story or the next page.</p></li>
+        </ol>
+        <p class="art-lab__footnote">Separate manga and webtoon experiments exist in the repository, but are not shown here or guaranteed as live-room output. “Built with open models” describes the art workflow, not the licensing of the whole app.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="status" aria-labelledby="status-title">
+      <div class="closing__grid wrap">
+        <div class="closing__main"><p class="eyebrow">The honest version <span>/ PROJECT STATUS</span></p><h2 id="status-title">The stakes are fictional.<br><em>The boundaries aren’t.</em></h2><p>Everyone’s ordinary action is free. Published actions have no author name attached, but a player can identify themselves in what they write. The secret imposter gets one free disruptive suggestion per ten pages. Suggestions never guarantee the story’s outcome.</p></div>
+        <div class="closing__notes">
+          <div><span class="closing__number">01</span><h3>Optional Miracle</h3><p>The Worker has test-mode Stripe Checkout and webhook fulfillment code for one Miracle token per purchase. A token pays for one optional, labeled suggestion—not an automatic story result. A player can make at most two Miracle suggestions per ten pages and one per page. Checkout and webhook delivery have not been rehearsed end to end; cross-border prices are not verified. No payment happens on this page.</p></div>
+          <div><span class="closing__number">02</span><h3>Separate idea, separate scope</h3><p>Belief is an unimplemented concept and is not sold. The ToBeHeroX name is a working title pending name-rights clearance or replacement.</p></div>
+          <div><span class="closing__number">03</span><h3>Showcase ≠ game</h3><p>This Vercel-ready page is static: no sign-in, room creation, game API or Stripe integration. The playable app is a separate Cloudflare Worker deployment; no public demo link is configured here.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap site-footer__inner"><span>TOBEHEROX <span class="site-footer__muted">/ WORKING TITLE</span></span><span>A story written by the room.</span><a href="#top">Back to the beginning ↑</a></div></footer>
+</body>
+</html>

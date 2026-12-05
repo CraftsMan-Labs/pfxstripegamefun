@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Orin",
+    "promptId": "d0b44d47-6d14-4df7-bd15-08eaf221315f",
+    "uploads": [
+      "product-orin-manhwa-1.png",
+      "product-orin-manhwa-2.png",
+      "product-orin-manhwa-3.png"
+    ]
+  },
+  {
+    "name": "Ren",
+    "promptId": "7f0ca2b5-e72a-44ff-a4b7-972c9c2750ba",
+    "uploads": [
+      "product-ren-manhwa-1.png",
+      "product-ren-manhwa-2.png",
+      "product-ren-manhwa-3.png"
+    ]
+  },
+  {
+    "name": "Tala",
+    "promptId": "5ad6c418-ae4a-470a-b406-8d4c0e39f9c8",
+    "uploads": [
+      "product-tala-manhwa-1.png",
+      "product-tala-manhwa-2.png",
+      "product-tala-manhwa-3.png"
+    ]
+  }
+]

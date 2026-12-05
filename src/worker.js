@@ -1,4 +1,4 @@
-// Plot Tax Worker entry: static assets and the JSON API. Directory owns accounts
+// ToBeHeroX Worker entry: static assets and the JSON API. Directory owns accounts
 // and room admission; Room owns each game's state. Only this Worker forwards
 // validated account identities to rooms.
 
@@ -20,7 +20,7 @@ import { validArtStyle } from './art-styles.js';
 export { Room, Directory };
 
 
-const ROOM_RE = /^\/api\/rooms\/([^/]+)(?:\/(join|action|checkout|live|qr|design))?$/;
+const ROOM_RE = /^\/api\/rooms\/([^/]+)(?:\/(join|action|checkout|offer|purchase|live|qr|design|comic))?$/;
 export default {
   async fetch(req, env, ctx) {
     try {
@@ -49,12 +49,15 @@ export default {
         requireAllowedOrigin(req);
         return await toRoom(env, code, '/action', req, user);
       }
+      if (sub === 'offer' && req.method === 'GET') return await toRoom(env, code, '/offer', req, user);
       if (sub === 'checkout' && req.method === 'POST') {
         requireAllowedOrigin(req);
         return await toRoom(env, code, '/checkout', req, user);
       }
+      if (sub === 'purchase' && req.method === 'GET') return await toRoom(env, code, '/purchase', req, user);
       if (sub === 'qr' && req.method === 'GET') return await toRoom(env, code, '/qr', req, user);
       if (sub === 'design' && req.method === 'GET') return await toRoom(env, code, '/design', req, user);
+      if (sub === 'comic' && req.method === 'GET') return await toRoom(env, code, '/comic', req, user);
       if (sub === 'live' && req.method === 'GET' && req.headers.get('upgrade') === 'websocket') {
         requireAllowedOrigin(req);
         // Preserve upgrade headers while replacing all client-supplied identity.
@@ -132,7 +135,7 @@ async function toRoom(env, code, path, req, user) {
   };
   const init = { method: req.method, headers };
   if (req.method !== 'GET' && req.method !== 'HEAD') init.body = await req.arrayBuffer();
-  return room(env, code).fetch(new Request(`https://room${path}`, init));
+  return room(env, code).fetch(new Request(`https://room${path}${new URL(req.url).search}`, init));
 }
 
 async function authRoute(req, env, url) {
@@ -151,8 +154,23 @@ async function requireAccount(req, env) {
   return (await res.json()).user;
 }
 
+async function stripeGet(env, path) {
+  if (!env.STRIPE_SECRET_KEY?.startsWith('sk_test_')) throw new ApiError(503, 'test-mode payments are not configured');
+  let response;
+  try {
+    response = await (env.__stripeFetch ?? fetch)(`https://api.stripe.com/v1/${path}`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    });
+  } catch { throw new ApiError(502, 'payment provider unavailable'); }
+  if (!response.ok) throw new ApiError(502, 'payment provider unavailable');
+  try { return await response.json(); }
+  catch { throw new ApiError(502, 'invalid payment provider response'); }
+}
+
 async function stripeWebhook(req, env) {
-  if (!env.STRIPE_WEBHOOK_SECRET) throw new ApiError(503, 'payment webhook is not configured');
+  if (!env.STRIPE_WEBHOOK_SECRET?.startsWith('whsec_') || !env.STRIPE_SECRET_KEY?.startsWith('sk_test_')) {
+    throw new ApiError(503, 'test-mode payment webhook is not configured');
+  }
   const signature = req.headers.get('stripe-signature') ?? '';
   const timestamp = Number(/(?:^|,)t=(\d+)/.exec(signature)?.[1]);
   const hashes = [...signature.matchAll(/(?:^|,)v1=([a-f0-9]{64})/g)].map(m => m[1]);
@@ -164,14 +182,45 @@ async function stripeWebhook(req, env) {
   if (!hashes.some(h => { let diff = 0; for (let i = 0; i < 64; i++) diff |= h.charCodeAt(i) ^ expected.charCodeAt(i); return diff === 0; })) throw new ApiError(400, 'invalid payment signature');
   let event;
   try { event = JSON.parse(body); } catch { throw new ApiError(400, 'invalid payment event'); }
-  if (event.type !== 'checkout.session.completed') return json(200, { received: true });
-  const session = event.data?.object;
-  const code = session?.metadata?.room;
-  if (session?.payment_status !== 'paid' || session?.mode !== 'payment' || !validCode(code) || session?.metadata?.credits !== '10' || !/^cs_[\w]+$/.test(session.id)) throw new ApiError(400, 'invalid completed checkout');
+  if (!event || typeof event !== 'object') throw new ApiError(400, 'invalid payment event');
+  if (event.type?.startsWith('charge.dispute.')) {
+    throw new ApiError(501, 'payment dispute requires manual review; no automatic settlement');
+  }
+  const sessionEvents = ['checkout.session.completed', 'checkout.session.async_payment_succeeded',
+    'checkout.session.async_payment_failed', 'checkout.session.expired'];
+  if (!sessionEvents.includes(event.type) && event.type !== 'charge.refunded') return json(200, { received: true });
+  if (event.livemode !== false || event.data?.object?.livemode !== false) throw new ApiError(400, 'test-mode events only');
+
+  let sessionId = event.data.object.id;
+  let refunded = false;
+  if (event.type === 'charge.refunded') {
+    const charge = event.data.object;
+    if (!/^pi_[\w]+$/.test(charge.payment_intent) || !charge.refunded ||
+        !Number.isSafeInteger(charge.amount) || charge.amount <= 0 || charge.amount_refunded !== charge.amount) {
+      return json(200, { received: true }); // Partial refunds do not revoke a full Miracle.
+    }
+    refunded = true;
+    const listing = await stripeGet(env, `checkout/sessions?${new URLSearchParams({ payment_intent: charge.payment_intent, limit: '2' })}`);
+    if (listing.data?.length !== 1 || listing.has_more) throw new ApiError(409, 'refund needs a unique checkout session');
+    sessionId = listing.data[0].id;
+  }
+  if (!/^cs_test_[\w]+$/.test(sessionId)) throw new ApiError(400, 'invalid test checkout session');
+  const session = await stripeGet(env, `checkout/sessions/${encodeURIComponent(sessionId)}?${new URLSearchParams({ 'expand[]': 'line_items.data.price' })}`);
+  if (session.id !== sessionId || session.livemode !== false ||
+      (event.type !== 'charge.refunded' && event.data.object.metadata?.room !== session.metadata?.room) ||
+      (event.type !== 'charge.refunded' && event.data.object.metadata?.participant !== session.metadata?.participant) ||
+      (event.type === 'charge.refunded' && (event.data.object.payment_intent !== session.payment_intent ||
+        event.data.object.currency !== session.currency || event.data.object.amount !== session.amount_total))) {
+    throw new ApiError(400, 'checkout event does not match Stripe session');
+  }
+  const code = session.metadata?.room;
+  if (!validCode(code)) throw new ApiError(400, 'invalid checkout room');
   const response = await room(env, code).fetch(new Request('https://room/payment', {
-    method: 'POST',
-    body: JSON.stringify({ sessionId: session.id, participantId: session.metadata.participant, credits: 10 }),
+    method: 'POST', body: JSON.stringify({ session, eventType: event.type, refunded }),
   }));
-  if (!response.ok) throw new ApiError(response.status, 'credit fulfillment failed');
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new ApiError(response.status, error.error ?? 'Miracle fulfillment failed');
+  }
   return json(200, { received: true });
 }

@@ -1,0 +1,104 @@
+[
+  {
+    "style": "manga",
+    "page": 1,
+    "promptId": "ef978d50-b122-4034-bdad-06744ae22833",
+    "comfyImage": {
+      "filename": "comic-page-normal_00014_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manga/page-1.png",
+    "bytes": 1445083
+  },
+  {
+    "style": "manga",
+    "page": 2,
+    "promptId": "2b6598f7-640a-474f-a5f4-a85dfafe036f",
+    "comfyImage": {
+      "filename": "comic-page-normal_00015_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manga/page-2.png",
+    "bytes": 1331258
+  },
+  {
+    "style": "manga",
+    "page": 3,
+    "promptId": "eb43d721-85d4-4763-b1b1-14cc1b178f7c",
+    "comfyImage": {
+      "filename": "comic-page-normal_00016_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manga/page-3.png",
+    "bytes": 1399926
+  },
+  {
+    "style": "manhwa",
+    "page": 1,
+    "promptId": "07a52595-76ba-4afe-8bcd-06ab53d16109",
+    "comfyImage": {
+      "filename": "comic-page-normal_00017_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manhwa/page-1.png",
+    "bytes": 1886448
+  },
+  {
+    "style": "manhwa",
+    "page": 2,
+    "promptId": "ae6e951d-ed97-422e-a10e-51c871476c00",
+    "comfyImage": {
+      "filename": "comic-page-normal_00018_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manhwa/page-2.png",
+    "bytes": 1846369
+  },
+  {
+    "style": "manhwa",
+    "page": 3,
+    "promptId": "f3f08e0b-99bd-4da2-80ef-7f3d84fd8031",
+    "comfyImage": {
+      "filename": "comic-page-normal_00019_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1040,
+        "height": 1296
+      }
+    },
+    "localFile": "outputs/comic-samples/lighthouse-journal/product-flow/manhwa/page-3.png",
+    "bytes": 1957329
+  }
+]

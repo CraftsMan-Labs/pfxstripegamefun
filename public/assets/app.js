@@ -1,4 +1,4 @@
-/* Plot Tax client — vanilla JS, no dependencies. All user text goes through textContent. */
+/* ToBeHeroX client — vanilla JS, no dependencies. All user text goes through textContent. */
 (function () {
   'use strict';
 
@@ -27,7 +27,7 @@
   function httpHint(status) {
     if (status === 0) return 'Network unreachable. Check your connection and try again.';
     if (status === 401) return 'Sign in first to continue.';
-    if (status === 402) return 'Not enough credits for that — buy a credit pack first.';
+    if (status === 402) return 'No Miracle tokens available — buy one Miracle first, or file your free action.';
     if (status === 403) return 'Not allowed in this room — wrong role or the room is closed.';
     if (status === 404) return 'Room not found. Double-check the room code.';
     if (status === 409) return 'That action no longer applies — the room moved on. State refreshed.';
@@ -69,8 +69,7 @@
     plot: { min: 20, max: 1200 },
     character: { name: { min: 1, max: 40 }, description: { min: 10, max: 300 } },
     actionText: { min: 1, max: 500 },
-    MIRACLE_COST: 2,
-    MIRACLE_WINDOW_CREDITS: 4, // at most two miracles per character per ten pages
+    MIRACLE_WINDOW_LIMIT: 2, // at most two Miracle suggestions per character per ten pages
   };
   PT.artStyleLabel = function (style) {
     return { 'graphic-novel': 'Graphic novel · ink & muted color', manga: 'Japanese manga · monochrome & screentone', manhwa: 'Korean manhwa · color webtoon' }[style] || 'Graphic novel · ink & muted color';
@@ -108,9 +107,15 @@
     if (extra) { Object.keys(extra).forEach(function (k) { body[k] = extra[k]; }); }
     return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/action', body);
   };
-  /* Stripe credit purchase: resolves {url} — navigate there; rejects (503) when unconfigured. */
-  PT.checkout = function (code) {
-    return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/checkout');
+  /* Purchases are room- and seat-bound; the server chooses the Stripe Price. */
+  PT.offer = function (code) {
+    return request('GET', '/api/rooms/' + encodeURIComponent(code) + '/offer');
+  };
+  PT.checkout = function (code, currency) {
+    return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/checkout', { currency: currency });
+  };
+  PT.purchase = function (code, sessionId) {
+    return request('GET', '/api/rooms/' + encodeURIComponent(code) + '/purchase?session_id=' + encodeURIComponent(sessionId));
   };
 
   PT.joinLink = function (code) {
@@ -361,24 +366,79 @@
   };
 
   /**
-   * Story track: every published page, newest first. The freshly published current
-   * page opens automatically. Returns true when anything was rendered.
+   * Story track: every published page, newest first. Keep existing details and
+   * images across live state updates so reading position and loaded art survive.
    */
   PT.renderStoryTrack = function (host, state) {
-    host.textContent = '';
     var hist = Array.isArray(state.history) ? state.history : [];
-    if (!hist.length) return false;
-    hist.slice().reverse().forEach(function (entry, i) {
-      var isOpen = i === 0 && state.phase === 'published' && entry.page === state.page;
-      var body = PT.el('div');
-      PT.renderActions(body, entry.actions);
-      host.appendChild(
-        PT.el('details', { open: isOpen || undefined }, [
-          PT.el('summary', { text: 'Page ' + entry.page }),
-          body,
-        ])
-      );
+    if (!hist.length) {
+      host.textContent = '';
+      return false;
+    }
+    var existing = {};
+    Array.prototype.forEach.call(host.children, function (node) {
+      if (node.dataset.page) existing[node.dataset.page] = node;
     });
+    var code = PT.roomCode;
+    hist.slice().reverse().forEach(function (entry, i) {
+      var page = Number(entry.page);
+      if (!Number.isSafeInteger(page) || page < 1) return;
+      var key = String(page);
+      var details = existing[key];
+      if (!details) {
+        var body = PT.el('div');
+        PT.renderActions(body, entry.actions);
+        details = PT.el('details', { dataset: { page: key }, open: i === 0 && state.phase === 'published' && page === state.page }, [
+          PT.el('summary', null, [
+            PT.el('span', { text: 'Page ' + key }),
+            PT.el('span', { class: 'comic-page__badge', text: ' · illustration queued' }),
+          ]),
+          body,
+          PT.el('figure', { class: 'comic-page' }, [
+            PT.el('figcaption', { class: 'comic-page__status', role: 'status', 'aria-live': 'polite' }),
+          ]),
+        ]);
+      }
+      var figure = details.querySelector('.comic-page');
+      var status = figure.querySelector('.comic-page__status');
+      var badge = details.querySelector('.comic-page__badge');
+      var comicStatus = entry.comicStatus || 'pending';
+      if (figure.dataset.status !== comicStatus) {
+        figure.dataset.status = comicStatus;
+        var image = figure.querySelector('img');
+        if (image) image.remove();
+        if (comicStatus === 'ready') {
+          status.textContent = 'Four-panel illustration ready';
+          badge.textContent = ' · illustration ready';
+          var art = PT.el('img', {
+            class: 'comic-page__image',
+            alt: 'Four-panel comic illustration for published page ' + key,
+            loading: 'lazy',
+            decoding: 'async',
+          });
+          art.onerror = function () {
+            if (!art.isConnected) return;
+            art.hidden = true;
+            status.textContent = 'Illustration could not be loaded. Reload to try again.';
+            badge.textContent = ' · image unavailable';
+          };
+          art.src = '/api/rooms/' + encodeURIComponent(code) + '/comic?page=' + encodeURIComponent(key);
+          figure.appendChild(art);
+        } else if (comicStatus === 'generating') {
+          status.textContent = 'Illustrating this page…';
+          badge.textContent = ' · illustrating';
+        } else if (comicStatus === 'error') {
+          status.textContent = 'The illustration could not be made. Published actions remain available above.';
+          badge.textContent = ' · illustration unavailable';
+        } else {
+          status.textContent = 'Illustration queued';
+          badge.textContent = ' · illustration queued';
+        }
+      }
+      if (host.children[i] !== details) host.insertBefore(details, host.children[i] || null);
+      delete existing[key];
+    });
+    Object.keys(existing).forEach(function (key) { existing[key].remove(); });
     return true;
   };
 

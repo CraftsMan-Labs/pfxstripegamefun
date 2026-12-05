@@ -1,0 +1,20 @@
+# Static showcase
+
+This directory is a **static introduction**, not a playable build of the game. The base site consists of `index.html` and `assets/site.css`; it deliberately includes no screenshots or generated images yet. There is no sign-in, game API, Stripe integration, build process, or environment variable in this site. The actual game runs separately as a Cloudflare Worker. No public game link is configured in the showcase.
+
+## Deploy on Vercel
+
+1. Import this repository as a **new Vercel project** (do not replace the Worker deployment).
+2. Set **Root Directory** to `showcase`.
+3. Select **Framework Preset: Other**.
+4. Enable **Override** for **Build Command** and leave the command **empty** to skip the build. No install command is needed.
+5. Leave **Output Directory** at its default. With no `public/` directory inside `showcase/`, the Other preset serves the root (`.`). If the dashboard requires an explicit output directory, set it to `.`. Do not point it at the repository's top-level `public/`, which belongs to the Worker.
+6. Deploy. `index.html` is the entry point and its relative `assets/site.css` link resolves within the same static root. No images or backend assets need to be uploaded for this base site.
+
+No Stripe keys, Worker bindings, account credentials, or other secrets should be configured for this project. If this folder is copied elsewhere, keep `index.html` and `assets/` together. Genuine app screenshots and experimental artwork can be added later only after content and privacy review; the current HTML references neither.
+
+The project name **ToBeHeroX** is a working title with name-rights concerns; clear it or choose a new name before public release. The Worker contains Stripe **test-mode** Miracle checkout/webhook code, but real end-to-end Checkout/webhook behavior and cross-border prices have not been rehearsed. Belief is not implemented or sold. Do not present this showcase as a live game or a payment-ready deployment.
+
+“Built with open models” on the page refers to the artwork workflow: Qwen4 for storyboarding/dialogue and ComfyUI for image generation. It is not a claim that the entire application is open-source or that illustrations appear within a fixed response time. Art runs asynchronously, can take several minutes, and may fail without blocking published text. Separate manga/webtoon experiments exist in the main repository, but this base site does not depict them or promise identical live-room output.
+
+Vercel setup follows its [no-build static project guidance](https://vercel.com/docs/builds/configure-a-build#skip-build-step) and [Other preset output behavior](https://vercel.com/docs/builds/configure-a-build#output-directory).

@@ -9,6 +9,10 @@
   var authHint = document.getElementById('auth-hint');
   var consoleView = document.getElementById('console-view');
   var banner = document.getElementById('phase-banner');
+  var connectionNote = document.getElementById('console-connection-note');
+  var progressNote = document.getElementById('progress-note');
+  var runPanel = document.getElementById('run-panel');
+  var closePanel = document.getElementById('close-panel');
   var runHint = document.getElementById('run-hint');
   var controlStatus = document.getElementById('control-status');
   var startBtn = document.getElementById('start-btn');
@@ -18,7 +22,6 @@
   var invitePanel = document.getElementById('invite-panel');
   var castPanel = document.getElementById('cast-panel');
   var castList = document.getElementById('cast-list');
-  var historyPanel = document.getElementById('history-panel');
   var historyEl = document.getElementById('history');
   var connWrap = document.getElementById('conn');
 
@@ -63,7 +66,12 @@
   });
 
   var conn = PT.connect(code, {
-    onStatus: function (kind) { PT.setConn(connWrap, kind); },
+    onStatus: function (kind) {
+      PT.setConn(connWrap, kind);
+      connectionNote.hidden = kind === 'live';
+      if (kind === 'syncing') PT.setText(connectionNote, 'Live updates are reconnecting. Room checks continue in the background.');
+      else if (kind === 'offline') PT.setText(connectionNote, 'The latest room check failed. Counts may be out of date; the console is retrying automatically.');
+    },
     onState: render,
     onUnauth: function () {
       showAuth('Sign in to host', 'Sign in to the account that created room ' + code + ' to recover your host controls.', true);
@@ -101,28 +109,46 @@
     PT.setText(document.getElementById('hud-page'), phase === 'lobby' ? '' : 'page ' + st.page);
     PT.setText(document.getElementById('hud-phase'), PT.phaseLabel(phase));
     PT.setText(document.getElementById('hud-seats-count'), joined + '/' + need);
+    if (lastPhase && lastPhase !== phase) PT.setStatus(controlStatus, '', null);
 
-    banner.className = 'banner';
+    banner.className = 'banner console-phase';
+    PT.setText(document.getElementById('invite-kicker'), phase === 'lobby' ? '01 / Gather the cast' : 'Room access');
+    PT.setText(document.getElementById('invite-title'), phase === 'lobby' ? 'Invite your characters' : 'Return to this room');
+    PT.setText(document.getElementById('invite-hint'), phase === 'lobby'
+      ? 'Show the code or QR on the stage, or send the link. Each player signs in with their own account and makes one character sheet. The story starts when every seat is filled.'
+      : 'Already seated players can sign in with the same account to return. New characters cannot join after the story starts.');
+    consoleView.classList.toggle('console-shell--play', phase !== 'lobby' && phase !== 'closed');
+    invitePanel.classList.toggle('console-invite--quiet', phase !== 'lobby');
+    if (lastPhase !== phase) {
+      if (phase === 'lobby' && runPanel.previousElementSibling !== invitePanel) runPanel.before(invitePanel);
+      else if (phase !== 'lobby' && runPanel.nextElementSibling !== invitePanel) runPanel.after(invitePanel);
+    }
     if (phase === 'lobby') {
-      PT.setText(banner, 'Lobby — ' + joined + ' of ' + need + ' characters seated. The story starts only once every seat is taken.');
-      PT.setText(runHint, 'One player holds a secret role the room cannot see; it stays hidden even from you, the host.');
+      PT.setText(banner, 'Lobby — ' + joined + ' of ' + need + ' characters seated.');
+      PT.setText(progressNote, joined + ' / ' + need + ' seats filled');
+      PT.setText(runHint, joined === need
+        ? 'The cast is complete. Start when everyone is ready. One player’s secret role is hidden even from you.'
+        : 'Waiting for ' + (need - joined) + ' more ' + (need - joined === 1 ? 'character' : 'characters') + '. Start becomes available once every seat is filled. Secret roles stay private.');
     } else if (phase === 'collecting') {
       var missing = Math.max(0, need - submitted);
-      PT.setText(banner, 'Page ' + st.page + ' is open — every character files one free action (plus optional miracles).');
+      PT.setText(banner, 'Page ' + st.page + ' is open for free actions.');
+      PT.setText(progressNote, submitted + ' / ' + need + ' free actions filed');
       PT.setText(runHint, missing > 0
-        ? 'Waiting on ' + missing + ' more ' + (missing === 1 ? 'action' : 'actions') + ' before you can publish. Published pages carry no names.'
-        : 'All ' + need + ' actions are in. Publish the page when you are ready.');
+        ? 'Waiting for ' + missing + ' more ' + (missing === 1 ? 'action' : 'actions') + '. The host publishes manually once all are in; there is no automatic skip.'
+        : 'All free actions are in. Publish the page when you are ready; it will show the writing without sender names.');
     } else if (phase === 'published') {
-      PT.setText(banner, 'Page ' + st.page + ' published — the room now reads everyone’s actions without senders.');
-      PT.setText(runHint, 'Next page reopens collection for a fresh round of actions.');
+      PT.setText(banner, 'Page ' + st.page + ' has been published for the room to read.');
+      PT.setText(progressNote, 'Page ' + st.page + ' published · ' + submitted + ' / ' + need + ' free actions received');
+      PT.setText(runHint, 'Open the next page when the room is ready for another round of actions.');
     } else if (phase === 'closed') {
       renderClosed();
-      return;
     }
 
+    runPanel.hidden = phase === 'closed';
+    invitePanel.hidden = phase === 'closed';
+    closePanel.hidden = phase === 'closed';
     startBtn.hidden = phase !== 'lobby';
     startBtn.disabled = joined !== need;
-    invitePanel.hidden = phase !== 'lobby';
     publishBtn.hidden = phase !== 'collecting';
     publishBtn.disabled = submitted !== need;
     nextBtn.hidden = phase !== 'published';
@@ -142,18 +168,20 @@
       ]));
     });
 
-    historyPanel.hidden = !PT.renderStoryTrack(historyEl, st);
-
-    if (lastPhase && lastPhase !== phase) PT.announce(controlStatus, PT.phaseLabel(phase));
+    if (!PT.renderStoryTrack(historyEl, st)) {
+      historyEl.appendChild(PT.el('p', { class: 'muted console-story__empty',
+        text: phase === 'closed' ? 'This room closed before any pages were published.' : 'No published pages yet. When every character files an action, you can publish the first page here.' }));
+    }
     lastPhase = phase;
   }
 
   function renderClosed() {
     consoleView.hidden = false;
     authView.hidden = true;
-    banner.className = 'banner banner--quiet';
+    banner.className = 'banner banner--quiet console-phase';
     PT.setText(banner, 'This room is closed. The pages you published stay readable here.');
-    PT.setText(runHint, '');
+    PT.setText(document.getElementById('hud-phase'), PT.phaseLabel('closed'));
+    runPanel.hidden = invitePanel.hidden = closePanel.hidden = true;
     startBtn.hidden = publishBtn.hidden = nextBtn.hidden = closeBtn.hidden = true;
   }
 

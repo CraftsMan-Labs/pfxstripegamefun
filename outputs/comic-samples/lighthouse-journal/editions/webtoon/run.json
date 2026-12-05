@@ -1,0 +1,106 @@
+{
+  "jobs": {
+    "1": {
+      "promptId": "be272877-bbc7-4cbd-b1f4-18d7470093b1",
+      "images": [
+        {
+          "filename": "lighthouse-webtoon-1-1_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-1-2_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-1-3_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-1-4_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        }
+      ],
+      "scenes": [
+        "Polished full-color illustration of an elderly lighthouse keeper with a white beard, navy wool cap and grey fisherman's sweater. Inside a glass lantern room he turns a brass lever as the great lamp bursts into warm amber light. Cold sea mist beyond the glass. A single continuous moment.",
+        "Polished full-color illustration of a careful young traveler with short dark hair, round spectacles, indigo raincoat, pale scarf and canvas satchel. On the coastal path he shields his eyes from a distant lighthouse beam. Sea-teal dawn and amber light. A single continuous moment.",
+        "Polished full-color illustration inside an old stone room. One young traveler with short dark hair, round spectacles, indigo raincoat, pale scarf and canvas satchel kneels before an iron-bound sea chest and lifts a leather journal. Amber light from a small window. A single continuous moment.",
+        "Polished full-color illustration of one dark-skinned mapmaker with tightly braided hair, yellow oilskin jacket and red shoulder bag. She leans over the open coded journal at a wooden chart table, pencil poised over abstract marks. Soft turquoise window light. A single continuous moment."
+      ]
+    },
+    "2": {
+      "promptId": "d58236dc-c4e5-4c57-a1a8-29ca7cdbfd8c",
+      "images": [
+        {
+          "filename": "lighthouse-webtoon-2-1_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-2-2_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-2-3_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        },
+        {
+          "filename": "lighthouse-webtoon-2-4_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 640,
+            "height": 800
+          }
+        }
+      ],
+      "scenes": [
+        "Polished full-color illustration of the young bespectacled traveler in an indigo raincoat and pale scarf, turning a brass shutter wheel beside the lighthouse lens. Amber beam and deep teal shadows in the lantern room. One person, one continuous moment.",
+        "Polished full-color illustration of one elderly keeper with white beard, navy wool cap and grey fisherman's sweater, pulling a loose stone from a cottage wall. Behind it is a carved relief of winding sea channels. Dust glows in the lighthouse beam. A single continuous moment.",
+        "Polished full-color illustration of a dark-skinned braided mapmaker wearing a yellow oilskin jacket, charting a safe passage through reef markings on a large map. Her focused face is visible in profile. Red shoulder bag nearby, amber lamplight. A single continuous moment.",
+        "Polished full-color illustration at blue dusk: an elderly lighthouse keeper in a navy wool cap and grey sweater turns the brass shutter wheel. The lighthouse throws an amber beam over dark teal water toward a fishing boat approaching the harbor. A single continuous scene."
+      ]
+    }
+  }
+}

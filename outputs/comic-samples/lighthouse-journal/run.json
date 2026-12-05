@@ -1,0 +1,272 @@
+{
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "characters": {
+    "0": {
+      "promptId": "22d3ce8e-65f6-4b01-a8af-c7e2b3181c48",
+      "images": [
+        {
+          "filename": "character-design-face-front_00019_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-body-front_00020_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-signature-pose_00020_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        }
+      ],
+      "uploads": [
+        "lighthouse-reference-1-1.png",
+        "lighthouse-reference-1-2.png",
+        "lighthouse-reference-1-3.png"
+      ]
+    },
+    "1": {
+      "promptId": "e247ac9a-38c9-4626-a7b5-dea6b8367e9f",
+      "images": [
+        {
+          "filename": "character-design-face-front_00020_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-body-front_00021_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-signature-pose_00021_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        }
+      ],
+      "uploads": [
+        "lighthouse-reference-2-1.png",
+        "lighthouse-reference-2-2.png",
+        "lighthouse-reference-2-3.png"
+      ]
+    },
+    "2": {
+      "promptId": "d9845934-07bd-46e1-883d-bee034882918",
+      "images": [
+        {
+          "filename": "character-design-face-front_00021_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-body-front_00022_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "character-design-signature-pose_00022_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        }
+      ],
+      "uploads": [
+        "lighthouse-reference-3-1.png",
+        "lighthouse-reference-3-2.png",
+        "lighthouse-reference-3-3.png"
+      ]
+    }
+  },
+  "pages": {
+    "1": {
+      "promptId": "f495f1bc-98fa-420f-9940-572aabe9c887",
+      "sourceImages": [
+        {
+          "filename": "lighthouse-journal-page-1-panel-1_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-1-panel-2_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-1-panel-3_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-1-panel-4_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        }
+      ],
+      "image": "page-1.png"
+    },
+    "2": {
+      "promptId": "338dd04a-bd17-4e19-be3d-b7855952a9eb",
+      "sourceImages": [
+        {
+          "filename": "lighthouse-journal-page-2-panel-1_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-2-panel-2_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-2-panel-3_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        },
+        {
+          "filename": "lighthouse-journal-page-2-panel-4_00003_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 640
+          }
+        }
+      ],
+      "image": "page-2.png"
+    }
+  },
+  "storyboard": {
+    "title": "The Waking Light of Kestrel Head",
+    "panels": [
+      {
+        "actor": "Orin",
+        "caption": "After years of silence, Orin wakes the lamp.",
+        "scene": "Manga style, single low-angle shot inside a lighthouse lamp room at grey dawn: elderly keeper Orin in a navy wool cap and thick grey fisherman's sweater grips a brass lever on a dusty Fresnel lens pedestal, the great beam igniting outward through salt-fogged panes, dust motes shaking loose in the flare, warm light blooming across his weathered face; no lettering, no text, no frames.",
+        "speech": "Ren! The lamp's turning again — can you see the beam?"
+      },
+      {
+        "actor": "Ren",
+        "caption": "Ren stops on the headland as the beam sweeps over him.",
+        "scene": "Manga style, single medium shot on a windswept grassy headland path at pale sunrise: traveler Ren in an indigo raincoat, pale scarf, round spectacles and canvas satchel flinches and raises a hand to shield his eyes as a wide lighthouse beam sweeps across him from the tower behind, gulls scattering, wet grass bending, bright cool daylight; no lettering, no text, no frames.",
+        "speech": "I see it! Orin, the tower's awake — I'm climbing the stair."
+      },
+      {
+        "actor": "Ren",
+        "caption": "Inside, Ren lifts a coded journal from a sea chest.",
+        "scene": "Manga style, single eye-level shot in the whitewashed ground room of the lighthouse: Ren in indigo raincoat and round spectacles kneels at an iron-bound sea chest with a rolled tarpaulin shoved aside, lifting out a swollen leather journal with a buckled strap, shelves of brass lens rings and coiled rope behind him, bright window light; no lettering, no legible writing, no frames.",
+        "speech": "Tala, there's a journal in the sea chest — all in cipher."
+      },
+      {
+        "actor": "Tala",
+        "caption": "Tala spreads the journal beside her chart and studies the marks.",
+        "scene": "Manga style, single overhead three-quarter shot at a chart table under a tall window: mapmaker Tala in a yellow oilskin jacket with a red shoulder bag at her hip leans over the open journal, pencil tip hovering above rows of abstract glyph-like marks, comparing them to reef symbols on a spread nautical chart, brass dividers and a compass nearby, bright morning light; all markings deliberately illegible, no lettering, no frames.",
+        "speech": "These marks repeat every seven. Ren, are the shutters keyed?"
+      },
+      {
+        "actor": "Ren",
+        "caption": "Ren slides the brass shutters to match the journal's pattern.",
+        "scene": "Manga style, single side shot at the lamp room shutter mechanism: Ren in indigo raincoat and pale scarf works a rusted brass shutter wheel, sliding slatted vents open in an uneven staggered sequence while holding the leather journal raised in his other hand, the huge lens glowing behind him, bright dawn light raking the metal; page markings abstract and unreadable, no lettering, no frames.",
+        "speech": "They are. I'm turning them now — hold the chart steady."
+      },
+      {
+        "actor": "Orin",
+        "caption": "Orin pulls a loose stone free and a hidden panel swings wide.",
+        "scene": "Manga style, single low shot in the keeper's stone cottage interior: elderly Orin in navy wool cap and grey fisherman's sweater braces both hands on a mortar-cracked loose stone in the wall and hauls it free, exposing a hinged wooden panel swinging outward to reveal a carved relief model of a reef with one narrow safe channel, dust falling over flagstones, bright daylight through a small window; no lettering, no text, no frames.",
+        "speech": "A loose stone gave way — Ren, the wall's opened. Come look."
+      },
+      {
+        "actor": "Tala",
+        "caption": "Tala inks the revealed channel onto her map.",
+        "scene": "Manga style, single close three-quarter shot back at the chart table: Tala in yellow oilskin jacket draws a new curved passage line through the reef symbols on her map with a fine pen, the carved wooden relief propped upright beside her chart, red shoulder bag open, pencil shavings scattered, bright afternoon light through the window; map markings abstract and unreadable, no lettering, no frames.",
+        "speech": "That's a channel. Orin, hold the lamp — I'm inking it in."
+      },
+      {
+        "actor": "Orin",
+        "caption": "At dusk the new flash pattern guides a fishing boat home.",
+        "scene": "Manga style, single wide shot from behind the lens on the lighthouse gallery at dusk, the darkest panel of the story: Orin in navy wool cap and grey fisherman's sweater works the brass shutter wheel in a slow repeating rhythm, the beam cutting blue night air over a lone empty fishing boat threading the narrow channel toward a harbour mouth, deep indigo shadows with one warm lamp glow, no other figures visible, no lettering, no frames.",
+        "speech": "Boat's coming home, Tala. Flash the pattern — hold it."
+      }
+    ]
+  }
+}

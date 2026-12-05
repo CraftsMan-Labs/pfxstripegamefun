@@ -1,0 +1,79 @@
+{
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "plot": "A lighthouse wakes after years of silence as travelers find a coded journal inside.",
+  "title": "Two Short, One Long",
+  "pages": [
+    {
+      "panels": [
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of a dark, dust-choked lighthouse lantern room at dusk, medium shot of Orin, an elderly keeper with weathered light skin, a white beard, a navy wool cap and a thick grey fisherman's sweater, standing on tiptoe at a huge brass Fresnel lens crusted with years of grime, striking a match against the iron sill. Visual evidence of long silence: grey dust sheets over the instrument shelf, cobwebs strung across the gallery glass, a rusted oil can and a spilled tin of wicks on the floorboards. One single visible action: the lens catching a warm amber glow behind his cupped hand as the flame touches the wick. One white speech balloon only, tail pointing to Orin, containing the exact dialogue: 'Forty years dark. Not tonight.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Orin",
+          "dialogue": "Forty years dark. Not tonight."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: low-angle exterior shot on a wind-bent cliff path above a grey sea at dusk, Ren, a careful traveler with short dark hair, round spectacles, an indigo raincoat, a pale scarf and a canvas satchel, halting mid-step and tilting his head upward as a wide warm beam of light sweeps across his face and lenses. Visual evidence: wet grass flattened by wind, spray far below on black rocks, his satchel strap gripped in one fist, the lighthouse tower looming behind him now streaked with the new turning beam. One single visible action: the beam striking his face and stopping him cold. One white speech balloon only, tail pointing to Ren, containing the exact dialogue: 'That beam! It's the lost light.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Ren",
+          "dialogue": "That beam! It's the lost light."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: exterior shot on a wet stone harbor jetty at night, Tala, an adult coastal mapmaker with dark skin, tightly braided hair, a yellow oilskin jacket and a red shoulder bag, pausing with one boot on a mooring ring, one hand shading her eyes as she looks out to sea where the lighthouse beam sweeps over the water toward her. Visual evidence: a coiled rope and a small working boat at the jetty end, rain beading on her oilskin, her map tube tucked under one arm, the beam reflecting in the harbor water. One single visible action: her head snapping up as the light crosses the water. One white speech balloon only, tail pointing to Tala, containing the exact dialogue: 'Then the coast road isn't closed after all.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Tala",
+          "dialogue": "Then the coast road isn't closed after all."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lamp room at night, medium shot of Ren, short dark hair, round spectacles, indigo raincoat, pale scarf and canvas satchel still hanging from one shoulder, standing inside at the iron instrument shelf with the lantern room door standing open behind him in streaking rain. One single visible action: both hands lifting a thick scuffed brown leather journal out from under a grey dust sheet, dust falling from the cover in the amber light. Visual evidence: the great Fresnel lens burning warm behind him through the fogged glass, cobwebs at the shelf corners, the rusted oil can and spilled wick tin on the floorboards, the journal's brass divider ribbon catching the light. One white speech balloon only, tail pointing to Ren, containing the exact dialogue: 'A journal, left in the lamp room. Still warm.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Ren",
+          "dialogue": "A journal, left in the lamp room. Still warm."
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lamp room at night, over-the-shoulder two-shot at a scuffed table: Ren, short dark hair, round spectacles, indigo raincoat, pale scarf and canvas satchel set beside him, leaning over the same dust-filmed brown leather journal he lifted from the shelf, now open flat with its brass divider ribbon showing, jabbing a finger at the margin, while Orin, elderly, weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, bends close over the page. Visual evidence of the code: the journal margins filled with neat columns of small dashes, dots and short strokes in faded ink, no readable words, a magnifier and a folded tide table pushed aside. One single visible action: Ren's finger tracking one column of marks. One white speech balloon only, tail pointing to Ren, containing the exact dialogue: 'These margins aren't tides. They're flashes.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Ren",
+          "dialogue": "These margins aren't tides. They're flashes."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lantern room at night, medium shot of Orin alone, elderly keeper with weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, standing at the great lit lens and working a brass shutter lever with his right hand, freezing mid-pattern with his eyes lifted to the glass. Visual evidence: the beam caught in three distinct pulses of light across the fogged panes, his other hand pressed to the lens frame, dust still hanging in the air, the open journal propped on the sill behind him. One single visible action: the shutter lever chopping the beam into pulses. One white speech balloon only, tail pointing to Orin, containing the exact dialogue: 'My lamp code. Two short, then one long.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Orin",
+          "dialogue": "My lamp code. Two short, then one long."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lamp room at night, close overhead shot of Tala alone, adult coastal mapmaker with dark skin, tightly braided hair, yellow oilskin jacket and red shoulder bag slung across the chair back, kneeling over a spread nautical chart on the floor. Visual evidence: she holds a torn journal page up against the chart with one hand and presses a fingertip to a clear water gap between two solid black rock shapes printed on the chart, her other hand squaring the page corner; a pencil, dividers and the red shoulder bag lie nearby, lamp light raking across the paper. One single visible action: the torn page aligned to the chart's gap. One white speech balloon only, tail pointing to Tala, containing the exact dialogue: 'My chart shows a gap right where he marks.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Tala",
+          "dialogue": "My chart shows a gap right where he marks."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lamp room at night, tight three-figure group shot around a chart spread on the table: Ren, short dark hair, round spectacles, indigo raincoat and pale scarf, drawing one firm pencil line straight through the gap between two black rock shapes; Tala, dark skin, tightly braided hair, yellow oilskin jacket and red shoulder bag, holding the chart flat with both hands; Orin, elderly, weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, standing behind them with one hand on Ren's shoulder. Visual evidence: the open journal with its columns of dashes and dots beside the chart, the fresh pencil line running through the gap toward open water, all three faces lit from below by the lamp. One single visible action: the pencil line completing through the gap. One white speech balloon only, tail pointing to Ren, containing the exact dialogue: 'High tide, through that gap. We can sail.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Ren",
+          "dialogue": "High tide, through that gap. We can sail."
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: exterior of the lighthouse gallery at night in blowing spray, side two-shot at the iron rail: Ren, short dark hair, round spectacles, indigo raincoat and pale scarf whipping in the wind, swinging a hooded storm lantern in a hard repeating arc, while Orin, elderly, weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, grips the rail beside him and watches the water. Visual evidence: three bright pulses of lantern light cutting the mist over black reef rocks, Ren's boots braced on the wet grating, spray droplets frozen in the beam, the great lens glowing behind them. One single visible action: the lantern chopping out the signal. One white speech balloon only, tail pointing to Ren, containing the exact dialogue: 'Two short, one long! Follow my light.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Ren",
+          "dialogue": "Two short, one long! Follow my light."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: interior of the lighthouse lantern room at night, close medium shot of Orin alone, elderly keeper with weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, both hands on the brass shutter lever, head turned hard toward the fogged glass and the black reef beyond it, still watching and holding the beam steady. Visual evidence: the great lens throwing a wide golden spoke out across the water, his knuckles white on the lever, the open journal and chart lying abandoned on the sill behind him, spray ticking the panes. One single visible action: he leans into the glass, tracking a small light out on the water. One white speech balloon only, tail pointing to Orin, containing the exact dialogue: 'Steady, Tala. My beam will find the gap.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Orin",
+          "dialogue": "Steady, Tala. My beam will find the gap."
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: exterior night shot from just behind and above a small wooden working boat, Tala alone at the tiller, adult coastal mapmaker with dark skin, tightly braided hair, yellow oilskin jacket and red shoulder bag, leaning hard into the turn, one hand on the rope, chin set. Visual evidence: the boat threading a narrow channel between two towering black rock teeth, white water breaking on both sides, her wake curving safely between them, the lighthouse beam sweeping the rocks ahead and lighting a wet path through the reef. One single visible action: the tiller pushed over as she begins the turn into the gap. One white speech balloon only, tail pointing to Tala, containing the exact dialogue: 'Turning now, the gap is holding!' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Tala",
+          "dialogue": "Turning now, the gap is holding!"
+        },
+        {
+          "scene": "Single-panel manga/webtoon illustration, one camera shot, one single panel, no inset frames or extra panels: exterior wide shot on a wet shingle cove at pale dawn, all three together beside the beached wooden boat: Tala, dark skin, tightly braided hair, yellow oilskin jacket and red shoulder bag, stepping ashore with the rope over her shoulder; Ren, short dark hair, round spectacles, indigo raincoat, pale scarf and canvas satchel, meeting her halfway; Orin, elderly, weathered light skin, white beard, navy wool cap and thick grey fisherman's sweater, standing a step ahead with his hand open toward them. Visual evidence: the boat's hull resting safe on shingle above the reef line, the lighthouse behind them still turning with its beam fading into daylight, calm water inside the cove, exhausted relieved faces. One single visible action: Orin's open hand offered as Tala steps onto the shingle. One white speech balloon only, tail pointing to Orin, containing the exact dialogue: 'Stay. The lamp's lit as long as I am.' No other lettering, captions, signage or text anywhere in the image.",
+          "actor": "Orin",
+          "dialogue": "Stay. The lamp's lit as long as I am."
+        }
+      ]
+    }
+  ]
+}

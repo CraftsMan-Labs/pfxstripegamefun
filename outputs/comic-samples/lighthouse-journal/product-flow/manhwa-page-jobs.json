@@ -1,0 +1,28 @@
+{
+  "style": "manhwa",
+  "references": [
+    "product-orin-manhwa-1.png",
+    "product-orin-manhwa-2.png",
+    "product-orin-manhwa-3.png",
+    "product-ren-manhwa-1.png",
+    "product-ren-manhwa-2.png",
+    "product-ren-manhwa-3.png",
+    "product-tala-manhwa-1.png",
+    "product-tala-manhwa-2.png",
+    "product-tala-manhwa-3.png"
+  ],
+  "jobs": [
+    {
+      "page": 1,
+      "promptId": "07a52595-76ba-4afe-8bcd-06ab53d16109"
+    },
+    {
+      "page": 2,
+      "promptId": "ae6e951d-ed97-422e-a10e-51c871476c00"
+    },
+    {
+      "page": 3,
+      "promptId": "f3f08e0b-99bd-4da2-80ef-7f3d84fd8031"
+    }
+  ]
+}
