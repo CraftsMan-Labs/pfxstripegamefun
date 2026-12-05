@@ -672,10 +672,51 @@
       "title": "VISUAL REFS · add C"
     }
   },
+  "input_style": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Hand-inked graphic-novel illustration, restrained watercolor, muted charcoal and brass palette, consistent linework and color across all panels."
+    },
+    "_meta": {
+      "title": "EDIT · shared art style for all four panels"
+    }
+  },
+  "scene_style_1": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": ["input_style", 0],
+      "string_b": "Single uninterrupted scene. Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "delimiter": " "
+    }
+  },
+  "scene_style_2": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": ["input_style", 0],
+      "string_b": "Single uninterrupted scene. A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "delimiter": " "
+    }
+  },
+  "scene_style_3": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": ["input_style", 0],
+      "string_b": "Single uninterrupted scene. C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "delimiter": " "
+    }
+  },
+  "scene_style_4": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": ["input_style", 0],
+      "string_b": "Single uninterrupted scene. A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "delimiter": " "
+    }
+  },
   "scene_1": {
     "class_type": "StringConcatenate",
     "inputs": {
-      "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. Two adult investigators meet on a harbor pier at dusk: A, a curly-haired woman in a brown coat, and B, a silver-haired detective in glasses and navy trench coat. Medium shot, wary eye contact, boats in distance. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "string_a": ["scene_style_1", 0],
       "string_b": [
         "caption_AB",
         0
@@ -689,7 +730,7 @@
   "scene_2": {
     "class_type": "StringConcatenate",
     "inputs": {
-      "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A looks suspicious while B points at a distant boat. Tight two-shot, expressions clearly visible, same costumes and harbor lighting. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "string_a": ["scene_style_2", 0],
       "string_b": [
         "caption_AB",
         0
@@ -703,7 +744,7 @@
   "scene_3": {
     "class_type": "StringConcatenate",
     "inputs": {
-      "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. C, an adult harbor captain in a red scarf and weathered coat, steps from the boat shadows. Medium dramatic shot, pier behind him. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "string_a": ["scene_style_3", 0],
       "string_b": [
         "caption_C",
         0
@@ -717,7 +758,7 @@
   "scene_4": {
     "class_type": "StringConcatenate",
     "inputs": {
-      "string_a": "Single uninterrupted cinematic graphic-novel illustration, hand-inked linework and restrained watercolor. A, B and C stand together on the harbor pier looking toward a distant light. Wide shot, all three recognizably distinct. One scene only, no panel border, captions, lettering, or speech bubbles. One continuous camera shot filling the canvas, no inset frames, no internal panel borders, no grids, no contact sheets, no repeated characters.",
+      "string_a": ["scene_style_4", 0],
       "string_b": [
         "caption_ABC",
         0
