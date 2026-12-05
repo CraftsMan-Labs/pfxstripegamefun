@@ -34,7 +34,8 @@ h2 em { font-weight: 400; }
 
 .site-header { background: var(--ink); color: var(--light-text); border-bottom: 1px solid #4f5661; }
 .site-header__inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
-.wordmark { display: inline-flex; align-items: baseline; font: 700 clamp(1rem, 2.3vw, 1.34rem)/1 var(--impact); letter-spacing: .09em; white-space: nowrap; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; font: 700 clamp(1rem, 2.3vw, 1.34rem)/1 var(--impact); letter-spacing: .09em; white-space: nowrap; text-decoration: none; }
+.wordmark__logo { display: block; flex: none; width: 2.7rem; height: 2rem; margin-inline-end: .55rem; object-fit: contain; }
 .wordmark > span { color: var(--gold); }
 .wordmark small { padding-inline-start: .75rem; color: var(--light-muted); font: 600 .55rem/1 var(--body); letter-spacing: .15em; }
 .site-nav { display: flex; flex-wrap: wrap; gap: .1rem clamp(.65rem, 2vw, 2rem); }
@@ -114,6 +115,7 @@ h2 em { font-weight: 400; }
 .screen-detail figcaption { display: grid; gap: .6rem; }
 .screen-detail figcaption strong { font: 500 1.45rem/1.1 var(--display); }
 .screen-detail figcaption span { color: var(--subtle); font-size: .88rem; line-height: 1.5; }
+.screen-detail--illustrated img { height: 17rem; object-fit: cover; object-position: center 75%; }
 
 /* Artwork-backed editorial concept, deliberately distinct from the app captures. */
 .concept { padding-block: clamp(5rem, 9vw, 9rem); background: #28232a; color: var(--light-text); }
@@ -191,6 +193,8 @@ h2 em { font-weight: 400; }
   .screens__heading, .concept__heading { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
   .screens__grid, .art-lab__samples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .screen-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screen-detail--illustrated { grid-column: 1 / -1; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+  .screen-detail--illustrated img { height: 21rem; }
   .art-lab__samples-heading { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); }
   .art-lab__heading { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
   .closing__grid { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
