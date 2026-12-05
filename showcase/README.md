@@ -11,6 +11,15 @@ This directory is a **static introduction**, not a playable build of the game. T
 5. Leave **Output Directory** at its default. With no `public/` directory inside `showcase/`, the Other preset serves the root (`.`). If the dashboard requires an explicit output directory, set it to `.`. Do not point it at the repository's top-level `public/`, which belongs to the Worker.
 6. Deploy. `index.html` is the entry point and its relative `assets/site.css` link resolves within the same static root. No images or backend assets need to be uploaded for this base site.
 
+If Vercel reports **“Cloning failed”** before its build starts, this is a Git-source access problem, not a site build failure. A direct deployment of this folder bypasses Git cloning:
+
+```sh
+npx --yes vercel@latest link --yes --project pfxstripegamefun --scope craftsmanlabs2025 --cwd showcase
+npx --yes vercel@latest deploy --prod --yes --cwd showcase
+```
+
+Use a recent CLI (47.2.2 or later); the machine's older `vercel` binary cannot deploy to the current API. This publishes the static site but does not repair automatic Git deployments. For subsequent pushes, check the connected Git repository in Vercel project settings and grant the **Vercel GitHub App** access to `CraftsMan-Labs/pfxstripegamefun` in the organization's GitHub app installation, then retry the failed Git deployment. Do not move the project root to the Worker app to work around a clone error.
+
 No Stripe keys, Worker bindings, account credentials, or other secrets should be configured for this project. If this folder is copied elsewhere, keep `index.html` and `assets/` together. Genuine app screenshots and experimental artwork can be added later only after content and privacy review; the current HTML references neither.
 
 The project name **ToBeHeroX** is a working title with name-rights concerns; clear it or choose a new name before public release. The Worker contains Stripe **test-mode** Miracle checkout/webhook code, but real end-to-end Checkout/webhook behavior and cross-border prices have not been rehearsed. Belief is not implemented or sold. Do not present this showcase as a live game or a payment-ready deployment.
