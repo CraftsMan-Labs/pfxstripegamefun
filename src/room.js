@@ -1,7 +1,7 @@
 // Each room owns a base plot, private character diaries, anonymous page actions,
 // a secret imposter, and paid-credit accounting. It does NOT generate prose.
 import qrcode from 'qrcode-generator';
-import { ApiError, MAX_SEATS, cleanNickname, clientIp, json, makeThrottle, newParticipantId, originAllowed, parseCookies, randomToken, readJsonBody, secretEquals, sessionCookie, sessionCookieName, sha256Hex, validCode } from './util.js';
+import { ApiError, MAX_SEATS, cleanNickname, json, newParticipantId, originAllowed, readJsonBody, validCode } from './util.js';
 import { SqlRepo } from './db.js';
 import { DurableObjectBase as DurableObject } from './do-base.js';
 import { characterGraph, comfyFetch, comfyUrl, sheetImage } from './character-art.js';
@@ -33,20 +33,22 @@ export class Room extends DurableObject {
     this.state = state;
     this.env = env;
     this.db = env.__roomRepoFor ? env.__roomRepoFor(String(state.id)) : new SqlRepo(state.storage.sql);
-    this.throttle = makeThrottle();
-    this.hostThrottle = makeThrottle();
     this.artBusy = false;
   }
   meta(key) { const value = this.db.getMeta(key); if (value === null) throw new ApiError(404, 'no such room'); return value; }
   get code() { return this.meta('code'); }
   origin(req) { return req.headers.get('x-plot-tax-origin') ?? new URL(req.url).origin; }
-  async session(req) {
-    const token = parseCookies(req)[sessionCookieName(this.code)];
-    if (!token) return null;
-    const row = this.db.getSession(await sha256Hex(token));
-    return row ? this.db.getParticipant(row.participant_id) : null;
+  account(req) { return req.headers.get('x-plot-tax-account-id'); }
+  session(req) {
+    const account = this.account(req);
+    return account ? this.db.getParticipantByAccount(account) : null;
   }
-  async requireSession(req) { const p = await this.session(req); if (!p) throw new ApiError(401, 'join this room first'); return p; }
+  requireSession(req) {
+    if (!this.account(req)) throw new ApiError(401, 'sign in first');
+    const p = this.session(req);
+    if (!p) throw new ApiError(403, 'join this room first');
+    return p;
+  }
   seedFullRoom() {
     if (this.meta('phase') === 'closed' || this.db.seatCount() - 1 !== Number(this.meta('characterCount'))) return false;
     const players = this.db.listParticipants().filter(p => p.role !== 'host');
@@ -80,7 +82,6 @@ export class Room extends DurableObject {
       if (path !== '/init') await this.ensureFullRoom();
       if (req.headers.get('upgrade') === 'websocket') return await this.live(req);
       if (req.method === 'POST' && path === '/init') return await this.init(req);
-      if (req.method === 'POST' && path === '/host') return await this.hostLogin(req);
       if (req.method === 'POST' && path === '/join') return await this.join(req);
       if (req.method === 'GET' && path === '/state') return json(200, { state: this.snapshot(await this.requireSession(req)) });
       if (req.method === 'POST' && path === '/action') return await this.action(req);
@@ -101,11 +102,13 @@ export class Room extends DurableObject {
     if (!Number.isInteger(count) || count < 2 || count > MAX_SEATS - 1) throw new ApiError(400, 'character count must be 2-14');
     const plot = clean(body.plot, 'base plot', 20, 1200);
     if (!validArtStyle(body.artStyle)) throw new ApiError(400, 'choose a valid art style');
-    if (!this.env.HOST_PASSWORD || !(await secretEquals(body.password, this.env.HOST_PASSWORD))) throw new ApiError(401, 'incorrect host password');
+    const account = this.account(req);
+    if (!account) throw new ApiError(401, 'sign in first');
     if (this.db.getMeta('code') !== null) throw new ApiError(409, 'room already exists');
-    const token = randomToken(), hash = await sha256Hex(token), hostId = newParticipantId();
+    const hostId = newParticipantId();
     this.state.storage.transactionSync(() => {
       this.db.setMeta('code', body.code);
+      this.db.setMeta('ownerAccountId', account);
       this.db.setMeta('characterCount', count);
       this.db.setMeta('plot', plot);
       this.db.setMeta('artStyle', body.artStyle);
@@ -113,63 +116,37 @@ export class Room extends DurableObject {
       this.db.setMeta('phase', 'lobby');
       this.db.setMeta('history', '[]');
       this.db.setMeta('version', 1);
-      this.db.addParticipant(hostId, 'Host', 'host');
-      this.db.addSession(hash, hostId);
+      this.db.addParticipant(hostId, 'Host', 'host', account);
     });
-    return json(200, { code: this.code, state: this.snapshot(this.db.getParticipant(hostId)) }, { 'set-cookie': sessionCookie(this.code, token, this.origin(req)) });
-  }
-  async hostLogin(req) {
-    const code = this.code; // Require an initialized room.
-    const existing = await this.session(req);
-    if (existing?.role === 'participant') throw new ApiError(409, 'This browser already holds a character seat. Use another browser profile for the host.');
-    const body = await readJsonBody(req);
-    if (!this.env.HOST_PASSWORD) throw new ApiError(500, 'host password missing');
-    const limit = this.hostThrottle(clientIp(req));
-    if (limit.blocked) throw new ApiError(429, 'too many incorrect attempts');
-    if (!(await secretEquals(body.password, this.env.HOST_PASSWORD))) {
-      limit.fail();
-      throw new ApiError(401, 'incorrect host password');
-    }
-    limit.clear();
-    if (existing) return json(200, { state: this.snapshot(existing) });
-    const host = this.db.listParticipants().find(p => p.role === 'host');
-    const token = randomToken();
-    const hash = await sha256Hex(token);
-    this.state.storage.transactionSync(() => this.db.addSession(hash, host.id));
-    return json(200, { state: this.snapshot(host) }, { 'set-cookie': sessionCookie(code, token, this.origin(req)) });
+    return json(200, { code: this.code, state: this.snapshot(this.db.getParticipant(hostId)) });
   }
   async join(req) {
+    const account = this.account(req);
+    if (!account) throw new ApiError(401, 'sign in first');
     const body = await readJsonBody(req);
-    const existing = await this.session(req);
-    if (existing) throw new ApiError(409, 'This browser already has a session in this room. Use another device or browser profile; private windows may share one session.');
+    if (this.session(req)) throw new ApiError(409, 'this account already has a seat in this room');
     const nickname = cleanNickname(body.nickname);
     const name = clean(body.character?.name, 'character name', 1, 40);
     const description = clean(body.character?.description, 'character description', 10, 300);
-    if (!this.env.DEMO_PASSWORD) throw new ApiError(500, 'demo password missing');
-    const limit = this.throttle(clientIp(req));
-    if (limit.blocked) throw new ApiError(429, 'too many incorrect attempts');
-    if (!(await secretEquals(body.password, this.env.DEMO_PASSWORD))) { limit.fail(); throw new ApiError(401, 'incorrect room password'); }
-    limit.clear();
-    const token = randomToken(), hash = await sha256Hex(token), pid = newParticipantId();
+    const pid = newParticipantId();
     this.state.storage.transactionSync(() => {
       if (this.meta('phase') !== 'lobby') throw new ApiError(409, 'room has already started');
       if (this.db.seatCount() - 1 >= Number(this.meta('characterCount'))) throw new ApiError(409, 'room has all its characters');
-      this.db.addParticipant(pid, nickname, 'participant');
+      if (this.db.getParticipantByAccount(account)) throw new ApiError(409, 'this account already has a seat in this room');
+      this.db.addParticipant(pid, nickname, 'participant', account);
       this.db.addCharacter(pid, name, description);
-      this.db.addSession(hash, pid);
       this.seedFullRoom();
       this.bump();
     });
     if (this.db.unfinishedDesigns()) await this.state.storage.setAlarm(Date.now() + 1000);
     this.broadcast();
-    return json(200, { state: this.snapshot(this.db.getParticipant(pid)) }, { 'set-cookie': sessionCookie(this.code, token, this.origin(req)) });
+    return json(200, { state: this.snapshot(this.db.getParticipant(pid)) });
   }
   qr(req) {
-    return this.session(req).then(p => {
-      if (!p || p.role !== 'host') throw new ApiError(403, 'host only');
-      const q = qrcode(0, 'M'); q.addData(`${this.origin(req)}/room.html?c=${this.code}`); q.make();
-      return new Response(q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }), { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'no-store' } });
-    });
+    const p = this.requireSession(req);
+    if (p.role !== 'host') throw new ApiError(403, 'host only');
+    const q = qrcode(0, 'M'); q.addData(`${this.origin(req)}/room.html?c=${this.code}`); q.make();
+    return new Response(q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }), { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'no-store' } });
   }
   async action(req) {
     const p = await this.requireSession(req);
@@ -220,7 +197,7 @@ export class Room extends DurableObject {
     });
     if (close) {
       const id = this.env.DIRECTORY.idFromName('directory');
-      await this.env.DIRECTORY.get(id).fetch(new Request('https://directory/close', { method: 'POST', body: JSON.stringify({ code: this.code }) }));
+      await this.env.DIRECTORY.get(id).fetch(new Request('https://directory/close', { method: 'POST', body: JSON.stringify({ code: this.code, accountId: this.meta('ownerAccountId') }) }));
     }
     this.broadcast();
     return json(200, { state: this.snapshot(this.db.getParticipant(p.id)) });

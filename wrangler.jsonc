@@ -24,7 +24,7 @@
     }
   ],
   "observability": { "enabled": true },
-  // Secrets are NOT stored here: HOST_PASSWORD / DEMO_PASSWORD and optional
-  // Stripe settings come from `.dev.vars` locally (see .dev.vars.example).
+  // Optional ComfyUI and Stripe settings come from `.dev.vars` locally.
+  // Account credentials live in Directory storage, not Worker variables.
   "vars": {}
 }

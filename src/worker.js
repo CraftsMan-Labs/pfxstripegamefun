@@ -1,28 +1,26 @@
-// Plot Tax Worker entry: static assets + JSON API in front of the Directory
-// and Room Durable Objects. All authoritative state lives in the DOs; this
-// layer only authenticates origins, throttles host-room creation, orchestrates
-// the create handshake (directory slot -> room init), and forwards sessions.
+// Plot Tax Worker entry: static assets and the JSON API. Directory owns accounts
+// and room admission; Room owns each game's state. Only this Worker forwards
+// validated account identities to rooms.
 
 import { Room } from './room.js';
 import { Directory, roomLimitError } from './directory.js';
 import {
+  ACCOUNT_COOKIE,
   ApiError,
   clientIp,
   json,
-  makeThrottle,
   newCode,
   originAllowed,
+  parseCookies,
   readJsonBody,
-  secretEquals,
   validCode,
 } from './util.js';
 
 import { validArtStyle } from './art-styles.js';
 export { Room, Directory };
 
-const createThrottle = makeThrottle(); // host-password attempts, per client IP
-const ROOM_RE = /^\/api\/rooms\/([^/]+)(?:\/(host|join|action|checkout|live|qr|design))?$/;
 
+const ROOM_RE = /^\/api\/rooms\/([^/]+)(?:\/(join|action|checkout|live|qr|design))?$/;
 export default {
   async fetch(req, env, ctx) {
     try {
@@ -31,6 +29,7 @@ export default {
         if (!env.ASSETS) throw new ApiError(404, 'not found');
         return env.ASSETS.fetch(req);
       }
+      if (/^\/api\/auth\/(register|login|me|logout)$/.test(url.pathname)) return await authRoute(req, env, url);
       if (req.method === 'POST' && url.pathname === '/api/rooms') return await createRoom(req, env);
       if (req.method === 'POST' && url.pathname === '/api/stripe/webhook') return await stripeWebhook(req, env);
 
@@ -40,30 +39,29 @@ export default {
       if (!validCode(code)) throw new ApiError(404, 'no such room');
       const sub = m[2];
 
-      if (sub === undefined && req.method === 'GET') return await toRoom(env, code, '/state', req);
-      if (sub === 'host' && req.method === 'POST') {
-        requireAllowedOrigin(req);
-        return await toRoom(env, code, '/host', req);
-      }
+      const user = await requireAccount(req, env);
+      if (sub === undefined && req.method === 'GET') return await toRoom(env, code, '/state', req, user);
       if (sub === 'join' && req.method === 'POST') {
         requireAllowedOrigin(req);
-        return await toRoom(env, code, '/join', req);
+        return await toRoom(env, code, '/join', req, user);
       }
       if (sub === 'action' && req.method === 'POST') {
         requireAllowedOrigin(req);
-        return await toRoom(env, code, '/action', req);
+        return await toRoom(env, code, '/action', req, user);
       }
       if (sub === 'checkout' && req.method === 'POST') {
         requireAllowedOrigin(req);
-        return await toRoom(env, code, '/checkout', req);
+        return await toRoom(env, code, '/checkout', req, user);
       }
-      if (sub === 'qr' && req.method === 'GET') return await toRoom(env, code, '/qr', req);
-      if (sub === 'design' && req.method === 'GET') return await toRoom(env, code, '/design', req);
+      if (sub === 'qr' && req.method === 'GET') return await toRoom(env, code, '/qr', req, user);
+      if (sub === 'design' && req.method === 'GET') return await toRoom(env, code, '/design', req, user);
       if (sub === 'live' && req.method === 'GET' && req.headers.get('upgrade') === 'websocket') {
         requireAllowedOrigin(req);
-        // Forward the original request so the platform can hand the WebSocket
-        // upgrade to the Room DO (hibernating sockets).
-        return await env.ROOM.get(env.ROOM.idFromName(code)).fetch(req);
+        // Preserve upgrade headers while replacing all client-supplied identity.
+        const headers = new Headers(req.headers);
+        headers.delete('cookie');
+        headers.set('x-plot-tax-account-id', user.id);
+        return await env.ROOM.get(env.ROOM.idFromName(code)).fetch(new Request(req, { headers }));
       }
       throw new ApiError(404, 'not found');
     } catch (err) {
@@ -80,22 +78,15 @@ function requireAllowedOrigin(req) {
 
 async function createRoom(req, env) {
   requireAllowedOrigin(req);
+  const user = await requireAccount(req, env);
   const body = await readJsonBody(req);
-  if (!env.HOST_PASSWORD) throw new ApiError(500, 'server misconfigured: HOST_PASSWORD secret missing');
-  const limit = createThrottle(clientIp(req));
-  if (limit.blocked) throw new ApiError(429, 'too many incorrect attempts; try again in a few minutes');
-  if (!(await secretEquals(body.password ?? '', env.HOST_PASSWORD))) {
-    limit.fail();
-    throw new ApiError(401, 'incorrect host password');
-  }
   if (!validArtStyle(body.artStyle)) throw new ApiError(400, 'choose a valid art style');
-  limit.clear();
 
   // Reserve one of the five global slots, then init the room inside its DO.
   let admitted = null;
   for (let attempt = 0; attempt < 5 && !admitted; attempt++) {
     const code = newCode();
-    const res = await directory(env).fetch(jsonRequest('https://directory/create', { code }));
+    const res = await directory(env).fetch(jsonRequest('https://directory/create', { code, accountId: user.id }));
     if (res.status === 200) {
       admitted = code;
       break;
@@ -108,17 +99,17 @@ async function createRoom(req, env) {
   const init = await room(env, admitted).fetch(
     jsonRequest(
       'https://room/init',
-      { password: body.password, code: admitted, characterCount: body.characterCount, plot: body.plot, artStyle: body.artStyle },
-      { 'x-plot-tax-origin': new URL(req.url).origin, 'cf-connecting-ip': clientIp(req) },
+      { code: admitted, characterCount: body.characterCount, plot: body.plot, artStyle: body.artStyle },
+      { 'x-plot-tax-account-id': user.id },
     ),
   );
   if (!init.ok) {
     // Never leak a directory slot when the room failed to initialize.
-    await directory(env).fetch(jsonRequest('https://directory/close', { code: admitted }));
+    await directory(env).fetch(jsonRequest('https://directory/close', { code: admitted, accountId: user.id }));
     const j = await init.json().catch(() => ({}));
     throw new ApiError(init.status, j.error ?? 'room could not be created');
   }
-  return init; // {code, state} + host session cookie, straight from the Room DO
+  return init; // {code, state}; the account cookie is the sole session.
 }
 
 function directory(env) {
@@ -134,15 +125,30 @@ function jsonRequest(url, obj, headers = {}) {
   return new Request(url, { method: 'POST', body: JSON.stringify(obj), headers });
 }
 
-async function toRoom(env, code, path, req) {
+async function toRoom(env, code, path, req, user) {
   const headers = {
-    cookie: req.headers.get('cookie') ?? '',
+    'x-plot-tax-account-id': user.id,
     'x-plot-tax-origin': new URL(req.url).origin,
-    'cf-connecting-ip': clientIp(req),
   };
   const init = { method: req.method, headers };
   if (req.method !== 'GET' && req.method !== 'HEAD') init.body = await req.arrayBuffer();
   return room(env, code).fetch(new Request(`https://room${path}`, init));
+}
+
+async function authRoute(req, env, url) {
+  if (req.method === 'POST') requireAllowedOrigin(req);
+  const headers = { cookie: req.headers.get('cookie') ?? '', 'cf-connecting-ip': clientIp(req) };
+  const init = { method: req.method, headers };
+  if (req.method === 'POST') init.body = await req.arrayBuffer();
+  return directory(env).fetch(new Request(`${url.origin}${url.pathname.replace('/api', '')}`, init));
+}
+
+async function requireAccount(req, env) {
+  const token = parseCookies(req)[ACCOUNT_COOKIE];
+  if (!token) throw new ApiError(401, 'sign in first');
+  const res = await directory(env).fetch(new Request('https://directory/auth/session', { headers: { cookie: `${ACCOUNT_COOKIE}=${encodeURIComponent(token)}` } }));
+  if (!res.ok) throw new ApiError(401, 'sign in first');
+  return (await res.json()).user;
 }
 
 async function stripeWebhook(req, env) {

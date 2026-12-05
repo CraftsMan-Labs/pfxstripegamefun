@@ -6,6 +6,9 @@
   var code = PT.roomCode;
 
   var joinView = document.getElementById('join-view');
+  var signInView = document.getElementById('sign-in-view');
+  var signInLink = document.getElementById('sign-in-link');
+  signInLink.href = PT.signInLink('/room.html?code=' + encodeURIComponent(code));
   var joinReason = document.getElementById('join-reason');
   var joinForm = document.getElementById('join-form');
   var joinStatus = document.getElementById('join-status');
@@ -38,10 +41,17 @@
   var connWrap = document.getElementById('conn');
 
   function showJoin(reason) {
+    signInView.hidden = true;
     playView.hidden = true;
     joinView.hidden = false;
     if (reason) PT.setText(joinReason, reason);
     if (code && !document.getElementById('join-code').value) document.getElementById('join-code').value = code;
+  }
+
+  function showSignIn() {
+    playView.hidden = true;
+    joinView.hidden = true;
+    signInView.hidden = false;
   }
 
   /* ---------- Join form (also the QR landing target: /room.html?c=CODE) ---------- */
@@ -50,13 +60,11 @@
     ev.preventDefault();
     var joinCode = PT.normalizeCode(document.getElementById('join-code').value);
     var nickname = document.getElementById('join-nickname').value.trim().replace(/\s+/g, ' ');
-    var password = document.getElementById('join-password').value;
     var charName = document.getElementById('join-char-name').value.trim().replace(/\s+/g, ' ');
     var charDesc = document.getElementById('join-char-desc').value.trim().replace(/\s+/g, ' ');
 
     if (!joinCode) { PT.setStatus(joinStatus, 'Enter the room code.', 'error'); return; }
     if (!nickname || nickname.length > 24) { PT.setStatus(joinStatus, 'Nickname must be 1–24 characters.', 'error'); return; }
-    if (!password) { PT.setStatus(joinStatus, 'Enter the room password.', 'error'); return; }
     if (!charName || charName.length > L.character.name.max) {
       PT.setStatus(joinStatus, 'Character name must be 1–' + L.character.name.max + ' characters.', 'error');
       return;
@@ -67,24 +75,19 @@
     }
 
     PT.setStatus(joinStatus, 'Taking a seat…', 'info');
-    PT.joinRoom(joinCode, password, nickname, { name: charName, description: charDesc }).then(
+    PT.joinRoom(joinCode, nickname, { name: charName, description: charDesc }).then(
       function () {
         PT.recentRooms.remember(joinCode, 'guest');
         location.href = '/room.html?code=' + encodeURIComponent(joinCode);
       },
       function (err) {
-        // Server messages cover wrong password, room started/full, and closed rooms.
+        // Server messages cover room started/full and closed rooms.
         PT.setStatus(joinStatus, err.message || 'Could not join.', 'error');
       }
     );
   });
 
-  if (!code) {
-    showJoin('No room code here yet — type the one your host shared (or scan their QR again).');
-    document.getElementById('join-code').focus();
-    return;
-  }
-  document.getElementById('hud-code').textContent = code;
+  document.getElementById('hud-code').textContent = code || '——';
 
   /* ---------- Live view ---------- */
 
@@ -97,8 +100,9 @@
     conn = PT.connect(code, {
       onStatus: function (kind) { PT.setConn(connWrap, kind); },
       onState: render,
-      onUnauth: function () {
-        showJoin('We could not find your seat in room ' + code + ' from this browser — take one (or rejoin after a reset).');
+      onUnauth: showSignIn,
+      onForbidden: function () {
+        showJoin('Your account has no seat in room ' + code + ' yet. Take one with your own character sheet.');
       },
       onClose: function () {
         renderClosed();
@@ -112,7 +116,7 @@
       location.replace('/host.html?code=' + encodeURIComponent(code));
       return;
     }
-    joinView.hidden = true;
+    signInView.hidden = true;
     playView.hidden = false;
 
     var self = st.self;
@@ -338,5 +342,16 @@
     );
   });
 
-  boot();
+  PT.me().then(function () {
+    if (!code) {
+      showJoin('No room code here yet — type the one your host shared (or scan their QR again).');
+      document.getElementById('join-code').focus();
+    } else boot();
+  }, function (err) {
+    if (err.status === 401) showSignIn();
+    else {
+      showSignIn();
+      PT.setText(signInView.querySelector('.card__hint'), err.message || 'Could not check your account. Try again.');
+    }
+  });
 })();

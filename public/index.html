@@ -19,14 +19,53 @@
   </header>
 
   <main id="main">
+    <section class="card account" aria-labelledby="account-title">
+      <h2 class="card__title" id="account-title">Your account</h2>
+      <div id="account-loading" role="status">Checking your sign-in…</div>
+      <div id="account-signed-in" hidden>
+        <p class="card__hint">Signed in as <strong id="account-name"></strong>. Your rooms and character seats follow your account across devices.</p>
+        <button class="btn btn--ghost" id="logout-btn" type="button">Sign out</button>
+      </div>
+      <div id="account-signed-out" hidden>
+        <p class="card__hint">Sign in to host or take one character seat per room. New here? Create an account first.</p>
+        <div class="cards">
+          <form id="login-form" autocomplete="on">
+            <h3>Sign in</h3>
+            <div class="field">
+              <label for="login-username">Username</label>
+              <input id="login-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button class="btn btn--primary" type="submit">Sign in</button>
+            <p class="status sr-only" id="login-status" role="status" aria-live="polite"></p>
+          </form>
+          <form id="register-form" autocomplete="on">
+            <h3>Create an account</h3>
+            <div class="field">
+              <label for="register-username">Username</label>
+              <input id="register-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" aria-describedby="username-help" />
+              <p class="field__note" id="username-help">3–32 letters, numbers, or underscores; names are case-insensitive.</p>
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12" aria-describedby="password-help" />
+              <p class="field__note" id="password-help">At least 12 characters.</p>
+            </div>
+            <button class="btn btn--primary" type="submit">Register</button>
+            <p class="status sr-only" id="register-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <p class="status sr-only" id="account-status" role="status" aria-live="polite"></p>
+    </section>
+
     <div class="cards">
       <form id="host-form" class="card" autocomplete="on">
         <h2 class="card__title">Host a room</h2>
-        <p class="card__hint">Open a room with the host password, choose how many characters it takes, and write the base plot your players will act inside.</p>
-        <div class="field">
-          <label for="host-password">Host password</label>
-          <input id="host-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
-        </div>
+        <p class="card__hint">Signed-in hosts choose the number of characters and write the base plot. Your account owns the room on every device.</p>
         <div class="field">
           <label for="host-count">Characters to seat</label>
           <input id="host-count" name="characterCount" type="number" inputmode="numeric" min="2" max="14" step="1" value="4" required />
@@ -52,7 +91,7 @@
 
       <form id="join-form" class="card" autocomplete="on">
         <h2 class="card__title">Join as a character</h2>
-        <p class="card__hint">Get the room code and shared password from your host, or scan the QR. Each player needs a different device or browser profile; private windows may share a session. Actions are published without names.</p>
+        <p class="card__hint">Get the room code or scan the QR from your host. Sign in to take one character seat in this room. Actions are published without names.</p>
         <div class="field">
           <label for="join-code">Room code</label>
           <input id="join-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="8" required placeholder="E.G. K7QX2M" />
@@ -60,10 +99,6 @@
         <div class="field">
           <label for="join-nickname">Your nickname</label>
           <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
-        </div>
-        <div class="field">
-          <label for="join-password">Room password</label>
-          <input id="join-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
         </div>
         <div class="field">
           <label for="join-char-name">Character name</label>
@@ -80,14 +115,14 @@
 
     <section id="recent-section" class="card" hidden>
       <h2 class="card__title">Recent rooms</h2>
-      <p class="card__hint">Jump back into a room you opened on this device. Your seat comes from the room's session cookie.</p>
+      <p class="card__hint">Codes remembered on this device are shortcuts only. Sign in to the account that owns a room or seat to enter it.</p>
       <ul class="roster" id="recent-list"></ul>
     </section>
 
     <p class="fineprint">
       Each page every character files one free action. Miracles cost credits (up to two per ten pages);
       credit packs are purchased through Stripe Checkout and nothing is charged unless you complete it there.
-      No account, no email: just a password your host trusts.
+      Your account restores your role when you sign in on another device.
     </p>
   </main>
 

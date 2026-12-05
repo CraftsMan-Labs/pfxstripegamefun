@@ -1,4 +1,4 @@
-/* Entry page: host opens a room (password + seat count + base plot); players join as characters. */
+/* Entry page: account access, hosting, and character seats. */
 (function () {
   'use strict';
 
@@ -7,6 +7,66 @@
   var hostStatus = document.getElementById('host-status');
   var joinForm = document.getElementById('join-form');
   var joinStatus = document.getElementById('join-status');
+
+  var account = null;
+  var accountLoading = document.getElementById('account-loading');
+  var signedIn = document.getElementById('account-signed-in');
+  var signedOut = document.getElementById('account-signed-out');
+  var accountStatus = document.getElementById('account-status');
+  var loginForm = document.getElementById('login-form');
+  var registerForm = document.getElementById('register-form');
+  var destination = PT.params.get('next');
+  // Never follow an untrusted external or protocol-relative redirect.
+  if (!/^\/(?:room|host)\.html\?/.test(destination || '')) destination = null;
+
+  function showAccount(user) {
+    account = user;
+    accountLoading.hidden = true;
+    signedIn.hidden = !user;
+    signedOut.hidden = Boolean(user);
+    if (user) PT.setText(document.getElementById('account-name'), user.username);
+    [hostForm, joinForm].forEach(function (form) {
+      form.querySelector('button[type="submit"]').disabled = !user;
+    });
+  }
+
+  function authSubmit(form, action, status) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var username = form.elements.username.value.trim();
+      var password = form.elements.password.value;
+      PT.setStatus(status, action === PT.login ? 'Signing in…' : 'Creating your account…', 'info');
+      action(username, password).then(function (data) {
+        form.elements.password.value = '';
+        showAccount(data.user);
+        PT.setStatus(status, '', 'info');
+        PT.setStatus(accountStatus, 'Signed in as ' + data.user.username + '.', 'ok');
+        if (destination) location.href = destination;
+      }, function (err) {
+        PT.setStatus(status, err.message || 'Could not sign in.', 'error');
+      });
+    });
+  }
+  authSubmit(loginForm, PT.login, document.getElementById('login-status'));
+  authSubmit(registerForm, PT.register, document.getElementById('register-status'));
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    PT.setStatus(accountStatus, 'Signing out…', 'info');
+    PT.logout().then(function () {
+      showAccount(null);
+      PT.setStatus(accountStatus, 'Signed out.', 'ok');
+    }, function (err) {
+      PT.setStatus(accountStatus, err.message || 'Could not sign out.', 'error');
+    });
+  });
+  [hostForm, joinForm].forEach(function (form) { form.querySelector('button[type="submit"]').disabled = true; });
+  PT.me().then(function (data) {
+    showAccount(data.user);
+    if (destination && !PT.params.has('switch')) location.replace(destination);
+  }, function (err) {
+    showAccount(null);
+    if (err.status !== 401) PT.setStatus(accountStatus, err.message || 'Could not check your account.', 'error');
+    if (destination) loginForm.elements.username.focus();
+  });
 
   /* Pre-fill code from ?code= or ?c= if someone lands here without a session. */
   var codeInput = document.getElementById('join-code');
@@ -21,12 +81,11 @@
 
   hostForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var password = document.getElementById('host-password').value;
+    if (!account) { PT.setStatus(hostStatus, 'Sign in first to host a room.', 'error'); loginForm.elements.username.focus(); return; }
     var count = parseInt(document.getElementById('host-count').value, 10);
     var artStyle = document.getElementById('host-art-style').value;
     var plot = plotInput.value.trim().replace(/\s+/g, ' ');
 
-    if (!password) { PT.setStatus(hostStatus, 'Enter the host password.', 'error'); return; }
     if (!(Number.isInteger(count) && count >= L.characterCount.min && count <= L.characterCount.max)) {
       PT.setStatus(hostStatus, 'Seat a whole number of characters between ' + L.characterCount.min + ' and ' + L.characterCount.max + '.', 'error');
       return;
@@ -37,7 +96,7 @@
     }
 
     PT.setStatus(hostStatus, 'Opening the room…', 'info');
-    PT.createRoom(password, count, plot, artStyle).then(
+    PT.createRoom(count, plot, artStyle).then(
       function (data) {
         var code = (data && data.code) || (data.state && data.state.code);
         if (!code) {
@@ -57,13 +116,12 @@
     ev.preventDefault();
     var code = PT.normalizeCode(codeInput.value);
     var nickname = document.getElementById('join-nickname').value.trim().replace(/\s+/g, ' ');
-    var password = document.getElementById('join-password').value;
+    if (!account) { PT.setStatus(joinStatus, 'Sign in first to take a seat.', 'error'); loginForm.elements.username.focus(); return; }
     var charName = document.getElementById('join-char-name').value.trim().replace(/\s+/g, ' ');
     var charDesc = document.getElementById('join-char-desc').value.trim().replace(/\s+/g, ' ');
 
     if (!code) { PT.setStatus(joinStatus, 'Enter the room code from your host.', 'error'); return; }
     if (!nickname || nickname.length > 24) { PT.setStatus(joinStatus, 'Nickname must be 1–24 characters.', 'error'); return; }
-    if (!password) { PT.setStatus(joinStatus, 'Enter the room password.', 'error'); return; }
     if (!charName || charName.length > L.character.name.max) {
       PT.setStatus(joinStatus, 'Character name must be 1–' + L.character.name.max + ' characters.', 'error');
       return;
@@ -74,13 +132,13 @@
     }
 
     PT.setStatus(joinStatus, 'Taking a seat…', 'info');
-    PT.joinRoom(code, password, nickname, { name: charName, description: charDesc }).then(
+    PT.joinRoom(code, nickname, { name: charName, description: charDesc }).then(
       function () {
         PT.recentRooms.remember(code, 'guest');
         location.href = '/room.html?code=' + encodeURIComponent(code);
       },
       function (err) {
-        // Server messages cover wrong password, room started/full, and closed rooms.
+        // Server messages cover room started/full and closed rooms.
         PT.setStatus(joinStatus, err.message || 'Could not join.', 'error');
       }
     );

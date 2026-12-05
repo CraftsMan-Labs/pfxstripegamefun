@@ -7,8 +7,6 @@
   var authView = document.getElementById('auth-view');
   var authTitle = document.getElementById('auth-title');
   var authHint = document.getElementById('auth-hint');
-  var loginForm = document.getElementById('host-login-form');
-  var loginStatus = document.getElementById('host-login-status');
   var consoleView = document.getElementById('console-view');
   var banner = document.getElementById('phase-banner');
   var runHint = document.getElementById('run-hint');
@@ -24,31 +22,21 @@
   var historyEl = document.getElementById('history');
   var connWrap = document.getElementById('conn');
 
-  function showAuth(title, hint, recoverable) {
+  function showAuth(title, hint, signedOut) {
     consoleView.hidden = true;
     authView.hidden = false;
-    loginForm.hidden = !recoverable;
+    document.getElementById('host-sign-in').hidden = !signedOut;
     PT.setText(authTitle, title);
     PT.setText(authHint, hint);
   }
 
   if (!code) {
-    showAuth('No room code', 'Open a room from the entry page first — this console needs a room to run.');
+    showAuth('No room code', 'Open a room from the entry page first — this console needs a room to run.', false);
     return;
   }
-  loginForm.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    PT.setStatus(loginStatus, 'Recovering session…', 'info');
-    PT.recoverHost(code, document.getElementById('host-login-password').value).then(
-      function () {
-        PT.recentRooms.remember(code, 'host');
-        location.reload();
-      },
-      function (err) { PT.setStatus(loginStatus, err.message || 'Could not recover this room.', 'error'); }
-    );
-  });
 
   document.getElementById('hud-code').textContent = code;
+  document.getElementById('host-sign-in').href = PT.signInLink('/host.html?code=' + encodeURIComponent(code));
   document.getElementById('big-code').textContent = code;
   document.getElementById('join-url').textContent = PT.joinLink(code);
   document.getElementById('qr-img').src = PT.qrSrc(code);
@@ -78,7 +66,13 @@
     onStatus: function (kind) { PT.setConn(connWrap, kind); },
     onState: render,
     onUnauth: function () {
-      showAuth('No host session here', 'Enter the host password to recover room ' + code + '. Use a separate browser profile for player seats.', true);
+      showAuth('Sign in to host', 'Sign in to the account that created room ' + code + ' to recover your host controls.', true);
+    },
+    onForbidden: function () {
+      showAuth('Not this room’s host', 'Only the account that created room ' + code + ' can run it. Switch to the creator account if this is your room.', true);
+      var link = document.getElementById('host-sign-in');
+      link.textContent = 'Switch account';
+      link.href = PT.signInLink('/host.html?code=' + encodeURIComponent(code)) + '&switch=1';
     },
     onClose: function () {
       renderClosed();
@@ -91,9 +85,9 @@
     if (!st || !st.self) return;
     if (st.self.role !== 'host') {
       conn.close();
-      showAuth('You are seated as a character', 'This browser joined room ' + code + ' as a character, not as the host. Use another profile for the host.');
-      authView.querySelector('a.btn').href = '/room.html?code=' + encodeURIComponent(code);
-      authView.querySelector('a.btn').textContent = 'Open my seat view';
+      showAuth('You are seated as a character', 'This account holds a character seat in room ' + code + ', not host controls.', false);
+      document.getElementById('host-back').href = '/room.html?code=' + encodeURIComponent(code);
+      document.getElementById('host-back').textContent = 'Open my seat view';
       return;
     }
     authView.hidden = true;

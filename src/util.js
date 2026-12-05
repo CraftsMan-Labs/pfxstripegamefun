@@ -36,48 +36,40 @@ export function newParticipantId() {
   return 'p_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+
 export async function sha256Hex(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Compare secrets by fixed-length SHA-256 digests with a no-early-exit XOR
-// loop (no reliance on crypto.timingSafeEqual availability).
-export async function secretEquals(candidate, secret) {
-  if (typeof candidate !== 'string' || typeof secret !== 'string') return false;
-  const a = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(candidate)));
-  const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret)));
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
-}
 
 export function parseCookies(req) {
   const out = {};
   for (const part of (req.headers.get('cookie') ?? '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0) {
+      try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); }
+      catch { /* Ignore malformed cookie values. */ }
+    }
   }
   return out;
 }
 
-export function sessionCookieName(code) {
-  return `pt_session_${code}`;
-}
 
-// One cookie per room so several room sessions coexist in one browser.
-export function sessionCookie(code, token, reqUrl) {
-  const host = new URL(reqUrl).hostname;
-  const secure = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' ? '' : '; Secure';
-  return `${sessionCookieName(code)}=${token}; Path=/api/rooms/${code}; HttpOnly; SameSite=Lax${secure}; Max-Age=2592000`;
+export const ACCOUNT_COOKIE = 'pt_account';
+export function accountCookie(token, reqUrl) {
+  const secure = new URL(reqUrl).protocol === 'https:' ? '; Secure' : '';
+  return `${ACCOUNT_COOKIE}=${token}; Path=/api; HttpOnly; SameSite=Lax${secure}; Max-Age=2592000`;
 }
-
+export function clearAccountCookie(reqUrl) {
+  return accountCookie('', reqUrl).replace('Max-Age=2592000', 'Max-Age=0');
+}
 // CSRF guard: browsers send Origin on same-origin POST/WebSocket; it must match.
 export function originAllowed(req) {
   const origin = req.headers.get('origin');
   if (!origin) return true;
   try {
-    return new URL(origin).host === new URL(req.url).host;
+    return new URL(origin).origin === new URL(req.url).origin;
   } catch {
     return false;
   }

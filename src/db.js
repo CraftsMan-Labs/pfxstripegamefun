@@ -1,11 +1,11 @@
 // Synchronous SQLite access: all multi-record changes run inside Room's transactionSync.
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS participants (id TEXT PRIMARY KEY, nickname TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('host','participant')), credits INTEGER NOT NULL DEFAULT 0 CHECK(credits >= 0))`,
-  `CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, participant_id TEXT NOT NULL, created_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS participants (id TEXT PRIMARY KEY, nickname TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('host','participant')), credits INTEGER NOT NULL DEFAULT 0 CHECK(credits >= 0), account_id TEXT)`,
   `CREATE TABLE IF NOT EXISTS characters (participant_id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS actions (participant_id TEXT NOT NULL, page INTEGER NOT NULL CHECK(page > 0), kind TEXT NOT NULL CHECK(kind IN ('action','miracle','sabotage')), text TEXT NOT NULL, PRIMARY KEY (participant_id,page,kind))`,
   `CREATE TABLE IF NOT EXISTS character_designs (participant_id TEXT PRIMARY KEY, status TEXT NOT NULL, prompt_id TEXT, started_at INTEGER, filename TEXT, subfolder TEXT, type TEXT, message TEXT)`,
+  `CREATE TABLE IF NOT EXISTS payments (session_id TEXT PRIMARY KEY, participant_id TEXT NOT NULL, credits INTEGER NOT NULL)`,
 ];
 
 export class SqlRepo {
@@ -15,17 +15,21 @@ export class SqlRepo {
     if (![...sql.exec('PRAGMA table_info(character_designs)')].some(column => column.name === 'started_at')) {
       sql.exec('ALTER TABLE character_designs ADD COLUMN started_at INTEGER');
     }
+    if (![...sql.exec('PRAGMA table_info(participants)')].some(column => column.name === 'account_id')) {
+      sql.exec('ALTER TABLE participants ADD COLUMN account_id TEXT');
+    }
+    sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS participants_account_id_unique ON participants(account_id)');
+    sql.exec('DROP TABLE IF EXISTS sessions');
   }
   rows(q, ...args) { return Array.from(this.sql.exec(q, ...args)); }
   getMeta(key) { return this.rows('SELECT value FROM meta WHERE key = ?', key)[0]?.value ?? null; }
   setMeta(key, value) { this.sql.exec('INSERT INTO meta (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', key, String(value)); }
-  listParticipants() { return this.rows('SELECT id,nickname,role,credits FROM participants ORDER BY rowid'); }
-  getParticipant(id) { return this.rows('SELECT id,nickname,role,credits FROM participants WHERE id=?', id)[0] ?? null; }
-  addParticipant(id, nickname, role) { this.sql.exec('INSERT INTO participants (id,nickname,role,credits) VALUES (?,?,?,0)', id, nickname, role); }
+  listParticipants() { return this.rows('SELECT id,nickname,role,credits,account_id FROM participants ORDER BY rowid'); }
+  getParticipant(id) { return this.rows('SELECT id,nickname,role,credits,account_id FROM participants WHERE id=?', id)[0] ?? null; }
+  getParticipantByAccount(accountId) { return this.rows('SELECT id,nickname,role,credits,account_id FROM participants WHERE account_id=?', accountId)[0] ?? null; }
+  addParticipant(id, nickname, role, accountId) { this.sql.exec('INSERT INTO participants (id,nickname,role,credits,account_id) VALUES (?,?,?,0,?)', id, nickname, role, accountId); }
   seatCount() { return this.rows('SELECT COUNT(*) AS n FROM participants')[0].n; }
   creditDelta(id, amount) { this.sql.exec('UPDATE participants SET credits=credits+? WHERE id=?', amount, id); }
-  addSession(hash, id) { this.sql.exec('INSERT INTO sessions (token_hash,participant_id,created_at) VALUES (?,?,?)', hash, id, Date.now()); }
-  getSession(hash) { return this.rows('SELECT participant_id FROM sessions WHERE token_hash=? AND created_at>?', hash, Date.now()-30*86400000)[0] ?? null; }
   addCharacter(id, name, description) { this.sql.exec('INSERT INTO characters (participant_id,name,description) VALUES (?,?,?)', id, name, description); }
   getCharacter(id) { return this.rows('SELECT name,description FROM characters WHERE participant_id=?', id)[0] ?? null; }
   listCharacters() { return this.rows('SELECT c.name,c.description FROM characters c ORDER BY c.rowid'); }

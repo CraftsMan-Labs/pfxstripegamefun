@@ -27,19 +27,14 @@
   </nav>
 
   <main id="main">
-    <!-- Shown when this browser has no host session for the requested code. -->
+    <!-- Only the creator's signed-in account can run this room. -->
     <section id="auth-view" class="card" hidden>
-      <h2 class="card__title" id="auth-title">No host session here</h2>
+      <h2 class="card__title" id="auth-title">Host account required</h2>
       <p class="card__hint" id="auth-hint"></p>
-      <form id="host-login-form" hidden>
-        <div class="field">
-          <label for="host-login-password">Host password</label>
-          <input id="host-login-password" type="password" autocomplete="off" required />
-        </div>
-        <button class="btn btn--primary" type="submit">Recover host session</button>
-        <p class="status sr-only" id="host-login-status" role="status" aria-live="polite"></p>
-      </form>
-      <div class="btn-row"><a class="btn btn--ghost" href="/">Back to the entry page</a></div>
+      <div class="btn-row">
+        <a class="btn btn--primary" id="host-sign-in" href="/">Sign in or register</a>
+        <a class="btn btn--ghost" id="host-back" href="/">Back to the entry page</a>
+      </div>
     </section>
 
     <div id="console-view" hidden>
@@ -65,7 +60,7 @@
 
       <section class="card" id="invite-panel">
         <h2 class="card__title">Seat your characters</h2>
-        <p class="card__hint">Show this on the stage, or send the link. Phones join with the code, the room password, and one character sheet each.</p>
+        <p class="card__hint">Show this on the stage, or send the link. Players sign in to their own accounts and join with the code and one character sheet each.</p>
         <p class="code-display" id="big-code" aria-label="Room code"></p>
         <div class="qr-panel">
           <div class="qr-frame" id="qr-frame"><img id="qr-img" alt="QR code linking to the join page for this room" width="168" height="168" /></div>
@@ -92,7 +87,7 @@
       </section>
     </div>
 
-    <p class="fineprint">Host controls only work with this browser’s host session. Credits buy miracles, not pages — the story belongs to everyone.</p>
+    <p class="fineprint">Your host controls follow the account that created this room. Credits buy miracles, not pages — the story belongs to everyone.</p>
   </main>
 
   <script src="/assets/app.js"></script>

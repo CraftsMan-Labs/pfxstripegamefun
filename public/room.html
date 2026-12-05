@@ -27,10 +27,16 @@
   </nav>
 
   <main id="main">
-    <!-- Shown when there is no valid session for this room yet. -->
+    <!-- Sign-in restores an existing seat on any device. -->
+    <section id="sign-in-view" class="card" hidden>
+      <h2 class="card__title">Sign in to this room</h2>
+      <p class="card__hint">Your account restores your character seat across devices. Sign in or register to continue with this room code.</p>
+      <a class="btn btn--primary" id="sign-in-link" href="/">Sign in or register</a>
+    </section>
+
     <section id="join-view" class="card" hidden>
       <h2 class="card__title">Take a seat</h2>
-      <p class="card__hint" id="join-reason">Enter your room code, password, and character. Each player needs a different device or browser profile.</p>
+      <p class="card__hint" id="join-reason">Sign in and enter your room code and character. One seat per account in each room.</p>
       <form id="join-form" autocomplete="on">
         <div class="field">
           <label for="join-code">Room code</label>
@@ -39,10 +45,6 @@
         <div class="field">
           <label for="join-nickname">Your nickname</label>
           <input id="join-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="24" required placeholder="For your seat only — never on the page" />
-        </div>
-        <div class="field">
-          <label for="join-password">Room password</label>
-          <input id="join-password" name="password" type="password" autocomplete="off" required placeholder="••••••••" />
         </div>
         <div class="field">
           <label for="join-char-name">Character name</label>
@@ -56,7 +58,7 @@
         <p class="status sr-only" id="join-status" role="status" aria-live="polite"></p>
       </form>
       <hr class="perf" />
-      <p class="muted" style="font-size:.85rem; margin:0;">Already seated here? This browser returns to its existing character. For another character, use a different device or browser profile; private windows may share a session.</p>
+      <p class="muted" style="font-size:.85rem; margin:0;">Already seated? Sign in with the same account to return to your character, even on another device.</p>
     </section>
 
     <!-- Live game view -->

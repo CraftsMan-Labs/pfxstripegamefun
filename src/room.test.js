@@ -4,16 +4,15 @@ import worker, { Room, Directory } from './worker.js';
 
 const BASE = 'http://localhost:8787';
 class MemoryRoom {
-  meta = new Map(); participants = []; sessions = new Map(); characters = new Map(); designs = new Map(); actions = []; payments = new Set();
+  meta = new Map(); participants = []; characters = new Map(); designs = new Map(); actions = []; payments = new Set();
   getMeta(k) { return this.meta.get(k) ?? null; }
   setMeta(k, v) { this.meta.set(k, String(v)); }
   listParticipants() { return this.participants.map(p => ({ ...p })); }
   getParticipant(id) { const p = this.participants.find(x => x.id === id); return p ? { ...p } : null; }
-  addParticipant(id, nickname, role) { this.participants.push({ id, nickname, role, credits: 0 }); }
+  getParticipantByAccount(accountId) { const p = this.participants.find(x => x.account_id === accountId); return p ? { ...p } : null; }
+  addParticipant(id, nickname, role, account_id) { this.participants.push({ id, nickname, role, account_id, credits: 0 }); }
   seatCount() { return this.participants.length; }
   creditDelta(id, n) { this.participants.find(p => p.id === id).credits += n; }
-  addSession(hash, id) { this.sessions.set(hash, id); }
-  getSession(hash) { const id = this.sessions.get(hash); return id ? { participant_id: id } : null; }
   addCharacter(id, name, description) { this.characters.set(id, { name, description }); }
   getCharacter(id) { return this.characters.get(id) ?? null; }
   listCharacters() { return [...this.characters.values()]; }
@@ -40,15 +39,32 @@ class MemoryRoom {
   fulfill(session, participant, credits) { if (this.payments.has(session)) return false; this.payments.add(session); return true; }
 }
 class MemoryDirectory {
-  rooms = new Set();
+  rooms = new Map();
+  accounts = new Map(); accountSessions = new Map();
+  addUser(id, username, salt, password_hash) {
+    const key = username.toLowerCase();
+    if (this.accounts.has(key)) return false;
+    this.accounts.set(key, { id, username, salt, password_hash }); return true;
+  }
+  getUser(username) { return this.accounts.get(username.toLowerCase()) ?? null; }
+  getUserById(id) { return [...this.accounts.values()].find(a => a.id === id) ?? null; }
+  addAccountSession(hash, id, expiresAt) { this.accountSessions.set(hash, { id, expiresAt }); }
+  getAccountSession(hash) {
+    const session = this.accountSessions.get(hash);
+    return session?.expiresAt > Date.now() ? [...this.accounts.values()].find(a => a.id === session.id) ?? null : null;
+  }
+  deleteAccountSession(hash) { this.accountSessions.delete(hash); }
   has(code) { return this.rooms.has(code); }
-  create(code, cap) { if (this.rooms.size >= cap || this.rooms.has(code)) return false; this.rooms.add(code); return true; }
-  close(code) { this.rooms.delete(code); }
-  list() { return [...this.rooms]; }
+  create(code, cap, accountId) {
+    if (this.list().length >= cap || this.rooms.has(code)) return false;
+    this.rooms.set(code, accountId); return true;
+  }
+  close(code, accountId) { if (this.rooms.get(code) === accountId) this.rooms.delete(code); }
+  list() { return [...this.rooms].filter(([, owner]) => owner !== null).map(([code]) => code); }
 }
 function harness() {
   const rooms = new Map(), dirs = new Map(), instances = new Map(), alarms = new Map();
-  const env = { HOST_PASSWORD: 'host-test', DEMO_PASSWORD: 'guest-test' };
+  const env = {};
   const state = id => ({ id: { toString: () => id }, storage: {
     transactionSync: fn => fn(),
     getAlarm: async () => alarms.get(id) ?? null,
@@ -72,15 +88,24 @@ async function api(env, path, body, cookie, headers = {}) {
   const r = await worker.fetch(req, env, {});
   return { status: r.status, data: await r.json(), cookie: r.headers.get('set-cookie')?.split(';')[0] };
 }
+const PASSWORD = 'correct horse battery staple';
+async function register(env, username) {
+  const result = await api(env, '/api/auth/register', { username, password: PASSWORD });
+  assert.equal(result.status, 201, JSON.stringify(result.data));
+  return result.cookie;
+}
 async function setup(env, artStyle = 'graphic-novel') {
-  const created = await api(env, '/api/rooms', { password: 'host-test', characterCount: 2, plot: 'The lighthouse is dark and the island needs a keeper before the tide arrives.', artStyle });
+  const host = await register(env, 'host'), alice = await register(env, 'alice'), bob = await register(env, 'bob');
+  const created = await api(env, '/api/rooms', { characterCount: 2, plot: 'The lighthouse is dark and the island needs a keeper before the tide arrives.', artStyle }, host);
   assert.equal(created.status, 200, JSON.stringify(created.data));
+  assert.equal(created.cookie, undefined, 'rooms do not mint sessions');
   const code = created.data.code;
-  const join = (nickname, name) => api(env, `/api/rooms/${code}/join`, { nickname, password: 'guest-test', character: { name, description: `${name} keeps a private map of the coast.` } });
-  const a = await join('Alice', 'Mara'), b = await join('Bob', 'Eli');
+  const join = (nickname, name, cookie) => api(env, `/api/rooms/${code}/join`, { nickname, character: { name, description: `${name} keeps a private map of the coast.` } }, cookie);
+  const a = await join('Alice', 'Mara', alice), b = await join('Bob', 'Eli', bob);
   assert.equal(a.status, 200); assert.equal(b.status, 200);
+  assert.equal(a.cookie, undefined, 'seats do not mint sessions');
   const act = (cookie, type, text) => api(env, `/api/rooms/${code}/action`, { type, ...(text === undefined ? {} : { text }) }, cookie);
-  return { code, host: created.cookie, a: a.cookie, b: b.cookie, act };
+  return { code, host, a: alice, b: bob, act };
 }
 async function signedWebhook(env, code, participant, session = 'cs_test_123') {
   const body = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: session, mode: 'payment', payment_status: 'paid', metadata: { room: code, participant, credits: '10' } } } });
@@ -114,39 +139,134 @@ test('room art style persists and changes the actual Comfy character prompt', as
     assert.match(submitted[0].input_style.inputs.value, promptPattern);
     assert.match(submitted[0].input_identity.inputs.value, /Mara/);
   }
-  const env = harness();
-  const bad = await api(env, '/api/rooms', { password: 'host-test', characterCount: 2, plot: 'The lighthouse needs a keeper before the tide arrives.', artStyle: 'anything' });
+  const env = harness(), host = await register(env, 'stylehost');
+  const bad = await api(env, '/api/rooms', { characterCount: 2, plot: 'The lighthouse needs a keeper before the tide arrives.', artStyle: 'anything' }, host);
   assert.equal(bad.status, 400);
 });
 
-test('a browser session cannot silently claim a second character seat', async () => {
+test('account validation, case-insensitive uniqueness, session expiry and logout', async () => {
+  const env = harness();
+  assert.equal((await api(env, '/api/auth/register', { username: 'ab', password: PASSWORD })).status, 400);
+  assert.equal((await api(env, '/api/auth/register', { username: 'alice', password: 'short' })).status, 400);
+  const cookie = await register(env, 'Alice');
+  const fresh = await worker.fetch(new Request(`${BASE}/api/auth/register`, {
+    method: 'POST', headers: { origin: BASE, 'content-type': 'application/json' },
+    body: JSON.stringify({ username: 'carlos', password: PASSWORD }),
+  }), env, {});
+  assert.match(fresh.headers.get('set-cookie'), /^pt_account=[^;]+; Path=\/api; HttpOnly; SameSite=Lax; Max-Age=2592000$/);
+  const secure = await worker.fetch(new Request('https://example.com/api/auth/register', {
+    method: 'POST', headers: { origin: 'https://example.com', 'content-type': 'application/json' },
+    body: JSON.stringify({ username: 'secure', password: PASSWORD }),
+  }), env, {});
+  assert.match(secure.headers.get('set-cookie'), /; Secure; Max-Age=2592000$/);
+  assert.equal((await api(env, '/api/auth/register', { username: 'ALICE', password: PASSWORD })).status, 409);
+  assert.equal((await api(env, '/api/auth/login', { username: 'alice', password: 'incorrect password' })).status, 401);
+  assert.equal((await api(env, '/api/auth/me', undefined, cookie)).data.user.username, 'Alice');
+  assert.equal((await api(env, '/api/auth/me', undefined, 'pt_account=forged')).status, 401);
+  const loggedOut = await api(env, '/api/auth/logout', {}, cookie);
+  assert.equal(loggedOut.status, 200);
+  assert.equal(loggedOut.cookie, 'pt_account=');
+  assert.equal((await api(env, '/api/auth/me', undefined, cookie)).status, 401);
+  const renewed = await api(env, '/api/auth/login', { username: 'ALICE', password: PASSWORD });
+  assert.equal(renewed.status, 200);
+  assert.equal(renewed.data.user.username, 'Alice');
+  const token = renewed.cookie.slice('pt_account='.length);
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
+  env.__dirRepoFor('directory').accountSessions.get(hex).expiresAt = Date.now() - 1;
+  assert.equal((await api(env, '/api/auth/me', undefined, renewed.cookie)).status, 401);
+});
+
+test('repeated incorrect account logins are throttled', async () => {
+  const env = harness();
+  await register(env, 'target');
+  for (let attempt = 0; attempt < 8; attempt++) {
+    assert.equal((await api(env, '/api/auth/login', { username: 'target', password: 'incorrect credential' })).status, 401);
+  }
+  assert.equal((await api(env, '/api/auth/login', { username: 'target', password: PASSWORD })).status, 429);
+});
+
+test('only authenticated account owner sees private state and performs room actions', async () => {
+  const env = harness(), s = await setup(env);
+  const stranger = await register(env, 'stranger');
+  assert.equal((await api(env, `/api/rooms/${s.code}`)).status, 401);
+  assert.equal((await api(env, `/api/rooms/${s.code}/action`, { type: 'start' })).status, 401);
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, stranger)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${s.code}/action`, { type: 'start' }, stranger)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${s.code}/qr`, undefined, s.a)).status, 403);
+  const a = (await api(env, `/api/rooms/${s.code}`, undefined, s.a)).data.state;
+  const b = (await api(env, `/api/rooms/${s.code}`, undefined, s.b)).data.state;
+  assert.notEqual(a.self.id, b.self.id);
+  assert.equal(a.self.character.name, 'Mara');
+  assert.equal(b.self.character.name, 'Eli');
+  const bobAccount = (await api(env, '/api/auth/me', undefined, s.b)).data.user.id;
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, s.a, { 'x-plot-tax-account-id': bobAccount })).data.state.self.id, a.self.id);
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, undefined, { 'x-plot-tax-account-id': bobAccount })).status, 401);
+  assert.equal((await api(env, '/api/rooms', { characterCount: 2, plot: 'A very long plot for this unauthenticated room.' })).status, 401);
+  assert.equal((await api(env, `/api/rooms/${s.code}/join`, { nickname: 'Bad', character: { name: 'Bad', description: 'An anonymous character description.' } })).status, 401);
+});
+
+test('pre-account anonymous participants cannot be claimed with account login', async () => {
+  const env = harness(), s = await setup(env);
+  const repo = env.roomRepo(s.code);
+  const oldSeat = repo.participants.find(p => p.nickname === 'Alice');
+  oldSeat.account_id = null;
+  repo.participants.find(p => p.role === 'host').account_id = null;
+  const other = await register(env, 'someone');
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, s.host)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, s.a)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, other)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${s.code}/join`, { nickname: 'New', character: { name: 'New', description: 'Another valid character description.' } }, other)).status, 409);
+});
+
+test('legacy directory entries stay persisted but do not reserve new room slots', async () => {
+  const env = harness();
+  const dir = env.__dirRepoFor('directory');
+  for (const code of ['ABCDE', 'ABCDF', 'ABCDG', 'ABCDH', 'ABCDJ']) dir.rooms.set(code, null);
+  const host = await register(env, 'host');
+  const created = await api(env, '/api/rooms', { characterCount: 2, plot: 'A lighthouse emerges after decades of storms and uncertainty.', artStyle: 'graphic-novel' }, host);
+  assert.equal(created.status, 200);
+  assert.equal(dir.rooms.size, 6, 'old rows are not deleted');
+  assert.deepEqual(dir.list(), [created.data.code]);
+  const other = await register(env, 'other');
+  const otherId = (await api(env, '/api/auth/me', undefined, other)).data.user.id;
+  const close = accountId => env.DIRECTORY.get('directory').fetch(new Request('https://directory/close', {
+    method: 'POST', body: JSON.stringify({ code: created.data.code, accountId }),
+  }));
+  await close(otherId);
+  assert.deepEqual(dir.list(), [created.data.code], 'another account cannot release the room');
+  assert.equal((await api(env, `/api/rooms/${created.data.code}/action`, { type: 'close' }, other)).status, 403);
+  assert.equal((await api(env, `/api/rooms/${created.data.code}/action`, { type: 'close' }, host)).status, 200);
+  assert.deepEqual(dir.list(), []);
+  assert.equal(dir.rooms.size, 5, 'legacy rows remain preserved');
+});
+
+test('an account owns at most one character seat per room and login recovers that seat', async () => {
   const env = harness(), s = await setup(env);
   const attempted = await api(env, `/api/rooms/${s.code}/join`, {
-    nickname: 'Another', password: 'guest-test',
-    character: { name: 'Another', description: 'A different explorer searching the coast.' },
+    nickname: 'Another', character: { name: 'Another', description: 'A different explorer searching the coast.' },
   }, s.a);
   assert.equal(attempted.status, 409);
-  assert.match(attempted.data.error, /separate browser profile|private window/i);
-  const state = (await api(env, `/api/rooms/${s.code}`, undefined, s.a)).data.state;
+  assert.match(attempted.data.error, /account already has a seat/);
+  const relogin = await api(env, '/api/auth/login', { username: 'ALICE', password: PASSWORD });
+  assert.equal(relogin.status, 200);
+  const state = (await api(env, `/api/rooms/${s.code}`, undefined, relogin.cookie)).data.state;
   assert.equal(state.joined, 2);
   assert.equal(state.self.character.name, 'Mara');
+  assert.equal(state.self.id, (await api(env, `/api/rooms/${s.code}`, undefined, s.a)).data.state.self.id);
   assert.equal((await s.act(s.host, 'start')).status, 200);
 });
 
-test('host can recover an existing room from a new browser without recreating it', async () => {
+test('host recovers by account login, never through another account', async () => {
   const env = harness(), s = await setup(env);
-  const path = `/api/rooms/${s.code}/host`;
-  const wrong = await api(env, path, { password: 'wrong' });
-  assert.equal(wrong.status, 401);
-  assert.equal(wrong.cookie, undefined);
-  const player = await api(env, path, { password: 'host-test' }, s.a);
-  assert.equal(player.status, 409, 'a player profile must retain its own session');
-  const recovered = await api(env, path, { password: 'host-test' });
+  assert.equal((await api(env, `/api/rooms/${s.code}/host`, {})).status, 404);
+  assert.equal((await s.act(s.a, 'start')).status, 403);
+  const recovered = await api(env, '/api/auth/login', { username: 'HOST', password: PASSWORD });
   assert.equal(recovered.status, 200);
-  assert.equal(recovered.data.state.host, true);
-  assert.equal(recovered.data.state.joined, 2);
-  assert.equal(recovered.data.state.self.diary.length, 0);
-  assert.ok(recovered.cookie);
+  const state = (await api(env, `/api/rooms/${s.code}`, undefined, recovered.cookie)).data.state;
+  assert.equal(state.host, true);
+  assert.equal(state.joined, 2);
+  assert.equal(state.self.diary.length, 0);
   assert.equal((await s.act(recovered.cookie, 'start')).status, 200);
   assert.equal((await api(env, `/api/rooms/${s.code}`, undefined, s.a)).data.state.self.role, 'participant');
 });

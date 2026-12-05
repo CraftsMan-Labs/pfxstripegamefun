@@ -26,7 +26,7 @@
 
   function httpHint(status) {
     if (status === 0) return 'Network unreachable. Check your connection and try again.';
-    if (status === 401) return 'Password incorrect, or your session expired. Join again.';
+    if (status === 401) return 'Sign in first to continue.';
     if (status === 402) return 'Not enough credits for that — buy a credit pack first.';
     if (status === 403) return 'Not allowed in this room — wrong role or the room is closed.';
     if (status === 404) return 'Room not found. Double-check the room code.';
@@ -76,15 +76,26 @@
     return { 'graphic-novel': 'Graphic novel · ink & muted color', manga: 'Japanese manga · monochrome & screentone', manhwa: 'Korean manhwa · color webtoon' }[style] || 'Graphic novel · ink & muted color';
   };
 
-  PT.createRoom = function (password, characterCount, plot, artStyle) {
-    return request('POST', '/api/rooms', { password: password, characterCount: characterCount, plot: plot, artStyle: artStyle });
+  PT.register = function (username, password) {
+    return request('POST', '/api/auth/register', { username: username, password: password });
   };
-  PT.recoverHost = function (code, password) {
-    return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/host', { password: password });
+  PT.login = function (username, password) {
+    return request('POST', '/api/auth/login', { username: username, password: password });
   };
-  PT.joinRoom = function (code, password, nickname, character) {
+  PT.me = function () {
+    return request('GET', '/api/auth/me');
+  };
+  PT.logout = function () {
+    return request('POST', '/api/auth/logout');
+  };
+  PT.signInLink = function (target) {
+    return '/?next=' + encodeURIComponent(target);
+  };
+  PT.createRoom = function (characterCount, plot, artStyle) {
+    return request('POST', '/api/rooms', { characterCount: characterCount, plot: plot, artStyle: artStyle });
+  };
+  PT.joinRoom = function (code, nickname, character) {
     return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/join', {
-      password: password,
       nickname: nickname,
       character: character,
     });
@@ -109,7 +120,7 @@
     return '/api/rooms/' + encodeURIComponent(code) + '/qr';
   };
 
-  /* ---------- Remembered rooms (codes only — session lives in HttpOnly cookies) ---------- */
+  /* ---------- Remembered room codes (shortcuts only; account grants access) ---------- */
 
   var RECENT_KEY = 'plotTax.rooms.v1';
 
@@ -144,7 +155,7 @@
   /* ---------- Live connection: WebSocket + GET snapshot fallback ---------- */
 
   /**
-   * connect(code, { onState(state), onStatus(kind), onClose(err), onUnauth(err) })
+   * connect(code, { onState(state), onStatus(kind), onClose(err), onUnauth(err), onForbidden(err) })
    * kind: 'live' | 'syncing' | 'offline'. Snapshots arrive via WS {state}; a periodic
    * GET refresh covers missed broadcasts and acts as fallback when WS is down.
    */
@@ -175,11 +186,16 @@
         },
         function (err) {
           if (stopped) return;
-          if (err instanceof ApiError && (err.status === 410 || err.status === 403)) {
-            // Closed room: stop retrying, surface as closed.
+          if (err instanceof ApiError && err.status === 410) {
             stopped = true;
             teardown();
             if (handlers.onClose) handlers.onClose(err);
+            return;
+          }
+          if (err instanceof ApiError && err.status === 403) {
+            stopped = true;
+            teardown();
+            if (handlers.onForbidden) handlers.onForbidden(err);
             return;
           }
           if (err instanceof ApiError && err.status === 401) {
