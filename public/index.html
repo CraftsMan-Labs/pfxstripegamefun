@@ -33,6 +33,15 @@
           <p class="field__note">2–14 players, plus you as host.</p>
         </div>
         <div class="field">
+          <label for="host-art-style">Art style</label>
+          <select id="host-art-style" name="artStyle" required>
+            <option value="graphic-novel">Graphic novel · ink &amp; muted color</option>
+            <option value="manga">Japanese manga · monochrome &amp; screentone</option>
+            <option value="manhwa">Korean manhwa · color webtoon</option>
+          </select>
+          <p class="field__note">One visual direction for every character design in this room.</p>
+        </div>
+        <div class="field">
           <label for="host-plot">Base plot</label>
           <textarea id="host-plot" name="plot" rows="5" minlength="20" maxlength="1200" required placeholder="The situation everyone inherits — setting, stakes, the open question. Nothing is written for you; your players move it."></textarea>
           <p class="field__note"><span id="plot-count">0</span>/1200 · 20 characters minimum</p>

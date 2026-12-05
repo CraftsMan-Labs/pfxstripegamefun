@@ -23,6 +23,7 @@
     ev.preventDefault();
     var password = document.getElementById('host-password').value;
     var count = parseInt(document.getElementById('host-count').value, 10);
+    var artStyle = document.getElementById('host-art-style').value;
     var plot = plotInput.value.trim().replace(/\s+/g, ' ');
 
     if (!password) { PT.setStatus(hostStatus, 'Enter the host password.', 'error'); return; }
@@ -36,7 +37,7 @@
     }
 
     PT.setStatus(hostStatus, 'Opening the room…', 'info');
-    PT.createRoom(password, count, plot).then(
+    PT.createRoom(password, count, plot, artStyle).then(
       function (data) {
         var code = (data && data.code) || (data.state && data.state.code);
         if (!code) {

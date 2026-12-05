@@ -72,8 +72,8 @@ async function api(env, path, body, cookie, headers = {}) {
   const r = await worker.fetch(req, env, {});
   return { status: r.status, data: await r.json(), cookie: r.headers.get('set-cookie')?.split(';')[0] };
 }
-async function setup(env) {
-  const created = await api(env, '/api/rooms', { password: 'host-test', characterCount: 2, plot: 'The lighthouse is dark and the island needs a keeper before the tide arrives.' });
+async function setup(env, artStyle = 'graphic-novel') {
+  const created = await api(env, '/api/rooms', { password: 'host-test', characterCount: 2, plot: 'The lighthouse is dark and the island needs a keeper before the tide arrives.', artStyle });
   assert.equal(created.status, 200, JSON.stringify(created.data));
   const code = created.data.code;
   const join = (nickname, name) => api(env, `/api/rooms/${code}/join`, { nickname, password: 'guest-test', character: { name, description: `${name} keeps a private map of the coast.` } });
@@ -91,6 +91,33 @@ async function signedWebhook(env, code, participant, session = 'cs_test_123') {
   const req = new Request(`${BASE}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': `t=${ts},v1=${sig}` }, body });
   return worker.fetch(req, env, {});
 }
+
+test('room art style persists and changes the actual Comfy character prompt', async () => {
+  const expected = {
+    'graphic-novel': /graphic-novel.*muted charcoal/i,
+    manga: /Japanese manga.*monochrome/i,
+    manhwa: /Korean manhwa webtoon.*color palette/i,
+  };
+  for (const [style, promptPattern] of Object.entries(expected)) {
+    const env = harness(), submitted = [];
+    env.__comfyFetch = async (url, init) => {
+      assert.equal(new URL(url).pathname, '/prompt');
+      submitted.push(JSON.parse(init.body).prompt);
+      return Response.json({ prompt_id: 'style-test-design' });
+    };
+    const s = await setup(env, style);
+    env.restart();
+    const state = (await api(env, `/api/rooms/${s.code}`, undefined, s.host)).data.state;
+    assert.equal(state.artStyle, style);
+    await env.tick(s.code);
+    assert.equal(submitted.length, 1);
+    assert.match(submitted[0].input_style.inputs.value, promptPattern);
+    assert.match(submitted[0].input_identity.inputs.value, /Mara/);
+  }
+  const env = harness();
+  const bad = await api(env, '/api/rooms', { password: 'host-test', characterCount: 2, plot: 'The lighthouse needs a keeper before the tide arrives.', artStyle: 'anything' });
+  assert.equal(bad.status, 400);
+});
 
 test('a browser session cannot silently claim a second character seat', async () => {
   const env = harness(), s = await setup(env);

@@ -72,9 +72,12 @@
     MIRACLE_COST: 2,
     MIRACLE_WINDOW_CREDITS: 4, // at most two miracles per character per ten pages
   };
+  PT.artStyleLabel = function (style) {
+    return { 'graphic-novel': 'Graphic novel · ink & muted color', manga: 'Japanese manga · monochrome & screentone', manhwa: 'Korean manhwa · color webtoon' }[style] || 'Graphic novel · ink & muted color';
+  };
 
-  PT.createRoom = function (password, characterCount, plot) {
-    return request('POST', '/api/rooms', { password: password, characterCount: characterCount, plot: plot });
+  PT.createRoom = function (password, characterCount, plot, artStyle) {
+    return request('POST', '/api/rooms', { password: password, characterCount: characterCount, plot: plot, artStyle: artStyle });
   };
   PT.recoverHost = function (code, password) {
     return request('POST', '/api/rooms/' + encodeURIComponent(code) + '/host', { password: password });

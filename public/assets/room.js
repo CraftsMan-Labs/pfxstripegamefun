@@ -132,6 +132,7 @@
     PT.setText(document.getElementById('hud-page'), phase === 'lobby' ? '' : 'page ' + page);
     PT.setText(document.getElementById('hud-phase'), PT.phaseLabel(phase));
     PT.setText(document.getElementById('hud-credits-count'), String(credits));
+    PT.setText(document.getElementById('room-art-style'), 'Art style · ' + PT.artStyleLabel(st.artStyle));
     PT.setText(document.getElementById('char-name-label'), (self.character && self.character.name) || 'character');
     renderDesign(self);
 

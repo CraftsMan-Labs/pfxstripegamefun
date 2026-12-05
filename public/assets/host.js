@@ -135,6 +135,7 @@
     closeBtn.hidden = phase === 'closed';
 
     PT.setText(document.getElementById('room-plot'), st.plot || '');
+    PT.setText(document.getElementById('room-art-style'), 'Art style · ' + PT.artStyleLabel(st.artStyle));
 
     var cast = Array.isArray(st.characters) ? st.characters : [];
     castPanel.hidden = !cast.length;

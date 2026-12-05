@@ -5,6 +5,7 @@ import { ApiError, MAX_SEATS, cleanNickname, clientIp, json, makeThrottle, newPa
 import { SqlRepo } from './db.js';
 import { DurableObjectBase as DurableObject } from './do-base.js';
 import { characterGraph, comfyFetch, comfyUrl, sheetImage } from './character-art.js';
+import { DEFAULT_ART_STYLE, validArtStyle } from './art-styles.js';
 
 const MIRACLE_COST = 2;
 const WINDOW_LIMIT = 4; // at most two miracles, per character per ten pages
@@ -99,6 +100,7 @@ export class Room extends DurableObject {
     const count = Number(body.characterCount);
     if (!Number.isInteger(count) || count < 2 || count > MAX_SEATS - 1) throw new ApiError(400, 'character count must be 2-14');
     const plot = clean(body.plot, 'base plot', 20, 1200);
+    if (!validArtStyle(body.artStyle)) throw new ApiError(400, 'choose a valid art style');
     if (!this.env.HOST_PASSWORD || !(await secretEquals(body.password, this.env.HOST_PASSWORD))) throw new ApiError(401, 'incorrect host password');
     if (this.db.getMeta('code') !== null) throw new ApiError(409, 'room already exists');
     const token = randomToken(), hash = await sha256Hex(token), hostId = newParticipantId();
@@ -106,6 +108,7 @@ export class Room extends DurableObject {
       this.db.setMeta('code', body.code);
       this.db.setMeta('characterCount', count);
       this.db.setMeta('plot', plot);
+      this.db.setMeta('artStyle', body.artStyle);
       this.db.setMeta('page', 1);
       this.db.setMeta('phase', 'lobby');
       this.db.setMeta('history', '[]');
@@ -300,7 +303,7 @@ export class Room extends DurableObject {
         try {
           const response = await comfyFetch(this.env, comfyUrl(this.env, '/prompt'), {
             method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ client_id: `room-${this.code}-${pending.participant_id}`, prompt: characterGraph(pending) }),
+            body: JSON.stringify({ client_id: `room-${this.code}-${pending.participant_id}`, prompt: characterGraph({ ...pending, artStyle: this.meta('artStyle') ?? DEFAULT_ART_STYLE }) }),
             signal: AbortSignal.timeout(30000),
           });
           if (!response.ok) {
@@ -346,7 +349,7 @@ export class Room extends DurableObject {
       spentThisWindow: p.role === 'host' ? 0 : this.db.countSpending(p.id, from, from + 10) * MIRACLE_COST,
     };
     return { code: this.code, page, phase: this.meta('phase'), version: Number(this.meta('version')),
-      host: p.role === 'host', plot: this.meta('plot'), characterCount: Number(this.meta('characterCount')),
+      host: p.role === 'host', plot: this.meta('plot'), artStyle: this.meta('artStyle') ?? DEFAULT_ART_STYLE, characterCount: Number(this.meta('characterCount')),
       joined: this.db.seatCount() - 1, characters: this.db.listCharacters(),
       submitted: this.db.countActions(page), actions: this.meta('phase') === 'published' ? JSON.parse(this.meta('history')).at(-1)?.actions ?? [] : [],
       history: JSON.parse(this.meta('history')), self };

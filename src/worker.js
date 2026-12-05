@@ -17,6 +17,7 @@ import {
   validCode,
 } from './util.js';
 
+import { validArtStyle } from './art-styles.js';
 export { Room, Directory };
 
 const createThrottle = makeThrottle(); // host-password attempts, per client IP
@@ -87,6 +88,7 @@ async function createRoom(req, env) {
     limit.fail();
     throw new ApiError(401, 'incorrect host password');
   }
+  if (!validArtStyle(body.artStyle)) throw new ApiError(400, 'choose a valid art style');
   limit.clear();
 
   // Reserve one of the five global slots, then init the room inside its DO.
@@ -106,7 +108,7 @@ async function createRoom(req, env) {
   const init = await room(env, admitted).fetch(
     jsonRequest(
       'https://room/init',
-      { password: body.password, code: admitted, characterCount: body.characterCount, plot: body.plot },
+      { password: body.password, code: admitted, characterCount: body.characterCount, plot: body.plot, artStyle: body.artStyle },
       { 'x-plot-tax-origin': new URL(req.url).origin, 'cf-connecting-ip': clientIp(req) },
     ),
   );
